@@ -21,7 +21,12 @@
   S.forEach(s => s.u.forEach(u => UNIT_BY_ID.set(u.id, u)));
   Object.keys(G).forEach(k => UNIT_BY_ID.set(k, G[k]));
 
-  const find = id => UNIT_BY_ID.get(id) || null;
+  /* دروس تُضاف بعد التحميل (دروس الإنجليزية الجديدة وLATE في quiz-en.js) لم تكن في الفهرس فكان الدرس يفتح الرئيسية: نبحث عنها في S ونضيفها للفهرس */
+  const find = id => {
+    if (UNIT_BY_ID.has(id)) return UNIT_BY_ID.get(id);
+    for (const s of S) for (const u of s.u) if (u.id === id) { UNIT_BY_ID.set(id, u); return u; }
+    return null;
+  };
   const units = st => {
     const stage = S[st] || S[0];
     return stage.u.filter(u => !window.P || P.lang === 'both' || u.l === P.lang);

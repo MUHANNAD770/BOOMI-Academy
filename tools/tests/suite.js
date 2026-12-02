@@ -439,7 +439,9 @@ test('Integrated curriculum is cleanly merged into Arabic and English academies 
     enBankCount++;
     assert(enHtml.includes(`bankLesson(${si},${li},'en')`), `Missing English bank lesson ${si}.${li} inside English academy`);
   }));
-  assert.strictEqual(enBankCount, 51, 'All 51 English bank lessons must be present');
+  const enBase = enBank.stages.reduce((n, st) => n + st.lessons.filter(l => !l.batch).length, 0);
+  assert.strictEqual(enBankCount, enBank.stages.reduce((n, st) => n + st.lessons.length, 0), 'Every English bank lesson (original and new batches) must be present');
+  assert.strictEqual(enBase, 51, 'The 51 original English bank lessons must be kept');
 
   // Verify all core S+G units and all COURSE_MODULES resources exist
   ctx.S.forEach(st => st.u.forEach(u => {

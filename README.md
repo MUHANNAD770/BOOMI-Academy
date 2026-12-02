@@ -13,6 +13,7 @@
 | `data/math/` | بنك الرياضيات: ٤٦٥ سؤالًا في ٧ دفعات و٧ مراحل، أولها «ما قبل التأسيس» (`batch-00.json` يولّدها `tools/math/pre_foundation.py`، أسئلة بالصور) |
 | `tools/math/` | الدفعات كما أُرسلت (`raw/`)، وأداة البناء والمراجعة: `python3 tools/math/build_batches.py` ثم `python3 tools/math/review.py data/math/*.json` و`node tools/tests/math-bank-check.js`. سجل التصحيحات في `tools/math/REVIEW.md` |
 | `tools/bank/ar-batches/` | دفعات تمارين العربية كما أُرسلت (`batch-01.raw.json`، `batches-*.raw.txt`) والتصحيحات بعد المراجعة اللغوية (`batch-01.json`، `fixes.json`: سبب كل تصحيح وكل تمرين مكرر لم يُضف)، والسجل `LOG.md`. البناء: `python3 tools/bank/add_ar_batches.py` (يحذف المكرر آليًا ويجمع تمارين كل مرحلة في دروس من ١٠ أسئلة) |
+| `tools/bank/en-batches/` | دفعات تمارين الإنجليزية الجديدة (`en_s1..7_eNNN`) كما أُرسلت (`batches-*.raw.txt`) والتصحيحات وما لم يُضف لأنه مكرر (`fixes.json`)، والسجل `LOG.md`. البناء بعد `build_en.py`: `python3 tools/bank/add_en_batches.py` (مراحل البنك ٣–٩ = stage_1..7، تظهر في مراحل الأكاديمية الإنجليزية السبع) |
 | `src/curriculum/` | الدروس النصية، بنك الأسئلة، التدريب |
 | `src/stories/` | مكتبة القصص |
 | `src/assessment/` | الاختبارات المتدرّجة |

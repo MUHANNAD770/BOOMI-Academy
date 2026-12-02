@@ -1249,3 +1249,4 @@ html.bm-open #mc {
 .pm-card .pm-st{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
 .pm-card .pm-st li b{white-space:normal;text-align:end}
 .ct-read{margin:6px 0 10px}.practice-prompt .alt{margin-top:8px}
+.bq-tr{color:var(--mut,#6b6b80);font-size:.95rem;margin:-6px 0 8px;padding:0 16px;text-align:start}.bq-au{display:block;margin:8px auto 10px;min-width:160px}
