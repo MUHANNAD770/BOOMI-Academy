@@ -19,7 +19,13 @@
 | 13 | 35 | 27 | 2 | 6 | 2 |
 | 14 | 35 | 27 | 0 | 8 | 2 |
 | 15 | 35 | 28 | 1 | 6 | 2 |
-| **المجموع** | **525** | **371** | **33** | **121** | **27** |
+| 16 | 35 | 17 | 10 | 8 | 0 |
+| 17 | 35 | 12 | 12 | 11 | 1 |
+| 18 | 35 | 16 | 11 | 8 | 0 |
+| 19 | 35 | 22 | 7 | 6 | 1 |
+| 20 | 35 | 21 | 8 | 6 | 1 |
+| 21 | 35 | 19 | 6 | 10 | 1 |
+| **المجموع** | **735** | **478** | **87** | **170** | **31** |
 
 ## الأخطاء المصحَّحة
 
@@ -50,6 +56,10 @@
 - الدفعة 14 · `en_s5_e069`: «she» في الجواب مرتين والبطاقات فيها واحدة، و«although» بحرف صغير: أُضيفت بطاقة she وصُحّح الحرف الكبير
 - الدفعة 15 · `en_s5_e074`: لا كلمة ناقصة فيه؛ الفرق حالة الحرف فقط: البطاقة «if» والجملة تبدأ بـ «If»، فصُحّح الحرف الكبير
 - الدفعة 15 · `en_s6_e075`: السياق القديم «They are still on the table» يعني أنه نسيها فعلًا، فلا يناسب «cannot have»: صار السياق دليلًا على الاستحالة (رأيتك تضعها في حقيبتك)
+- الدفعة 17 · `en_s7_e081`: في الإنجليزية البريطانية يُقبل الفعل العادي بعد insisted (that he was)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being» و«to be» وهما خطأ نحويًا
+- الدفعة 19 · `en_s1_e093`: الموضوع «Weather» لا يناسب سؤال النجوم في الليل: صار «Nature»
+- الدفعة 20 · `en_s7_e098`: في الإنجليزية البريطانية يُقبل الفعل العادي بعد recommended (that the proposal is)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being» و«to be» وهما خطأ نحويًا
+- الدفعة 21 · `en_s7_e103`: في الإنجليزية البريطانية يُقبل «requires that every driver has»، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «having» و«to have» وهما خطأ نحويًا
 
 ## مكرر في المعنى (لم يُضف)
 
@@ -174,6 +184,55 @@
 - الدفعة 15 · `en_s2_e072`: مكرر مع en_s2_e003 (الدفعة 1: a القصير في Map)
 - الدفعة 15 · `en_s6_e071`: مكرر مع en_s5_e021 (الدفعة 5: had prepared dinner before the guests arrived)
 - الدفعة 15 · `en_s7_e071`: مكرر مع en_s7_e008 (الدفعة 2: 'meticulous')
+- الدفعة 16 · `en_s3_e076`: مكرر مع en_s3_e071 (الدفعة 15: My brother ___ football every weekend)
+- الدفعة 16 · `en_s3_e077`: مكرر مع EN-0061 (She has an orange)
+- الدفعة 16 · `en_s3_e080`: مكرر مع en_s3_e001 (الدفعة 1: Sara … She is)
+- الدفعة 16 · `en_s4_e077`: مكرر مع EN-0112 (An elephant is bigger than …)
+- الدفعة 16 · `en_s5_e080`: مكرر مع en_s6_e005 (الدفعة 1: He said that he was tired)
+- الدفعة 16 · `en_s6_e077`: مكرر مع en_s6_e017 (الدفعة 4: If he had studied harder, he would have passed the exam)
+- الدفعة 16 · `en_s7_e077`: مكرر مع en_s7_e004 (الدفعة 1: 'significant' = Important)
+- الدفعة 16 · `en_s7_e078`: مكرر مع en_s7_e006 (الدفعة 2: If she had taken the job, she would live in London now)
+- الدفعة 17 · `en_s1_e082`: مكرر مع EN-0034 (طعام من الحليب: Cheese)
+- الدفعة 17 · `en_s1_e085`: مكرر مع en_s1_e014 (الدفعة 3: ماذا تفعل قبل النوم؟ Brush my teeth)
+- الدفعة 17 · `en_s2_e082`: مكرر مع en_s2_e022 (الدفعة 5: short /i/: Fish)
+- الدفعة 17 · `en_s2_e085`: مكرر مع en_s2_e019 (الدفعة 4: long A: Rain)
+- الدفعة 17 · `en_s3_e082`: مكرر مع EN-0040 (They are happy)
+- الدفعة 17 · `en_s3_e084`: مكرر مع en_s3_e043 (الدفعة 9: This is Ahmed. His bag …)
+- الدفعة 17 · `en_s4_e081`: مكرر مع en_s4_e041 (الدفعة 9: At 8 p.m. yesterday, I was reading a book)
+- الدفعة 17 · `en_s5_e082`: مكرر مع en_s6_e009 (الدفعة 2: If I had more free time, I would …)
+- الدفعة 17 · `en_s5_e083`: مكرر مع en_s5_e042 (الدفعة 9: She enjoys swimming)
+- الدفعة 17 · `en_s5_e084`: مكرر مع EN-0465 (This is the school where my mother works)
+- الدفعة 17 · `en_s6_e082`: مكرر مع en_s6_e010 (الدفعة 2: asked me where I lived)
+- الدفعة 18 · `en_s2_e088`: مكرر مع en_s2_e021 (الدفعة 5: Which word begins with /bl/? Blue)
+- الدفعة 18 · `en_s2_e090`: مكرر مع EN-0075 (صوت ee الطويل: Tree، والخيارات نفسها في en_s2_e043)
+- الدفعة 18 · `en_s3_e086`: مكرر مع EN-0064 (My father goes to work every day)
+- الدفعة 18 · `en_s3_e088`: مكرر مع en_s4_e037 (الدفعة 8: Yesterday, we watched a movie)
+- الدفعة 18 · `en_s4_e090`: مكرر مع EN-0460 (Mona always brushes her teeth before sleeping)
+- الدفعة 18 · `en_s5_e090`: مكرر مع en_s6_e005 (الدفعة 1: He said that he was tired)
+- الدفعة 18 · `en_s6_e090`: مكرر مع en_s6_e080 (الدفعة 16: By next June, they will have completed …)
+- الدفعة 18 · `en_s7_e089`: مكرر مع en_s7_e031 (الدفعة 7: It is essential that every applicant complete the form)
+- الدفعة 19 · `en_s2_e093`: مكرر مع en_s2_e013 (الدفعة 3: st)
+- الدفعة 19 · `en_s3_e091`: مكرر مع en_s3_e061 (الدفعة 13: The children play in the park every afternoon)
+- الدفعة 19 · `en_s3_e093`: مكرر مع en_s3_e041 (الدفعة 9: I visited my grandmother)
+- الدفعة 19 · `en_s3_e095`: مكرر مع EN-0336 (I wanted to play outside, but it was raining)
+- الدفعة 19 · `en_s6_e095`: مكرر مع EN-0426 (I had my hair cut yesterday)
+- الدفعة 19 · `en_s7_e093`: مكرر مع en_s7_e084 (الدفعة 17: Having read …)
+- الدفعة 20 · `en_s1_e098`: مكرر مع en_s1_e067 (الدفعة 14: food made from flour: Bread)
+- الدفعة 20 · `en_s2_e099`: مكرر مع en_s2_e008 (الدفعة 2: rhymes with 'cake'، وهو مكرر أيضًا في en_s2_e084)
+- الدفعة 20 · `en_s3_e096`: مكرر مع en_s3_e051 (الدفعة 11: He brushes his teeth every morning)
+- الدفعة 20 · `en_s5_e097`: مكرر مع en_s5_e091 (الدفعة 19: had finished … before her guests arrived)
+- الدفعة 20 · `en_s5_e099`: مكرر مع en_s5_e072 (الدفعة 15: If I lived near the beach, I would go swimming)
+- الدفعة 20 · `en_s6_e098`: مكرر مع en_s6_e058 (الدفعة 12: The documents were signed by the manager yesterday)
+- الدفعة 21 · `en_s1_e101`: مكرر مع en_s1_e059 (الدفعة 12: What do you use to erase pencil marks?)
+- الدفعة 21 · `en_s1_e104`: مكرر مع en_s1_e061 (الدفعة 13: Which drink is made from oranges?)
+- الدفعة 21 · `en_s4_e104`: مكرر مع EN-0283 (We are visiting our cousins … already made plans)
+- الدفعة 21 · `en_s4_e105`: مكرر مع en_s4_e075 (الدفعة 15: You must bring your passport to the airport)
+- الدفعة 21 · `en_s5_e101`: مكرر مع en_s5_e016 (الدفعة 4: He has been studying for two hours)
+- الدفعة 21 · `en_s6_e101`: مكرر مع en_s7_e003 (الدفعة 1: If I had known about the meeting …)
+- الدفعة 21 · `en_s6_e104`: مكرر مع en_s6_e074 (الدفعة 15: He asked me, 'Are you ready?')
+- الدفعة 21 · `en_s6_e105`: مكرر مع en_s6_e084 (الدفعة 17: … ; nevertheless, …)
+- الدفعة 21 · `en_s7_e101`: مكرر مع en_s7_e042 (الدفعة 9: Hardly had I arrived when …)
+- الدفعة 21 · `en_s7_e105`: مكرر مع en_s7_e008 (الدفعة 2: 'meticulous')
 
 ## مكرر حرفيًا (لم يُضف، آليًا)
 
@@ -210,6 +269,60 @@
 - الدفعة 13 · `en_s3_e065`: = `EN-0178`
 - الدفعة 13 · `en_s4_e062`: = `EN-0311`
 - الدفعة 15 · `en_s4_e074`: = `EN-0207`
+- الدفعة 16 · `en_s1_e080`: = `ENB04-en_s1_e016`
+- الدفعة 16 · `en_s2_e077`: = `ENB08-en_s2_e038`
+- الدفعة 16 · `en_s3_e078`: = `ENB01-en_s4_e002`
+- الدفعة 16 · `en_s4_e076`: = `EN-0478`
+- الدفعة 16 · `en_s4_e079`: = `EN-0166`
+- الدفعة 16 · `en_s5_e076`: = `ENB01-en_s6_e001`
+- الدفعة 16 · `en_s5_e077`: = `ENB05-en_s5_e023`
+- الدفعة 16 · `en_s5_e078`: = `ENB01-en_s6_e004`
+- الدفعة 16 · `en_s5_e079`: = `ENB09-en_s4_e044`
+- الدفعة 16 · `en_s7_e076`: = `ENB07-en_s6_e032`
+- الدفعة 17 · `en_s1_e081`: = `ENB02-en_s1_e006`
+- الدفعة 17 · `en_s1_e084`: = `ENB03-en_s1_e013`
+- الدفعة 17 · `en_s2_e081`: = `ENB02-en_s2_e007`
+- الدفعة 17 · `en_s2_e084`: = `ENB02-en_s2_e008`
+- الدفعة 17 · `en_s3_e083`: = `EN-0176`
+- الدفعة 17 · `en_s3_e085`: = `ENB09-en_s3_e044`
+- الدفعة 17 · `en_s4_e082`: = `EN-0115`
+- الدفعة 17 · `en_s4_e083`: = `ENB01-en_s5_e004`
+- الدفعة 17 · `en_s5_e081`: = `EN-0381`
+- الدفعة 17 · `en_s6_e081`: = `ENB13-en_s6_e063`
+- الدفعة 17 · `en_s6_e083`: = `EN-0458`
+- الدفعة 17 · `en_s6_e085`: = `ENB10-en_s6_e047`
+- الدفعة 18 · `en_s1_e086`: = `ENB11-en_s1_e053`
+- الدفعة 18 · `en_s1_e087`: = `ENB04-en_s1_e019`
+- الدفعة 18 · `en_s1_e088`: = `ENB03-en_s1_e012`
+- الدفعة 18 · `en_s1_e090`: = `ENB02-en_s1_e010`
+- الدفعة 18 · `en_s2_e089`: = `ENB11-en_s2_e055`
+- الدفعة 18 · `en_s3_e089`: = `EN-0154`
+- الدفعة 18 · `en_s4_e087`: = `ENB05-en_s4_e023`
+- الدفعة 18 · `en_s4_e089`: = `EN-0479`
+- الدفعة 18 · `en_s5_e087`: = `EN-0226`
+- الدفعة 18 · `en_s5_e089`: = `ENB12-en_s6_e060`
+- الدفعة 18 · `en_s6_e088`: = `ENB04-en_s6_e018`
+- الدفعة 19 · `en_s1_e092`: = `ENB02-en_s1_e009`
+- الدفعة 19 · `en_s1_e094`: = `ENB09-en_s1_e042`
+- الدفعة 19 · `en_s1_e095`: = `EN-0110`
+- الدفعة 19 · `en_s2_e091`: = `ENB03-en_s2_e011`
+- الدفعة 19 · `en_s2_e092`: = `ENB13-en_s2_e062`
+- الدفعة 19 · `en_s4_e094`: = `ENB13-en_s5_e062`
+- الدفعة 19 · `en_s5_e092`: = `ENB11-en_s6_e052`
+- الدفعة 20 · `en_s1_e096`: = `ENB02-en_s1_e008`
+- الدفعة 20 · `en_s1_e097`: = `ENB12-en_s1_e057`
+- الدفعة 20 · `en_s1_e099`: = `ENB14-en_s1_e068`
+- الدفعة 20 · `en_s2_e097`: = `ENB12-en_s2_e057`
+- الدفعة 20 · `en_s2_e098`: = `ENB06-en_s2_e027`
+- الدفعة 20 · `en_s3_e098`: = `EN-0086`
+- الدفعة 20 · `en_s4_e096`: = `ENB05-en_s4_e021`
+- الدفعة 20 · `en_s4_e097`: = `ENB12-en_s4_e057`
+- الدفعة 21 · `en_s1_e103`: = `EN-0080`
+- الدفعة 21 · `en_s2_e101`: = `ENB12-en_s2_e056`
+- الدفعة 21 · `en_s2_e102`: = `ENB15-en_s2_e072`
+- الدفعة 21 · `en_s2_e103`: = `ENB07-en_s2_e032`
+- الدفعة 21 · `en_s3_e103`: = `EN-0201`
+- الدفعة 21 · `en_s5_e105`: = `ENB14-en_s5_e068`
 
 ## تحويل صيغة (ليس خطأ)
 

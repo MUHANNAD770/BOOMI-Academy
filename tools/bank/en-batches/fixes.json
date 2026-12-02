@@ -221,6 +221,34 @@
   "en_s6_e075": {
    "t": "You ___ have forgotten your keys. I saw you put them in your bag.",
    "why": "السياق القديم «They are still on the table» يعني أنه نسيها فعلًا، فلا يناسب «cannot have»: صار السياق دليلًا على الاستحالة (رأيتك تضعها في حقيبتك)"
+  },
+  "en_s7_e081": {
+   "o": [
+    "be",
+    "being",
+    "to be"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد insisted (that he was)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being» و«to be» وهما خطأ نحويًا"
+  },
+  "en_s7_e098": {
+   "o": [
+    "be",
+    "being",
+    "to be"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد recommended (that the proposal is)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being» و«to be» وهما خطأ نحويًا"
+  },
+  "en_s7_e103": {
+   "o": [
+    "have",
+    "having",
+    "to have"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل «requires that every driver has»، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «having» و«to have» وهما خطأ نحويًا"
+  },
+  "en_s1_e093": {
+   "topic": "Nature",
+   "why": "الموضوع «Weather» لا يناسب سؤال النجوم في الليل: صار «Nature»"
   }
  },
  "skip": {
@@ -344,6 +372,55 @@
   "en_s1_e075": "مكرر مع en_s1_e033 (الدفعة 7: Toothbrush)",
   "en_s2_e072": "مكرر مع en_s2_e003 (الدفعة 1: a القصير في Map)",
   "en_s6_e071": "مكرر مع en_s5_e021 (الدفعة 5: had prepared dinner before the guests arrived)",
-  "en_s7_e071": "مكرر مع en_s7_e008 (الدفعة 2: 'meticulous')"
+  "en_s7_e071": "مكرر مع en_s7_e008 (الدفعة 2: 'meticulous')",
+  "en_s3_e076": "مكرر مع en_s3_e071 (الدفعة 15: My brother ___ football every weekend)",
+  "en_s3_e077": "مكرر مع EN-0061 (She has an orange)",
+  "en_s3_e080": "مكرر مع en_s3_e001 (الدفعة 1: Sara … She is)",
+  "en_s4_e077": "مكرر مع EN-0112 (An elephant is bigger than …)",
+  "en_s5_e080": "مكرر مع en_s6_e005 (الدفعة 1: He said that he was tired)",
+  "en_s6_e077": "مكرر مع en_s6_e017 (الدفعة 4: If he had studied harder, he would have passed the exam)",
+  "en_s7_e077": "مكرر مع en_s7_e004 (الدفعة 1: 'significant' = Important)",
+  "en_s7_e078": "مكرر مع en_s7_e006 (الدفعة 2: If she had taken the job, she would live in London now)",
+  "en_s1_e082": "مكرر مع EN-0034 (طعام من الحليب: Cheese)",
+  "en_s1_e085": "مكرر مع en_s1_e014 (الدفعة 3: ماذا تفعل قبل النوم؟ Brush my teeth)",
+  "en_s3_e082": "مكرر مع EN-0040 (They are happy)",
+  "en_s3_e084": "مكرر مع en_s3_e043 (الدفعة 9: This is Ahmed. His bag …)",
+  "en_s4_e081": "مكرر مع en_s4_e041 (الدفعة 9: At 8 p.m. yesterday, I was reading a book)",
+  "en_s5_e082": "مكرر مع en_s6_e009 (الدفعة 2: If I had more free time, I would …)",
+  "en_s5_e083": "مكرر مع en_s5_e042 (الدفعة 9: She enjoys swimming)",
+  "en_s6_e082": "مكرر مع en_s6_e010 (الدفعة 2: asked me where I lived)",
+  "en_s5_e084": "مكرر مع EN-0465 (This is the school where my mother works)",
+  "en_s2_e088": "مكرر مع en_s2_e021 (الدفعة 5: Which word begins with /bl/? Blue)",
+  "en_s2_e090": "مكرر مع EN-0075 (صوت ee الطويل: Tree، والخيارات نفسها في en_s2_e043)",
+  "en_s3_e086": "مكرر مع EN-0064 (My father goes to work every day)",
+  "en_s3_e088": "مكرر مع en_s4_e037 (الدفعة 8: Yesterday, we watched a movie)",
+  "en_s4_e090": "مكرر مع EN-0460 (Mona always brushes her teeth before sleeping)",
+  "en_s5_e090": "مكرر مع en_s6_e005 (الدفعة 1: He said that he was tired)",
+  "en_s6_e090": "مكرر مع en_s6_e080 (الدفعة 16: By next June, they will have completed …)",
+  "en_s7_e089": "مكرر مع en_s7_e031 (الدفعة 7: It is essential that every applicant complete the form)",
+  "en_s2_e082": "مكرر مع en_s2_e022 (الدفعة 5: short /i/: Fish)",
+  "en_s2_e085": "مكرر مع en_s2_e019 (الدفعة 4: long A: Rain)",
+  "en_s2_e093": "مكرر مع en_s2_e013 (الدفعة 3: st)",
+  "en_s3_e091": "مكرر مع en_s3_e061 (الدفعة 13: The children play in the park every afternoon)",
+  "en_s3_e093": "مكرر مع en_s3_e041 (الدفعة 9: I visited my grandmother)",
+  "en_s3_e095": "مكرر مع EN-0336 (I wanted to play outside, but it was raining)",
+  "en_s6_e095": "مكرر مع EN-0426 (I had my hair cut yesterday)",
+  "en_s7_e093": "مكرر مع en_s7_e084 (الدفعة 17: Having read …)",
+  "en_s1_e098": "مكرر مع en_s1_e067 (الدفعة 14: food made from flour: Bread)",
+  "en_s2_e099": "مكرر مع en_s2_e008 (الدفعة 2: rhymes with 'cake'، وهو مكرر أيضًا في en_s2_e084)",
+  "en_s3_e096": "مكرر مع en_s3_e051 (الدفعة 11: He brushes his teeth every morning)",
+  "en_s5_e097": "مكرر مع en_s5_e091 (الدفعة 19: had finished … before her guests arrived)",
+  "en_s5_e099": "مكرر مع en_s5_e072 (الدفعة 15: If I lived near the beach, I would go swimming)",
+  "en_s6_e098": "مكرر مع en_s6_e058 (الدفعة 12: The documents were signed by the manager yesterday)",
+  "en_s1_e101": "مكرر مع en_s1_e059 (الدفعة 12: What do you use to erase pencil marks?)",
+  "en_s1_e104": "مكرر مع en_s1_e061 (الدفعة 13: Which drink is made from oranges?)",
+  "en_s4_e104": "مكرر مع EN-0283 (We are visiting our cousins … already made plans)",
+  "en_s4_e105": "مكرر مع en_s4_e075 (الدفعة 15: You must bring your passport to the airport)",
+  "en_s5_e101": "مكرر مع en_s5_e016 (الدفعة 4: He has been studying for two hours)",
+  "en_s6_e101": "مكرر مع en_s7_e003 (الدفعة 1: If I had known about the meeting …)",
+  "en_s6_e104": "مكرر مع en_s6_e074 (الدفعة 15: He asked me, 'Are you ready?')",
+  "en_s6_e105": "مكرر مع en_s6_e084 (الدفعة 17: … ; nevertheless, …)",
+  "en_s7_e101": "مكرر مع en_s7_e042 (الدفعة 9: Hardly had I arrived when …)",
+  "en_s7_e105": "مكرر مع en_s7_e008 (الدفعة 2: 'meticulous')"
  }
 }
