@@ -227,17 +227,20 @@ test('Gemini AI tutor backend is configured, and no server-side speech/TTS remai
   if (prevGem === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = prevGem;
 });
 
-test('Device voice engine: speechSynthesis only, on tap only, full diacritics, right language, no overlap', () => {
+test('Voice engine: Gemini first, device voice fallback, on tap only, full diacritics, right language, no overlap', async () => {
   const voice = fs.readFileSync(path.join(ROOT, 'src', 'shared', 'voice.js'), 'utf8');
   assert(/speechSynthesis/.test(voice) && /SpeechSynthesisUtterance/.test(voice), 'voice.js must use the device speech engine');
-  assert(!/fetch\(|new Audio\(|AudioContext|gemini|edge-tts|\/api\/tts/i.test(voice.replace(/\/\*[\s\S]*?\*\//g, '')), 'voice.js must not fetch or play any audio files or use external engines');
+  assert(/\/\.netlify\/functions\/speak/.test(voice) && fs.existsSync(path.join(ROOT, 'netlify', 'functions', 'speak.mjs')), 'Gemini speech goes through netlify/functions/speak.mjs');
+  const fn = fs.readFileSync(path.join(ROOT, 'netlify', 'functions', 'speak.mjs'), 'utf8');
+  assert(/process\.env\.GEMINI_API_KEY/.test(fn) && /getStore/.test(fn) && /responseModalities: \['AUDIO'\]/.test(fn), 'speak.mjs: key from env only, generate once and save in Blobs');
+  assert(!/edge-tts|audio\/clips|AudioContext/i.test(voice.replace(/\/\*[\s\S]*?\*\//g, '')), 'No old engines in voice.js');
   const vm = require('vm');
   const spoken = [], listeners = {};
   const SS = { speaking: false, paused: false, cancels: 0, speak(u) { spoken.push(u); }, cancel() { this.cancels++; }, pause() {}, resume() {},
     getVoices: () => [{ lang: 'ar-SA', name: 'Arabic', default: false, localService: true }, { lang: 'en-US', name: 'English', default: true, localService: true }], addEventListener() {} };
   function Utt(t) { this.text = t; }
   const doc = { addEventListener: (t, f) => { (listeners[t] = listeners[t] || []).push(f); }, getElementById: () => null, querySelectorAll: () => [], createElement: () => ({ setAttribute() {}, remove() {} }), body: { appendChild() {} }, hidden: false };
-  const win = { speechSynthesis: SS, SpeechSynthesisUtterance: Utt, document: doc, navigator: { userAgent: 'test', language: 'ar' }, localStorage: { removeItem() {} }, addEventListener() {}, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, P: { snd: 1 }, h() {} };
+  const win = { speechSynthesis: SS, SpeechSynthesisUtterance: Utt, document: doc, navigator: { userAgent: 'test', language: 'ar' }, localStorage: { removeItem() {} }, addEventListener() {}, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, P: { snd: 1, vsrc: 'device' }, h() {} };
   win.window = win;
   vm.createContext(win);
   vm.runInContext(voice, win);
@@ -260,6 +263,23 @@ test('Device voice engine: speechSynthesis only, on tap only, full diacritics, r
   const n = spoken.length;
   win.say('دَرْسٌ جَدِيدٌ', 'ar');
   assert.strictEqual(spoken.length, n, 'Opening a new lesson must not start speech by itself');
+
+  /* Gemini: يُطلب النص بتشكيله كما هو، ويُشغَّل؛ وإذا تعذّر الخادم يكمل بصوت الجهاز */
+  const urls = [], played = [];
+  win.P.vsrc = 'gemini';
+  win.fetch = async u => { urls.push(u); return u.includes('fail') ? { ok: false, status: 503, headers: { get: () => 'application/json' } } : { ok: true, status: 200, headers: { get: () => 'audio/wav' }, blob: async () => ({ size: 100 }) }; };
+  win.URL = { createObjectURL: () => 'blob:x', revokeObjectURL() {} };
+  win.Audio = function () { const a = this; a.pause = () => {}; a.play = () => { played.push(a.src); setTimeout(() => a.onended && a.onended(), 5); return Promise.resolve(); }; };
+  win.navigator.onLine = true; win.AbortController = AbortController;
+  tap();
+  await new Promise(r => { win.say('بَيْتٌ', 'ar', r); });
+  assert(decodeURIComponent(urls[0]).includes('t=بَيْتٌ') && urls[0].startsWith('/.netlify/functions/speak?l=ar'), 'Gemini request keeps full diacritics');
+  assert(played.includes('blob:x'), 'Gemini audio is played');
+  const before = spoken.length;
+  tap();
+  win.say('fail كَلِمَةٌ', 'ar');
+  await new Promise(r => setTimeout(r, 100));
+  assert(spoken.length > before, 'If Gemini fails the device voice speaks instead');
 });
 
 test('Boomi chat UI removes covering chips/buttons, uses collapsible drawer, and disables local fake replies', () => {
