@@ -65,7 +65,7 @@ for e in rows:
     n = e['b']; L = log.setdefault(n, NEWLOG()); L['recv'] += 1
     sn = int(e['id'][4]); fx = FX['fix'].get(e['id'], {})
     t = fx.get('t', e['t']); fmt = []
-    q = {'id': f'ENB{n:02d}-{e["id"]}', 'src': e['id'], 'topic': e['topic'], 'd': LEVEL[sn], 'pt': e['pt'], 'e': fx.get('e', ''), 'ty': 'multiple_choice'}
+    q = {'id': f'ENB{n:02d}-{e["id"]}', 'src': e['id'], 'topic': fx.get('topic', e['topic']), 'd': LEVEL[sn], 'pt': e['pt'], 'e': fx.get('e', ''), 'ty': 'multiple_choice'}
     em = EMO.findall(t)
     if em: q['img'] = em[0]; t = EMO.sub('', t).replace(' :', ':'); fmt.append('الرمز التعبيري صار صورة')
     m = re.match(r'^(.*?)\s*\(([^()]*[؀-ۿ][^()]*)\)\s*$', t)
