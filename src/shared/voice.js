@@ -64,7 +64,9 @@
   const G = { at: -1e9, ep: -1, chainAt: -1e9, chainEp: -1 };
   const gesture = () => { G.at = Date.now(); G.ep = navEpoch; unlockAudio(); };
   ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.addEventListener(t, gesture, { capture: true, passive: true }));
-  const allowed = () => (G.ep === navEpoch && Date.now() - G.at < 3500) || (G.chainEp === navEpoch && Date.now() - G.chainAt < 1500);
+  /* لا صوت عند فتح الموقع أو صفحة/درس جديد حتى يضغط الطالب فيها؛ بعد أول ضغطة في الصفحة يتكلّم بومي فيها عاديًا
+     (جولات الألعاب، الخطوة التالية في الدرس، قراءة القصة متتابعة) */
+  const allowed = () => G.ep === navEpoch || (G.chainEp === navEpoch && Date.now() - G.chainAt < 1500);
 
   /* ---------- تنظيف النص: لا نطق للأكواد أو الروابط أو أسماء الملفات أو الرموز. التشكيل يبقى كاملًا كما كُتب ---------- */
   function cleanSpeechText(raw) {

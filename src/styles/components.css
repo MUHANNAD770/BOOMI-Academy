@@ -1248,3 +1248,4 @@ html.bm-open #mc {
 .pm-card .pm-st li{min-width:0;flex-wrap:wrap;row-gap:2px}
 .pm-card .pm-st{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}
 .pm-card .pm-st li b{white-space:normal;text-align:end}
+.ct-read{margin:6px 0 10px}.practice-prompt .alt{margin-top:8px}

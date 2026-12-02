@@ -1,6 +1,6 @@
 # add_ar_batches.py — يضيف دفعات تمارين العربية المراجَعة إلى data/ar-bank.json.
 #  • الدفعة ١: batch-01.raw.json (كما أُرسلت) + batch-01.json (مصحَّحة ومشكولة كاملة، fix/skip لكل تمرين).
-#  • الدفعات ٢–٢٦: batches-*.raw.txt (كما أُرسلت، سطر لكل تمرين، «!» = تصحيح أرسله صاحب المشروع) + fixes-02-26.json (التصحيحات وما لم يُضف).
+#  • الدفعات ٢–٣٣: batches-*.raw.txt (كما أُرسلت، سطر لكل تمرين، «!» = تصحيح أرسله صاحب المشروع) + fixes.json (التصحيحات وما لم يُضف).
 #  • كل تشغيل يعيد بناء دروس الدفعات كلها من جديد (لا تكرار ولا فقدان)، ويحذف آليًا المكرر حرفيًا (السؤال والجواب نفسهما بعد حذف التشكيل)
 #    مع البنك الأصلي أو أي تمرين سابق، ويرفض: جوابًا ليس ضمن الخيارات، خيارات مكررة، ترتيبًا لا يطابق الجواب، معرّفًا مكررًا.
 #  • المعرّف في البنك: ARB<رقم الدفعة>-<المعرّف الأصلي> (مثل ARB07-s3_e30)؛ المعرّف الأصلي محفوظ في الحقل src.
@@ -68,8 +68,8 @@ for e in B['exercises']:
     if e.get('fix'): L['fix'][e['id']] = e['fix']
     add(e['stage'], q, L)
 
-# ---------- الدفعات ٢–٢٦ (ملفات خام + تصحيحات) ----------
-FX = json.load(open(os.path.join(BD, 'fixes-02-26.json'), encoding='utf8'))
+# ---------- الدفعات ٢–٣٣ (ملفات خام + تصحيحات) ----------
+FX = json.load(open(os.path.join(BD, 'fixes.json'), encoding='utf8'))
 rows, over, b = [], {}, 0
 for f in sorted(glob.glob(os.path.join(BD, 'batches-*.raw.txt'))):
     for ln in open(f, encoding='utf8'):
@@ -93,7 +93,9 @@ for e in rows:
     if e['p']: q['p'] = e['p']
     if e['ty'] == 'order' or fx.get('order'):
         o = fx.get('o', e['o']); a = fx.get('a', e['a'])
-        q.update({'m': 'order', 'o': o, 'a': a, 'seq': [o.index(x) if x in o else -1 for x in a.split(' ')], 'ty': 'ترتيب', 't': ORDER_Q[fx.get('order', 'v')]})
+        import itertools  # البطاقة قد تكون أكثر من كلمة («في الماءِ»): أول ترتيب يطابق الجواب
+        seq = next((list(pr) for pr in itertools.permutations(range(len(o))) if ' '.join(o[i] for i in pr) == a), [-1])
+        q.update({'m': 'order', 'o': o, 'a': a, 'seq': seq, 'ty': 'ترتيب', 't': ORDER_Q[fx.get('order', 'v')]})
     elif e['ty'] == 'tf' or fx.get('m') == 'tf':
         q.update({'t': 'صَحِيحٌ أَمْ خَطَأٌ: ' + e['t'], 'o': TF, 'a': TF[0] if e['a'] == 'true' else TF[1], 'ty': 'صح أو خطأ'})
     elif e['ty'] == 'match' or fx.get('m') == 'match':
