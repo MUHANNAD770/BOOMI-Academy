@@ -132,6 +132,95 @@
     "he"
    ],
    "why": "الجواب فيه «he» مرتين (He … he) والبطاقات فيها واحدة بحرف صغير: أُضيفت بطاقة «He» لبداية الجملة"
+  },
+  "en_s5_e054": {
+   "o": [
+    "Although",
+    "raining",
+    "it",
+    "was",
+    "we",
+    "went",
+    "outside"
+   ],
+   "why": "الجملة تبدأ بـ «Although» والبطاقة مكتوبة بحرف صغير: صُحّح الحرف الكبير"
+  },
+  "en_s5_e059": {
+   "o": [
+    "Although",
+    "was",
+    "cold",
+    "we",
+    "went",
+    "outside",
+    "it"
+   ],
+   "why": "كلمة «it» في الجواب وليست بين البطاقات (كما لاحظتَ)، و«although» بحرف صغير: أُضيفت بطاقة it وصُحّح الحرف الكبير"
+  },
+  "en_s5_e064": {
+   "o": [
+    "because",
+    "missed",
+    "she",
+    "the",
+    "train",
+    "was",
+    "late",
+    "She"
+   ],
+   "why": "«she» في الجواب مرتين والبطاقات فيها واحدة (كما لاحظتَ): أُضيفت بطاقة «She» لبداية الجملة"
+  },
+  "en_s5_e069": {
+   "o": [
+    "Although",
+    "was",
+    "tired",
+    "she",
+    "finished",
+    "her",
+    "work",
+    "she"
+   ],
+   "why": "«she» في الجواب مرتين والبطاقات فيها واحدة، و«although» بحرف صغير: أُضيفت بطاقة she وصُحّح الحرف الكبير"
+  },
+  "en_s5_e074": {
+   "o": [
+    "If",
+    "you",
+    "need",
+    "help",
+    "call",
+    "me"
+   ],
+   "why": "لا كلمة ناقصة فيه؛ الفرق حالة الحرف فقط: البطاقة «if» والجملة تبدأ بـ «If»، فصُحّح الحرف الكبير"
+  },
+  "en_s7_e060": {
+   "o": [
+    "The committee recommends that he attend the meeting.",
+    "The committee recommends him to attending the meeting.",
+    "The committee recommends him attends the meeting."
+   ],
+   "why": "«recommends that he attends» مقبولة في الإنجليزية البريطانية، فكان في السؤال جوابان صحيحان: استُبدلت بجملة خاطئة نحويًا"
+  },
+  "en_s7_e065": {
+   "o": [
+    "It is important that she submit the form today.",
+    "It is important that she submitting the form today.",
+    "It is important she submitting the form today."
+   ],
+   "why": "«that she submits» مقبولة في الإنجليزية البريطانية، فكان في السؤال جوابان صحيحان: استُبدلت بجملة خاطئة نحويًا"
+  },
+  "en_s2_e069": {
+   "o": [
+    "Whale",
+    "Sale",
+    "Tail"
+   ],
+   "why": "«While» تبدأ بـ wh أيضًا، فكان في السؤال جوابان صحيحان: استُبدلت بـ «Tail»"
+  },
+  "en_s6_e075": {
+   "t": "You ___ have forgotten your keys. I saw you put them in your bag.",
+   "why": "السياق القديم «They are still on the table» يعني أنه نسيها فعلًا، فلا يناسب «cannot have»: صار السياق دليلًا على الاستحالة (رأيتك تضعها في حقيبتك)"
   }
  },
  "skip": {
@@ -215,6 +304,46 @@
   "en_s6_e047": "مكرر مع en_s6_e012 (الدفعة 3: If they had left earlier, they would have caught the bus)",
   "en_s6_e049": "مكرر مع EN-0376 (decided to learn a new language)",
   "en_s7_e046": "مكرر مع en_s7_e013 (الدفعة 3: 'ambiguous')",
-  "en_s7_e050": "مكرر مع en_s7_e034 (الدفعة 7: 'substantial')"
+  "en_s7_e050": "مكرر مع en_s7_e034 (الدفعة 7: 'substantial')",
+  "en_s1_e052": "مكرر في المعنى مع en_s1_e021 (الدفعة 5: أين تنام؟)",
+  "en_s2_e053": "مكرر مع en_s2_e034 (الدفعة 7: ph في Phone)، وفيه الخطأ نفسه: /ph/ ليس صوتًا",
+  "en_s2_e054": "مكرر مع en_s2_e032 (الدفعة 7: gr في Green)",
+  "en_s3_e053": "مكرر مع EN-0061 (She has an orange)",
+  "en_s3_e055": "مكرر مع EN-0086 (The picture is on the wall)",
+  "en_s4_e052": "مكرر مع EN-0113 (… is faster than a bicycle)",
+  "en_s4_e055": "مكرر مع en_s6_e014 (الدفعة 3: You must not park here)",
+  "en_s5_e052": "مكرر مع EN-0232 (If you study hard, you will pass the exam)",
+  "en_s6_e053": "مكرر مع en_s6_e002 (الدفعة 1: English is spoken …)",
+  "en_s7_e051": "مكرر مع en_s7_e032 (الدفعة 7: 'pragmatic')",
+  "en_s7_e054": "مكرر مع en_s7_e016 (الدفعة 4: No sooner had … than)",
+  "en_s1_e056": "مكرر مع EN-0031 (الحيوان الذي يعطينا الحليب: Cow)",
+  "en_s1_e060": "مكرر مع EN-0022 (ماذا نقول لمن يساعدنا: Thank you)",
+  "en_s2_e057": "مكرر مع en_s2_e026 (الدفعة 6: e القصير في Bed)",
+  "en_s2_e058": "مكرر مع en_s2_e027 (الدفعة 6: tr في Tree)",
+  "en_s3_e059": "مكرر مع EN-0154 (It belongs to me. It is mine)",
+  "en_s3_e060": "مكرر مع EN-0434 (between the bank and …)",
+  "en_s6_e056": "مكرر مع en_s6_e011 (الدفعة 3: the train had left)",
+  "en_s6_e057": "مكرر مع en_s6_e017 (الدفعة 4: If he had studied harder …)",
+  "en_s6_e060": "مكرر مع en_s5_e034 (الدفعة 7: The man whose car was stolen)",
+  "en_s1_e062": "مكرر مع en_s1_e008 (الدفعة 2: الحيوان الذي يطير: Bird)",
+  "en_s4_e061": "مكرر مع en_s4_e006 (الدفعة 2: bought a new …)",
+  "en_s4_e063": "مكرر مع en_s4_e029 (الدفعة 6: How often do you exercise?)",
+  "en_s5_e065": "مكرر مع EN-0465 (the school where my mother works)",
+  "en_s6_e062": "مكرر مع en_s7_e006 (الدفعة 2: If she had taken the job, she would live in London now)؛ لذلك لم يُضف واقتراح would be living لم يلزم",
+  "en_s7_e061": "مكرر مع en_s7_e027 (الدفعة 6: 'concise')",
+  "en_s1_e066": "مكرر مع en_s1_e017 (الدفعة 4: Dolphin)",
+  "en_s1_e068": "مكرر مع en_s1_e026 (الدفعة 6: father's brother = Uncle)",
+  "en_s1_e069": "مكرر مع en_s1_e010 (الدفعة 2: العطش ← Water)",
+  "en_s2_e070": "مكرر مع en_s2_e008 (الدفعة 2: rhymes with 'cake' ← Lake)",
+  "en_s4_e069": "مكرر مع EN-0113 (… is faster than …)",
+  "en_s4_e070": "مكرر مع EN-0210 (The students listened carefully)",
+  "en_s6_e070": "مكرر مع en_s6_e006 (الدفعة 2: You should have told me earlier)",
+  "en_s7_e066": "مكرر مع en_s7_e017 (الدفعة 4: 'inevitable')",
+  "en_s1_e072": "مكرر مع en_s1_e032 (الدفعة 7: Airplane)",
+  "en_s1_e074": "مكرر مع EN-0033 (نسمع بـ Ears)",
+  "en_s1_e075": "مكرر مع en_s1_e033 (الدفعة 7: Toothbrush)",
+  "en_s2_e072": "مكرر مع en_s2_e003 (الدفعة 1: a القصير في Map)",
+  "en_s6_e071": "مكرر مع en_s5_e021 (الدفعة 5: had prepared dinner before the guests arrived)",
+  "en_s7_e071": "مكرر مع en_s7_e008 (الدفعة 2: 'meticulous')"
  }
 }
