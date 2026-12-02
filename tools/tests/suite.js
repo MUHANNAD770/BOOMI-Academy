@@ -206,12 +206,12 @@ test('Gemini AI tutor backend is configured, and no server-side speech/TTS remai
   assert(/ThinkingLevel\.LOW/.test(aiProv), 'Must configure ThinkingLevel.LOW for fast non-empty replies');
   assert(/streamGemini/.test(aiProv) && /streamGemini/.test(srv), 'Tutor streaming must stay wired');
   assert(!/tts|synthesizeSpeech|streamSpeech|audio-storage|audio-db/i.test(srv), 'server.js must not contain speech/TTS routes');
-  for (const f of ['server/tts-provider.js', 'server/audio-storage.js', 'server/audio-db.js', 'server/audio-catalog.js', 'netlify/functions/tts.js', 'netlify/functions/edge-tts.mjs', 'netlify/functions/myvoice.mjs', 'netlify/functions/studio.mjs', 'audio/clips', 'src/voice/clips.js', 'src/voice/myvoice.js', 'src/voice/studio.js', 'tools/clips', 'tools/voice-server'])
+  for (const f of ['server/tts-provider.js', 'server/audio-storage.js', 'server/audio-db.js', 'server/audio-catalog.js', 'netlify/functions/tts.js', 'netlify/functions/myvoice.mjs', 'netlify/functions/studio.mjs', 'audio/clips', 'src/voice/clips.js', 'src/voice/myvoice.js', 'src/voice/studio.js', 'tools/clips', 'tools/voice-server'])
     assert(!fs.existsSync(path.join(ROOT, f)), 'Old speech system file must be removed: ' + f);
   const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
-  assert(!/tts|audio\/clips/.test(toml), 'netlify.toml must not route or cache old speech files');
+  assert(!/audio\/clips|\/api\/tts/.test(toml), 'netlify.toml must not route or cache old speech files');
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-  assert(!pkg.dependencies.ws && !Object.keys(pkg.scripts).some(k => /audio/.test(k)), 'Old speech dependencies and scripts must be removed');
+  assert(!Object.keys(pkg.scripts).some(k => /audio/.test(k)), 'Old speech scripts must be removed');
 
   const { resolveProvider } = require(path.join(ROOT, 'server', 'gemini-client.js'));
   const envEx = fs.readFileSync(path.join(ROOT, '.env.example'), 'utf8');
@@ -233,7 +233,7 @@ test('Voice engine: Gemini first, device voice fallback, on tap only, full diacr
   assert(/\/\.netlify\/functions\/speak/.test(voice) && fs.existsSync(path.join(ROOT, 'netlify', 'functions', 'speak.mjs')), 'Gemini speech goes through netlify/functions/speak.mjs');
   const fn = fs.readFileSync(path.join(ROOT, 'netlify', 'functions', 'speak.mjs'), 'utf8');
   assert(/process\.env\.GEMINI_TTS_KEY/.test(fn) && /getStore/.test(fn) && /responseModalities: \['AUDIO'\]/.test(fn), 'speak.mjs: key from env only, generate once and save in Blobs');
-  assert(!/edge-tts|audio\/clips|AudioContext/i.test(voice.replace(/\/\*[\s\S]*?\*\//g, '')), 'No old engines in voice.js');
+  assert(!/audio\/clips|AudioContext/i.test(voice.replace(/\/\*[\s\S]*?\*\//g, '')), 'No old engines in voice.js');
   const vm = require('vm');
   const spoken = [], listeners = {};
   const SS = { speaking: false, paused: false, cancels: 0, speak(u) { spoken.push(u); }, cancel() { this.cancels++; }, pause() {}, resume() {},
@@ -273,7 +273,7 @@ test('Voice engine: Gemini first, device voice fallback, on tap only, full diacr
   win.navigator.onLine = true; win.AbortController = AbortController;
   tap();
   await new Promise(r => { win.say('بَيْتٌ', 'ar', r); });
-  assert(decodeURIComponent(urls[0]).includes('t=بَيْتٌ') && urls[0].startsWith('/.netlify/functions/speak?l=ar'), 'Gemini request keeps full diacritics');
+  assert(decodeURIComponent(urls[0]).includes('t=بَيْتٌ') && urls[0].startsWith('/.netlify/functions/edge-tts?w=male&l=ar'), 'Server voice request keeps full diacritics (free Edge voice first)');
   assert(played.includes('blob:x'), 'Gemini audio is played');
   const before = spoken.length;
   tap();

@@ -1,5 +1,6 @@
 /* src/shared/voice.js — نطق بومي:
-   (١) Google Gemini TTS عبر netlify/functions/speak.mjs (مفتاح مجاني من Google AI Studio): صوت واحد واضح لا يعتمد على إعدادات الهاتف.
+   (١) صوت بومي من الخادم: Microsoft Edge العصبي المجاني بلا مفتاح (edge-tts.mjs)، ثم Google Gemini TTS إن أُضيف مفتاحه (speak.mjs):
+       صوت واحد واضح لا يعتمد على إعدادات الهاتف.
        كل نص يُولَّد مرة واحدة ويُحفظ على الخادم وفي الجهاز، فيُسمع بعدها فورًا.
    (٢) صوت الجهاز (Web Speech API: speechSynthesis) احتياطًا فقط: بلا إنترنت، أو إذا تعذّر Gemini.
    • العربي يُنطق بلغة عربية يدعمها الجهاز، والإنجليزي بالإنجليزية؛ النص المختلط يُقسَّم إلى أجزاء كل جزء بلغته.
@@ -204,34 +205,45 @@
 
   /* ---------- Gemini: الصوت من الخادم (يُحفظ في الجهاز بعد أول مرة) ---------- */
   const SC = 'hurufi-speech-v1', MEM = new Map();
-  let AU = null, AUend = null, unlocked = false, offUntil = 0;
+  let AU = null, AUend = null, unlocked = false;
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
   /* الجوال (خاصة iPhone) يسمح بتشغيل الصوت بعد ضغطة فقط: نفتح عنصر الصوت عند أول ضغطة ثم نستعمله دائمًا */
   function unlockAudio() {
     if (unlocked) return;
     try { AU = AU || new Audio(); AU.src = SILENT; const pr = AU.play(); unlocked = true; if (pr && pr.catch) pr.catch(() => { unlocked = false; }); } catch (_) {}
   }
-  const useGemini = () => BumiVoiceConfig.getSettings().provider === 'gemini' && navigator.onLine !== false && Date.now() > offUntil;
-  const urlOf = (t, l) => '/.netlify/functions/speak?l=' + (l === 'en' ? 'en' : 'ar') + '&t=' + encodeURIComponent(t);
+  /* صوت الخادم: (أ) Microsoft Edge العصبي المجاني بلا مفتاح (netlify/functions/edge-tts.mjs، المعلّم Hamed / Andrew)،
+     (ب) Gemini إن أُضيف مفتاحه (netlify/functions/speak.mjs). كلاهما يُحفظ على الخادم وفي الجهاز بعد أول مرة */
+  const OFF = { edge: 0, gem: 0 };
+  const useGemini = () => BumiVoiceConfig.getSettings().provider === 'gemini' && navigator.onLine !== false && (Date.now() > OFF.edge || Date.now() > OFF.gem);
+  const SRC = [
+    ['edge', (t, l) => '/.netlify/functions/edge-tts?w=male&l=' + (l === 'en' ? 'en' : 'ar') + '&t=' + encodeURIComponent(t), 'audio/mpeg'],
+    ['gem', (t, l) => '/.netlify/functions/speak?l=' + (l === 'en' ? 'en' : 'ar') + '&t=' + encodeURIComponent(t), 'audio/wav']
+  ];
+  async function fetchOne(u, type, off) {
+    let c = null;
+    try { c = window.caches && await caches.open(SC); const h = c && await c.match(u); if (h) return await h.blob(); } catch (_) {}
+    if (Date.now() < OFF[off]) return null;
+    const ac = new AbortController(), k = setTimeout(() => ac.abort(), 12000);
+    try {
+      const r = await fetch(u, { signal: ac.signal });
+      if (!r.ok || !/audio/.test(r.headers.get('content-type') || '')) {
+        if ([401, 403, 429, 502, 503].includes(r.status)) OFF[off] = Date.now() + 10 * 60e3; /* بلا مفتاح، تجاوز الحد، أو الخدمة متوقفة: نتركها ١٠ دقائق */
+        return null;
+      }
+      const b = await r.blob();
+      if (c) try { await c.put(u, new Response(b, { headers: { 'content-type': type } })); } catch (_) {}
+      return b;
+    } catch (_) { return null; } finally { clearTimeout(k); }
+  }
   function speech(t, l) {
-    const u = urlOf(t, l);
-    if (MEM.has(u)) return MEM.get(u);
+    const key = l + '|' + t;
+    if (MEM.has(key)) return MEM.get(key);
     const pr = (async () => {
-      let c = null;
-      try { c = window.caches && await caches.open(SC); const h = c && await c.match(u); if (h) return await h.blob(); } catch (_) {}
-      const ac = new AbortController(), k = setTimeout(() => ac.abort(), 12000);
-      try {
-        const r = await fetch(u, { signal: ac.signal });
-        if (!r.ok || !/audio/.test(r.headers.get('content-type') || '')) {
-          if ([401, 403, 429, 503].includes(r.status)) offUntil = Date.now() + 10 * 60e3; /* بلا مفتاح أو تجاوز الحد المجاني: صوت الجهاز ١٠ دقائق */
-          return null;
-        }
-        const b = await r.blob();
-        if (c) try { await c.put(u, new Response(b, { headers: { 'content-type': 'audio/wav' } })); } catch (_) {}
-        return b;
-      } catch (_) { return null; } finally { clearTimeout(k); }
-    })().then(b => { if (!b) MEM.delete(u); return b; });
-    MEM.set(u, pr);
+      for (const [off, url, type] of SRC) { const b = await fetchOne(url(t, l), type, off); if (b && b.size) return b; }
+      return null;
+    })().then(b => { if (!b) MEM.delete(key); return b; });
+    MEM.set(key, pr);
     if (MEM.size > 60) MEM.delete(MEM.keys().next().value);
     return pr;
   }
@@ -256,7 +268,7 @@
   async function runGemini(items, onEnd, job) {
     const tk = say.tk, ep = navEpoch;
     const live = () => tk === say.tk && ep === navEpoch;
-    const segs = items.flatMap(([t, l]) => chunks(t).map(c => [c, l]));
+    const segs = items.flatMap(([t, l]) => splitParts(t, l)).flatMap(([t, l]) => chunks(t).map(c => [c, l])); /* كل جزء بلغته: صوت عربي للعربي وإنجليزي للإنجليزي */
     lastJob = job;
     setState('loading');
     for (let i = 0; i < segs.length; i++) {
@@ -369,10 +381,10 @@
         <h3>🎙️ مصدر الصوت</h3>
         <label for="vs-src">النطق</label>
         <select id="vs-src" onchange="BumiVoiceConfig.updateSettings({provider:this.value})">
-          <option value="gemini" ${cfg.provider === 'gemini' ? 'selected' : ''}>صوت Gemini (لا يحتاج إعدادات الهاتف)</option>
+          <option value="gemini" ${cfg.provider === 'gemini' ? 'selected' : ''}>صوت بومي المجاني (لا يحتاج إعدادات الهاتف)</option>
           <option value="device" ${cfg.provider === 'device' ? 'selected' : ''}>صوت الجهاز</option>
         </select>
-        <p class="mut">صوت Gemini يحتاج الإنترنت أول مرة لكل جملة ثم يُحفظ. بلا إنترنت أو عند تعذّره ينطق بصوت الجهاز تلقائيًا.</p>
+        <p class="mut">صوت بومي عربي عصبي واضح بالتشكيل، يحتاج الإنترنت أول مرة لكل جملة ثم يُحفظ في الجهاز. بلا إنترنت أو عند تعذّره ينطق بصوت الجهاز تلقائيًا.</p>
       </div>
       <div class="voice-plan">
         <h3>🗣️ أصوات هذا الجهاز (الاحتياط)</h3>
