@@ -1,5 +1,7 @@
-/* src/shared/voice.js — نطق بومي بصوت الجهاز فقط (Web Speech API: speechSynthesis).
-   • لا ملفات صوتية، ولا خوادم أو خدمات نطق خارجية، ولا تخزين صوتي: محرّك النطق والأصوات من نظام الهاتف أو الكمبيوتر.
+/* src/shared/voice.js — نطق بومي:
+   (١) Google Gemini TTS عبر netlify/functions/speak.mjs (مفتاح مجاني من Google AI Studio): صوت واحد واضح لا يعتمد على إعدادات الهاتف.
+       كل نص يُولَّد مرة واحدة ويُحفظ على الخادم وفي الجهاز، فيُسمع بعدها فورًا.
+   (٢) صوت الجهاز (Web Speech API: speechSynthesis) احتياطًا فقط: بلا إنترنت، أو إذا تعذّر Gemini.
    • العربي يُنطق بلغة عربية يدعمها الجهاز، والإنجليزي بالإنجليزية؛ النص المختلط يُقسَّم إلى أجزاء كل جزء بلغته.
    • النص يُرسل كما هو بتشكيله الكامل (الحركات والشدّة والتنوين): لا حذف ولا إضافة ولا تصحيح.
    • لا صوت تلقائي: النطق يحدث فقط بعد ضغطة من الطالب في الصفحة الحالية (أو متابعةً لنطق بدأه بضغطته)،
@@ -12,7 +14,7 @@
 
   /* بقايا نظام الصوت القديم في أجهزة المستخدمين: نحذف ذاكرة الأصوات فقط (تبقى ذاكرة الموقع كما هي) */
   try {
-    if (window.caches) caches.keys().then(ks => ks.filter(k => /^hurufi-.*(clips|myvoice|tts|model)/i.test(k)).forEach(k => caches.delete(k))).catch(() => {});
+    if (window.caches) caches.keys().then(ks => ks.filter(k => /^hurufi-.*(clips|myvoice|gemini-tts|model)/i.test(k)).forEach(k => caches.delete(k))).catch(() => {});
     ['hurufi-tts', 'hurufi-studio-tok', 'hurufi-studio-code', 'hurufi-rec-on', 'hurufi-soundcheck', 'hurufiVoiceDev', 'hurufiCollect', 'hurufiPhrases'].forEach(k => localStorage.removeItem(k));
     if (window.indexedDB && indexedDB.deleteDatabase) indexedDB.deleteDatabase('hurufi-studio');
   } catch (_) {}
@@ -26,10 +28,11 @@
       const p = window.P || {};
       const rate = Math.max(0.6, Math.min(1.4, Number(p.rate) || 1));
       const vol = p.vol == null ? 1 : Math.max(0.1, Math.min(1, Number(p.vol)));
-      return { provider: 'device', rate, vol, autoSpeak: false, enabled: !(p.muted || p.snd === 0) };
+      return { provider: p.vsrc === 'device' ? 'device' : 'gemini', rate, vol, autoSpeak: false, enabled: !(p.muted || p.snd === 0) };
     },
     updateSettings(patch = {}) {
       if (!window.P) return this.getSettings();
+      if (patch.provider !== undefined) { P.vsrc = patch.provider === 'device' ? 'device' : 'gemini'; stop(); }
       if (patch.rate !== undefined) P.rate = Math.max(0.6, Math.min(1.4, Number(patch.rate) || 1));
       if (patch.vol !== undefined) P.vol = Math.max(0.1, Math.min(1, Number(patch.vol)));
       if (patch.enabled !== undefined) { P.snd = patch.enabled ? 1 : 0; P.muted = !patch.enabled; if (!patch.enabled) stop(); }
@@ -58,7 +61,7 @@
 
   /* ضغطة الطالب تسمح بالنطق في الصفحة نفسها لمدة قصيرة؛ ونهاية نطقٍ مسموح تسمح بالجزء التالي من السلسلة نفسها (قراءة القصة) */
   const G = { at: -1e9, ep: -1, chainAt: -1e9, chainEp: -1 };
-  const gesture = () => { G.at = Date.now(); G.ep = navEpoch; };
+  const gesture = () => { G.at = Date.now(); G.ep = navEpoch; unlockAudio(); };
   ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.addEventListener(t, gesture, { capture: true, passive: true }));
   const allowed = () => (G.ep === navEpoch && Date.now() - G.at < 3500) || (G.chainEp === navEpoch && Date.now() - G.chainAt < 1500);
 
@@ -148,6 +151,8 @@
     say.tk++;
     clearInterval(keep);
     try { if (HAS) SS.cancel(); } catch (_) {}
+    try { if (AU) { AU.onended = AU.onerror = null; AU.pause(); } } catch (_) {}
+    if (AUend) { const f = AUend; AUend = null; f(); }
     try { document.getElementById('mc')?.classList.remove('phoneme'); } catch (_) {}
     setState('idle');
   }
@@ -197,6 +202,84 @@
     next();
   }
 
+  /* ---------- Gemini: الصوت من الخادم (يُحفظ في الجهاز بعد أول مرة) ---------- */
+  const SC = 'hurufi-speech-v1', MEM = new Map();
+  let AU = null, AUend = null, unlocked = false, offUntil = 0;
+  const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+  /* الجوال (خاصة iPhone) يسمح بتشغيل الصوت بعد ضغطة فقط: نفتح عنصر الصوت عند أول ضغطة ثم نستعمله دائمًا */
+  function unlockAudio() {
+    if (unlocked) return;
+    try { AU = AU || new Audio(); AU.src = SILENT; const pr = AU.play(); unlocked = true; if (pr && pr.catch) pr.catch(() => { unlocked = false; }); } catch (_) {}
+  }
+  const useGemini = () => BumiVoiceConfig.getSettings().provider === 'gemini' && navigator.onLine !== false && Date.now() > offUntil;
+  const urlOf = (t, l) => '/.netlify/functions/speak?l=' + (l === 'en' ? 'en' : 'ar') + '&t=' + encodeURIComponent(t);
+  function speech(t, l) {
+    const u = urlOf(t, l);
+    if (MEM.has(u)) return MEM.get(u);
+    const pr = (async () => {
+      let c = null;
+      try { c = window.caches && await caches.open(SC); const h = c && await c.match(u); if (h) return await h.blob(); } catch (_) {}
+      const ac = new AbortController(), k = setTimeout(() => ac.abort(), 12000);
+      try {
+        const r = await fetch(u, { signal: ac.signal });
+        if (!r.ok || !/audio/.test(r.headers.get('content-type') || '')) {
+          if ([401, 403, 429, 503].includes(r.status)) offUntil = Date.now() + 10 * 60e3; /* بلا مفتاح أو تجاوز الحد المجاني: صوت الجهاز ١٠ دقائق */
+          return null;
+        }
+        const b = await r.blob();
+        if (c) try { await c.put(u, new Response(b, { headers: { 'content-type': 'audio/wav' } })); } catch (_) {}
+        return b;
+      } catch (_) { return null; } finally { clearTimeout(k); }
+    })().then(b => { if (!b) MEM.delete(u); return b; });
+    MEM.set(u, pr);
+    if (MEM.size > 60) MEM.delete(MEM.keys().next().value);
+    return pr;
+  }
+  function playBlob(b, live) {
+    return new Promise(res => {
+      if (!live()) return res(false);
+      AU = AU || new Audio();
+      const url = URL.createObjectURL(b);
+      const done = ok => { if (AUend !== fin) return; AUend = null; try { URL.revokeObjectURL(url); } catch (_) {} res(ok); };
+      const fin = () => done(false);
+      AUend = fin;
+      AU.onended = () => done(true);
+      AU.onerror = () => done(false);
+      AU.src = url;
+      AU.volume = BumiVoiceConfig.getSettings().vol;
+      try { AU.playbackRate = BumiVoiceConfig.getSettings().rate; AU.preservesPitch = true; } catch (_) {}
+      const pr = AU.play();
+      if (pr && pr.then) pr.then(() => { if (live()) setState('playing'); }, () => done(false)); else setState('playing');
+    });
+  }
+  /* أجزاء [نص، لغة] بصوت Gemini؛ أي جزء يتعذّر يكمل هو وما بعده بصوت الجهاز */
+  async function runGemini(items, onEnd, job) {
+    const tk = say.tk, ep = navEpoch;
+    const live = () => tk === say.tk && ep === navEpoch;
+    const segs = items.flatMap(([t, l]) => chunks(t).map(c => [c, l]));
+    lastJob = job;
+    setState('loading');
+    for (let i = 0; i < segs.length; i++) {
+      const b = await speech(segs[i][0], segs[i][1]);
+      if (!live()) return;
+      if (segs[i + 1]) speech(segs[i + 1][0], segs[i + 1][1]);
+      const ok = b ? await playBlob(b, live) : false;
+      if (!live()) return;
+      if (!ok) {
+        if (!HAS) break;
+        return run(segs.slice(i).flatMap(([t, l]) => splitParts(t, l)), onEnd, job);
+      }
+    }
+    if (!live()) return;
+    setState('idle');
+    G.chainAt = Date.now(); G.chainEp = navEpoch;
+    if (typeof onEnd === 'function') try { onEnd(); } catch (_) {}
+  }
+  function speakItems(items, onEnd, job) {
+    if (useGemini()) return runGemini(items, onEnd, job);
+    return run(items.flatMap(([t, l]) => splitParts(t, l)), onEnd, job);
+  }
+
   /* onEnd يُستدعى أيضًا إذا لم يُنطق النص (صامت، بلا دعم، أو بلا ضغطة) كي لا يتوقف الدرس أو اللعبة */
   const later = (fn, ms, ep) => { if (typeof fn === 'function') setTimeout(() => { if (ep === navEpoch) try { fn(); } catch (_) {} }, ms); };
   function say(text, lang = 'ar', onEnd) {
@@ -204,9 +287,9 @@
     const ep = navEpoch;
     const clean = cleanSpeechText(text);
     if (!clean || window.muted()) { later(onEnd, 20, ep); return 0; }
-    if (!HAS) { note('🔇 هذا المتصفح لا يدعم النطق. يمكنك متابعة الدرس بالقراءة'); later(onEnd, 300, ep); return 0; }
     if (!allowed()) { later(onEnd, Math.min(4000, Math.max(500, clean.length * 55)), ep); return 0; }
-    run(splitParts(clean, lang), onEnd, { kind: 'text', text, lang });
+    if (!HAS && !useGemini()) { note('🔇 لا يتوفر النطق الآن. تحقّق من الإنترنت، ويمكنك متابعة الدرس بالقراءة'); later(onEnd, 300, ep); return 0; }
+    speakItems([[clean, lang === 'en' ? 'en' : 'ar']], onEnd, { kind: 'text', text, lang });
     return say.tk;
   }
   say.tk = 0;
@@ -218,14 +301,21 @@
     const ep = navEpoch;
     const L = (Array.isArray(list) ? list : []).map(x => [cleanSpeechText(x && x[0]), (x && x[1]) || 'ar']).filter(x => x[0]);
     if (!L.length || window.muted()) { later(cb, 20, ep); return 0; }
-    if (!HAS) { note('🔇 هذا المتصفح لا يدعم النطق. يمكنك متابعة الدرس بالقراءة'); later(cb, 300, ep); return 0; }
     if (!allowed()) { later(cb, Math.min(4000, Math.max(500, L.reduce((a, x) => a + x[0].length, 0) * 55)), ep); return 0; }
-    run(L.flatMap(([t, l]) => splitParts(t, l)), cb, { kind: 'list', list });
+    if (!HAS && !useGemini()) { note('🔇 لا يتوفر النطق الآن. تحقّق من الإنترنت، ويمكنك متابعة الدرس بالقراءة'); later(cb, 300, ep); return 0; }
+    speakItems(L, cb, { kind: 'list', list });
     return say.tk;
   }
 
-  function pause() { try { if (HAS && SS.speaking) { SS.pause(); setState('paused'); return true; } } catch (_) {} return false; }
-  function resume() { try { if (HAS && playState === 'paused') { SS.resume(); setState('playing'); return true; } } catch (_) {} return false; }
+  function pause() {
+    try { if (AU && AUend && !AU.paused) { AU.pause(); setState('paused'); return true; } } catch (_) {}
+    try { if (HAS && SS.speaking) { SS.pause(); setState('paused'); return true; } } catch (_) {} return false;
+  }
+  function resume() {
+    if (playState !== 'paused') return false;
+    try { if (AU && AUend && AU.paused) { AU.play(); setState('playing'); return true; } } catch (_) {}
+    try { if (HAS) { SS.resume(); setState('playing'); return true; } } catch (_) {} return false;
+  }
   function replay() {
     if (!lastJob) return 0;
     gesture();
@@ -274,9 +364,18 @@
     h(`<section class="sec voice-sec" id="voice-set-sec">
       <button class="link" onclick="goBack()">← رجوع</button>
       <h2>🔊 إعدادات الصوت</h2>
-      <p class="mut">بومي ينطق بصوت جهازك (الهاتف أو الكمبيوتر)، ولا يتكلّم إلا عندما تضغط زر الاستماع 🔊. الأصوات المتاحة تختلف من جهاز لآخر.</p>
+      <p class="mut">بومي لا يتكلّم إلا عندما تضغط زر الاستماع 🔊.</p>
       <div class="voice-plan">
-        <h3>🗣️ أصوات هذا الجهاز</h3>
+        <h3>🎙️ مصدر الصوت</h3>
+        <label for="vs-src">النطق</label>
+        <select id="vs-src" onchange="BumiVoiceConfig.updateSettings({provider:this.value})">
+          <option value="gemini" ${cfg.provider === 'gemini' ? 'selected' : ''}>صوت Gemini (لا يحتاج إعدادات الهاتف)</option>
+          <option value="device" ${cfg.provider === 'device' ? 'selected' : ''}>صوت الجهاز</option>
+        </select>
+        <p class="mut">صوت Gemini يحتاج الإنترنت أول مرة لكل جملة ثم يُحفظ. بلا إنترنت أو عند تعذّره ينطق بصوت الجهاز تلقائيًا.</p>
+      </div>
+      <div class="voice-plan">
+        <h3>🗣️ أصوات هذا الجهاز (الاحتياط)</h3>
         <p>العربية: <b>${st(ar, 'عربيًا')}</b></p>
         <p>الإنجليزية: <b>${st(en, 'إنجليزيًا')}</b></p>
         <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
