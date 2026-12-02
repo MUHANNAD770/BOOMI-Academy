@@ -212,7 +212,7 @@
     if (unlocked) return;
     try { AU = AU || new Audio(); AU.src = SILENT; const pr = AU.play(); unlocked = true; if (pr && pr.catch) pr.catch(() => { unlocked = false; }); } catch (_) {}
   }
-  /* صوت الخادم: (أ) Microsoft Edge العصبي المجاني بلا مفتاح (netlify/functions/edge-tts.mjs، المعلّم Hamed / Andrew)،
+  /* صوت الخادم: (أ) Microsoft Edge العصبي المجاني بلا مفتاح (netlify/functions/edge-tts.mjs، المعلّم Hamed / Brian)،
      (ب) Gemini إن أُضيف مفتاحه (netlify/functions/speak.mjs). كلاهما يُحفظ على الخادم وفي الجهاز بعد أول مرة */
   const OFF = { edge: 0, gem: 0 };
   const useGemini = () => BumiVoiceConfig.getSettings().provider === 'gemini' && navigator.onLine !== false && (Date.now() > OFF.edge || Date.now() > OFF.gem);

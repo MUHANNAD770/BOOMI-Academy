@@ -32,7 +32,7 @@
 ## نظام الصوت
 
 `src/shared/voice.js` — بالترتيب:
-1. **صوت بومي المجاني من الخادم: Microsoft Edge العصبي** (`netlify/functions/edge-tts.mjs`، المعلّم Hamed للعربية وAndrew للإنجليزية) بلا أي مفتاح أو إعدادات في الهاتف، مع قواعد التنوين والتاء المربوطة (`src/voice/tamarbuta.js`).
+1. **صوت بومي المجاني من الخادم: Microsoft Edge العصبي** (`netlify/functions/edge-tts.mjs`، المعلّم Hamed للعربية وBrian للإنجليزية) بلا أي مفتاح أو إعدادات في الهاتف، مع قواعد التنوين والتاء المربوطة (`src/voice/tamarbuta.js`).
 2. **Google Gemini TTS** (`netlify/functions/speak.mjs`) إذا تعذّر Edge، ويعمل فقط إذا أُضيف المفتاح المجاني `GEMINI_TTS_KEY` في Netlify.
 3. **صوت الجهاز** (Web Speech API) احتياطًا أخيرًا، أو إذا اختاره المستخدم في إعدادات الصوت.
 - كل جملة تُولَّد مرة واحدة وتُحفظ (Netlify Blobs + ذاكرة الجهاز). النص المختلط يُقسَّم: عربي بصوت عربي وإنجليزي بصوت إنجليزي.
