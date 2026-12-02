@@ -232,7 +232,7 @@ test('Voice engine: Gemini first, device voice fallback, on tap only, full diacr
   assert(/speechSynthesis/.test(voice) && /SpeechSynthesisUtterance/.test(voice), 'voice.js must use the device speech engine');
   assert(/\/\.netlify\/functions\/speak/.test(voice) && fs.existsSync(path.join(ROOT, 'netlify', 'functions', 'speak.mjs')), 'Gemini speech goes through netlify/functions/speak.mjs');
   const fn = fs.readFileSync(path.join(ROOT, 'netlify', 'functions', 'speak.mjs'), 'utf8');
-  assert(/process\.env\.GEMINI_API_KEY/.test(fn) && /getStore/.test(fn) && /responseModalities: \['AUDIO'\]/.test(fn), 'speak.mjs: key from env only, generate once and save in Blobs');
+  assert(/process\.env\.GEMINI_TTS_KEY/.test(fn) && /getStore/.test(fn) && /responseModalities: \['AUDIO'\]/.test(fn), 'speak.mjs: key from env only, generate once and save in Blobs');
   assert(!/edge-tts|audio\/clips|AudioContext/i.test(voice.replace(/\/\*[\s\S]*?\*\//g, '')), 'No old engines in voice.js');
   const vm = require('vm');
   const spoken = [], listeners = {};

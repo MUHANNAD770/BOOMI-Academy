@@ -1,11 +1,11 @@
-/* speak.mjs — نطق بومي عبر Google Gemini TTS (مفتاح GEMINI_API_KEY المجاني من Google AI Studio، في متغيّرات Netlify فقط).
+/* speak.mjs — نطق بومي عبر Google Gemini TTS (مفتاح مجاني من Google AI Studio في متغيّر Netlify GEMINI_TTS_KEY، لا في GitHub).
    • كل نص يُولَّد مرة واحدة فقط ثم يُحفظ في Netlify Blobs ويُقدَّم من الذاكرة لكل الطلاب بعدها: لا يستهلك الحصة المجانية مرتين.
    • الطلب: GET ?l=ar|en&t=<النص>  ← audio/wav (PCM 24kHz). عند تعذّر Gemini (بلا مفتاح، تجاوز الحد) يعيد خطأ فينطق الموقع بصوت الجهاز. */
 import { getStore } from '@netlify/blobs';
 
 const J = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const VOICE = 'Puck';
-const MODELS = () => [...new Set([process.env.GEMINI_TTS_MODEL, 'gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'].filter(Boolean))];
+const MODELS = () => [...new Set([process.env.GEMINI_TTS_MODEL, 'gemini-2.5-flash-preview-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts', 'gemini-2.5-pro-preview-tts'].filter(Boolean))];
 const sha = async s => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), b => b.toString(16).padStart(2, '0')).join('');
 const store = () => getStore({ name: 'hurufi-speech' });
 
@@ -58,7 +58,8 @@ export default async req => {
   const id = await sha('v1|' + VOICE + '|' + l + '|' + t);
   const ok = b => new Response(b, { headers: { 'content-type': 'audio/wav', 'cache-control': 'public, max-age=31536000, immutable', 'netlify-cdn-cache-control': 'public, max-age=31536000, immutable', 'x-speech': 'gemini' } });
   try { const hit = await store().get(id, { type: 'arrayBuffer' }); if (hit && hit.byteLength > 44) return ok(hit); } catch (_) {}
-  const key = process.env.GEMINI_API_KEY || '';
+  /* GEMINI_TTS_KEY: مفتاح خاص بالنطق (لا يغيّر مزوّد بومي الذكي). وإن لم يوجد نستعمل GEMINI_API_KEY */
+  const key = (process.env.GEMINI_TTS_KEY || process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');
   if (!key) return J(503, { error: 'no_key' });
   if (limited(req)) return J(429, { error: 'rate' });
   try {
