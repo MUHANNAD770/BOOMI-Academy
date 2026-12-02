@@ -48,7 +48,7 @@
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: n => {
         const p = n.parentElement;
-        return !p || p.closest('script,style,textarea,input,code') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+        return !p || p.closest('script,style,textarea,input,code,[data-raw]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
       }
     });
     const nodes = [];

@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const SUBJ = {
-    ar: { file: 'data/ar-bank.json?v=2', name: 'أكاديمية العربية', sub: 'حروف • نحو • إملاء • بلاغة', ic: 'ض', cls: 'ar', l: 'ar' },
+    ar: { file: 'data/ar-bank.json?v=3', name: 'أكاديمية العربية', sub: 'حروف • نحو • إملاء • بلاغة', ic: 'ض', cls: 'ar', l: 'ar' },
     en: { file: 'data/en-bank.json?v=4', name: 'أكاديمية الإنجليزية', sub: 'Letters • Phonics • Words • Grammar', ic: 'ABC', cls: 'en', l: 'en' }
   };
   const DATA = {}, LOAD = {}, IDX = {};
@@ -101,6 +101,8 @@
     return rs.length ? { m, rs } : null;
   }
 
+  /* العدد والمعدود: ١ دَرْسٌ، ٢ دَرْسَانِ، ٣–١٠ دُرُوسٍ، ١١ فأكثر دَرْسًا (كان «٥ دَرْسًا») */
+  const lessonsTxt = n => n === 1 ? 'دَرْسٌ وَاحِدٌ' : n === 2 ? 'دَرْسَانِ' : (n % 100 >= 3 && n % 100 <= 10) ? `${D(n)} دُرُوسٍ وَتَدْرِيبَاتٍ` : `${D(n)} دَرْسًا وَتَدْرِيبًا`;
   function buildUnifiedStages(sub, d) {
     const bk = B(), cd = (window.P && P.courseDone) || {}, STAGES = window.S || [];
     const coreOf = (si, extra) => [
@@ -126,7 +128,7 @@
           { idx: 1, title: (STAGES[1] && STAGES[1].n) || 'تعلم الحروف', meta: '٥–٦ سنوات · الصف الأول والثاني', core: coreOf(1), bank: bankSlice(1, 0), courses: courseEntries(['ar-letters', 'ar-worksheets']) },
           { idx: 2, title: (STAGES[2] && STAGES[2].n) || 'بداية القراءة والكتابة', meta: '٧–٨ سنوات · الصف الثالث والرابع', core: coreOf(2), bank: bankSlice(2, 0), courses: courseEntries(['ar-sounds', 'ar-reading']) },
           { idx: 3, title: (STAGES[3] && STAGES[3].n) || 'تطوير المهارات', meta: '٩–١٠ سنوات · الصف الخامس والسادس', core: coreOf(3), bank: bankSlice(3, 0), courses: courseEntries(['ar-grammar']) },
-          { idx: 4, title: (STAGES[4] && STAGES[4].n) || 'الإتقان والتطوير', meta: '١١–١٢ سنة', core: coreOf(4), bank: [], courses: courseEntries(['ar-practice']) },
+          { idx: 4, title: (STAGES[4] && STAGES[4].n) || 'الإتقان والتطوير', meta: '١١–١٢ سنة', core: coreOf(4), bank: bankSlice(6, 0), courses: courseEntries(['ar-practice']) }, /* مرحلة البنك ٦ أُضيفت مع دفعات التمارين (tools/bank/add_ar_batches.py) */
           { idx: 5, title: 'المرحلة المتوسطة', meta: '١٣–١٥ سنة · الصف السابع إلى التاسع', core: [], bank: bankSlice(4, 0), courses: [] },
           { idx: 6, title: 'المرحلة الثانوية والبلاغة', meta: '١٦–١٨ سنة · الصف العاشر إلى الثاني عشر', core: [], bank: bankSlice(5, 0), courses: [] }
         ]
@@ -206,9 +208,9 @@
         /* تصميم «رحلة بومي» (src/shared/quest.js): بطاقة ملوّنة لكل مرحلة؛ عنوانها العربي، وسطر إنجليزي إن وُجد */
         if (window.Quest) {
           const [ta, te] = String(sp.title).split(' · ');
-          return `<details class="qx-st qx-c${sp.idx}" data-stage-idx="${sp.idx}"${isOpen ? ' open' : ''}>${Quest.card({ tag: 'summary', c: sp.idx, ic: (Quest.STAGE[sub] || Quest.STAGE.ar)[sp.idx] || '', t: esc(ta), en: te ? esc(te) : '', s: `${sp.open ? '' : '🔒 '}${esc(sp.meta)} · ${D(sp.total)} دَرْسًا وَتَدْرِيبًا`, n: sp.done, locked: !sp.open })}${content}</details>`;
+          return `<details class="qx-st qx-c${sp.idx}" data-stage-idx="${sp.idx}"${isOpen ? ' open' : ''}>${Quest.card({ tag: 'summary', c: sp.idx, ic: (Quest.STAGE[sub] || Quest.STAGE.ar)[sp.idx] || '', t: esc(ta), en: te ? esc(te) : '', s: `${sp.open ? '' : '🔒 '}${esc(sp.meta)} · ${lessonsTxt(sp.total)}`, n: sp.done, locked: !sp.open })}${content}</details>`;
         }
-        return `<details class="lesson-menu bank-st" data-stage-idx="${sp.idx}"${isOpen ? ' open' : ''}><summary><span><b>${ICON[sp.idx] || '📘'} ${esc(sp.title)}</b><small>${esc(sp.meta)} · ${D(sp.total)} درسًا وتدريبًا${sp.done ? ` · أُتقن ${D(sp.done)}` : ''}</small><i class=bank-pbar><b style="width:${sp.pctDone}%"></b></i></span><i>⌄</i></summary>${content}</details>`;
+        return `<details class="lesson-menu bank-st" data-stage-idx="${sp.idx}"${isOpen ? ' open' : ''}><summary><span><b>${ICON[sp.idx] || '📘'} ${esc(sp.title)}</b><small>${esc(sp.meta)} · ${lessonsTxt(sp.total)}${sp.done ? ` · أُتقن ${D(sp.done)}` : ''}</small><i class=bank-pbar><b style="width:${sp.pctDone}%"></b></i></span><i>⌄</i></summary>${content}</details>`;
       }).join('');
     };
     if (DATA[sub]) { renderWithData(DATA[sub]); return Promise.resolve(); }
@@ -283,7 +285,8 @@
         return `<div class=bq-match${X}><div>${q.pr.map((p, k) => `<button class=bq-m data-s=l data-k="${k}" onclick="bankPick(this)">${esc(p[0])}</button>`).join('')}</div><div>${R.map(k => `<button class=bq-m data-s=r data-k="${k}" dir=auto onclick="bankPick(this)">${esc(q.pr[k][1])}</button>`).join('')}</div></div>`;
       }
       case 'write': return `<div class=bq-type><textarea id=bq-in class=bq-in${X} rows=5 placeholder="Write here…" spellcheck=false></textarea><small class=bq-need>✍️ المطلوب: ${D(q.min || 1)} ${q.unit === 'items' ? 'أشياء على الأقل' : q.min > 2 ? 'جمل على الأقل' : q.min === 2 ? 'جملتان على الأقل' : 'جملة على الأقل'}</small><button class=big onclick="bankCheck()">انتهيت ✓</button></div>`;
-      default: return `<div class="grid bq-opts${q.o.some(o => o.length > 18) ? ' wide' : ''}">${q.o.map(o => `<button class=opt dir=${dir} data-ok="${o === q.a ? 1 : 0}" data-v="${esc(o)}" onclick="bankAns(this)">${esc(o)}</button>`).join('')}</div>`;
+      /* أسئلة الإملاء («اختر الكتابة الصحيحة»): الخيارات تُعرض كما كُتبت بلا تشكيل آلي (data-raw)، وإلا يُشكَّل الصحيح وحده فيُكشف الجواب */
+      default: return `<div class="grid bq-opts${q.o.some(o => o.length > 18) ? ' wide' : ''}"${q.raw || /الْ?كِتَابَةَ? الصَّحِيحَةَ?|الْ?مَكْتُوبَةَ? بِشَكْلٍ صَحِيحٍ|الكتابة الصحيحة|المكتوبة بشكل صحيح/.test(q.t) ? ' data-raw' : ''}>${q.o.map(o => `<button class=opt dir=${dir} data-ok="${o === q.a ? 1 : 0}" data-v="${esc(o)}" onclick="bankAns(this)">${esc(o)}</button>`).join('')}</div>`;
     }
   }
 
@@ -321,9 +324,7 @@
     const q = S && S.qs[S.i];
     if (!q) return;
     const L = [...(q.p ? [[q.p, S.L]] : []), [q.t, isAr(q.t) ? 'ar' : S.L]];
-    /* الخيارات تُقرأ في مرحلة المبتدئ فقط */
-    const beg = Number.isFinite(S.si) ? S.si === 0 : !!(window.isBeginnerStage && isBeginnerStage());
-    if (q.m === 'mc' && beg) L.push(['الخِيَارَات', 'ar'], ...q.o.map(o => [o, S.L]));
+    /* زر «اسمع السؤال» ينطق النص والسؤال فقط؛ كل خيار يُنطق عندما يضغطه الطالب */
     if (q.m === 'fix') L.push([q.bad, S.L]);
     if (q.m === 'order') L.push(...q.o.map(k => [q.o0[k], S.L]));
     (window.sayList || (lst => say(lst.map(x => x[0]).join('، '), 'ar')))(L);

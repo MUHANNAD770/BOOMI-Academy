@@ -12,6 +12,7 @@
 | `src/academies/arabic/`, `src/academies/english/`, `src/academies/math/` | أكاديميات العربية والإنجليزية والرياضيات (منفصلة) |
 | `data/math/` | بنك الرياضيات: ٤٦٥ سؤالًا في ٧ دفعات و٧ مراحل، أولها «ما قبل التأسيس» (`batch-00.json` يولّدها `tools/math/pre_foundation.py`، أسئلة بالصور) |
 | `tools/math/` | الدفعات كما أُرسلت (`raw/`)، وأداة البناء والمراجعة: `python3 tools/math/build_batches.py` ثم `python3 tools/math/review.py data/math/*.json` و`node tools/tests/math-bank-check.js`. سجل التصحيحات في `tools/math/REVIEW.md` |
+| `tools/bank/ar-batches/` | دفعات تمارين العربية: الملف الخام كما أُرسل (`batch-NN.raw.json`) والمصحَّح بعد المراجعة اللغوية (`batch-NN.json`، مع وصف كل تصحيح وما لم يُضف لأنه مكرر)، والسجل `LOG.md`. الإضافة: `python3 tools/bank/add_ar_batches.py` |
 | `src/curriculum/` | الدروس النصية، بنك الأسئلة، التدريب |
 | `src/stories/` | مكتبة القصص |
 | `src/assessment/` | الاختبارات المتدرّجة |
