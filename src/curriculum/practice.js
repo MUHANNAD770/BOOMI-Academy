@@ -150,7 +150,7 @@
       <div class="practice-head"><h2>✍️ حل التدريب</h2><p>${esc(m.title)} · ${esc(r.title)}</p></div>
       <p class="practice-count">السؤال ${number} من ${state.questions.length} · الدرجة ${state.score}</p>
       <div class="course-progress"><i style="width:${Math.round((state.index / state.questions.length) * 100)}%"></i></div>
-      <div class="practice-prompt"><div class="cue" dir="auto">${esc(q.cue || '✏️')}</div><h3 dir="auto">${esc(q.prompt)}</h3></div>
+      <div class="practice-prompt"><div class="cue" dir="auto">${esc(q.cue || '✏️')}</div><h3 dir="auto">${esc(q.prompt)}</h3><button type="button" class="alt" onclick="courseSayQ()">🔊 اسمع السؤال</button></div>
       ${body}<p id="practice-feedback" class="practice-feedback"></p></section>`);
   }
 
@@ -161,6 +161,7 @@
     const q = state.questions[state.index], f = document.getElementById('practice-feedback');
     f.textContent = ok ? 'أحسنت! إجابة صحيحة 🌟' : `الإجابة الصحيحة: ${q.answer}`;
     f.className = `practice-feedback ${ok ? 'good' : 'bad'}`;
+    try { say(f.textContent, 'ar'); } catch (_) {} /* بومي يقول النتيجة بعد ضغطة الطالب */
     if (ok) state.score++;
     setTimeout(() => { state.index++; state.locked = false; state.index < state.questions.length ? drawPractice() : finishPractice(); }, ok ? 700 : 1200);
   }
@@ -192,7 +193,7 @@
   }
 
   function finishPractice() {
-    const m = getM(state.moduleId), r = getR(m, state.resourceId), key = `${state.moduleId}:${state.resourceId}`, pass = state.score >= 4;
+    const m = getM(state.moduleId), r = getR(m, state.resourceId), key = `${state.moduleId}:${state.resourceId}`, need = Math.ceil(state.questions.length * 0.85), pass = state.score >= need; /* الإتقان ٨٥٪ مثل بقية الدروس */
     try { window.HurufiSound && HurufiSound.play(pass ? 'finish' : 'wrong'); } catch (_) {}
     if (window.P) {
       P.coursePractice = P.coursePractice || {};
@@ -205,7 +206,7 @@
     const backLabel = state.filter === 'ar' ? 'العودة إلى أكاديمية العربية' : state.filter === 'en' ? 'العودة إلى أكاديمية الإنجليزية' : 'العودة إلى الدروس';
     h(`<section class="sec course"><div class="practice-finish"><div>🎉</div><h2>${pass ? 'أتقنت التدريب!' : 'تدريب جيد، جرّب مرة أخرى'}</h2>
       <div class="practice-score">${state.score}/${state.questions.length}</div>
-      <p>${pass ? 'تم تسجيل المادة كمُنجزة في الأكاديمية.' : 'تحتاج ٤ إجابات صحيحة لتسجيل الإنجاز.'}</p>
+      <p>${pass ? 'تم تسجيل المادة كمُنجزة في الأكاديمية.' : `تحتاج ${need} إجابات صحيحة من ${state.questions.length} لتسجيل الإنجاز.`}</p>
       <button class="big" onclick="coursePractice('${state.moduleId}','${state.resourceId}','${state.filter}')">${pass ? 'أعد التدريب' : 'حاول مرة أخرى'}</button>
       <button class="alt" onclick="${backAction}">${backLabel}</button></div></section>`);
   }
@@ -215,6 +216,8 @@
     window.courseModule = function (...args) { oldModule(...args); mountPracticeButtons(); };
   }
   window.coursePractice = coursePractice;
+  /* «اسمع السؤال» في تدريب الدرس: السؤال وحده (الخيارات يقرؤها الطالب) */
+  window.courseSayQ = () => { const q = state && state.questions[state.index]; if (q) try { say(q.prompt, /[\u0600-\u06FF]/.test(q.prompt) ? 'ar' : 'en'); } catch (_) {} };
   window.CoursePracticeNow = () => state && state.questions ? state.questions[state.index] : null;
   window.courseAnswerPick = courseAnswerPick;
   window.courseAnswerText = courseAnswerText;
