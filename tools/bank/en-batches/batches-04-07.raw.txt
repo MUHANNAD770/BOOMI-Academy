@@ -1,0 +1,145 @@
+# دفعات تمارين الإنجليزية 4–7 كما أرسلها صاحب المشروع (الصيغة نفسها في batches-01-03.raw.txt)
+# batch 4
+en_s1_e016 | mc | School Vocabulary | What do you use to write? (ماذا تستخدم للكتابة؟) | Pencil ; Plate ; Spoon | Pencil | 1
+en_s1_e017 | mc | Animals | Which animal lives in water? (أي حيوان يعيش في الماء؟) | Camel ; Dolphin ; Horse | Dolphin | 1
+en_s1_e018 | mc | Daily Vocabulary | What do you open to enter a room? (ماذا تفتح للدخول إلى الغرفة؟) | Door ; Pillow ; Carpet | Door | 1
+en_s1_e019 | mc | Numbers | What number comes before ten? (ما الرقم الذي يأتي قبل عشرة؟) | Eight ; Nine ; Eleven | Nine | 1
+en_s1_e020 | mc | Feelings | How do you feel when you receive a lovely gift? (كيف تشعر عندما تحصل على هدية جميلة؟) | Happy ; Angry ; Hungry | Happy | 1
+en_s2_e016 | mc | Vowel Recognition | Which of these is a vowel? (أي حرف من هذه الحروف حرف علة؟) | T ; E ; M | E | 1
+en_s2_e017 | mc | Phonics | Which word begins with the /f/ sound? | Van ; Fish ; Cat | Fish | 1
+en_s2_e018 | mc | Word Families | Which word belongs to the '-at' word family? | Hat ; Hen ; Hot | Hat | 1
+en_s2_e019 | mc | Long Vowel Sounds | Which word has the long A sound? | Rain ; Cat ; Bag | Rain | 1
+en_s2_e020 | mc | Consonant Digraphs | Which pair of letters makes the /th/ sound in 'three'? | sh ; th ; ch | th | 1
+en_s3_e016 | mc | Verb To Be | The children ___ in the classroom. | am ; is ; are | are | 1
+en_s3_e017 | mc | Possessive Pronouns | This bag belongs to me. It is ___. | mine ; yours ; hers | mine | 1
+en_s3_e018 | order | Sentence Formation | Arrange the words to make a correct sentence. | every ; reads ; night ; She | She ; reads ; every ; night | 2
+en_s3_e019 | mc | Question Words | ___ is your English teacher? | Who ; Where ; When | Who | 1
+en_s3_e020 | mc | Reading Comprehension | Read: Jack has a small garden behind his house. He grows tomatoes and carrots. He waters the plants every evening. Which vegetables does Jack grow? | Tomatoes and carrots ; Potatoes and onions ; Beans and peas | Tomatoes and carrots | 2
+en_s4_e016 | mc | Past Simple Questions | ___ you watch the match yesterday? | Do ; Did ; Does | Did | 1
+en_s4_e017 | mc | Prepositions of Time | My birthday is ___ July. | in ; on ; at | in | 1
+en_s4_e018 | mc | Countable Nouns | There are three ___ on the desk. | box ; boxes ; boxs | boxes | 1
+en_s4_e019 | order | Question Formation | Arrange the words to make a correct question. | does ; How ; work ; this ; machine ; ? | How ; does ; this ; machine ; work ; ? | 2
+en_s4_e020 | mc | Reading Comprehension | Read: Sarah went to the market with her father. They bought fresh fruit and vegetables. Then they returned home by taxi. How did they return home? | By bus ; By taxi ; On foot | By taxi | 2
+en_s5_e016 | mc | Present Perfect Continuous | He ___ for two hours. | has been studying ; have studied ; is study | has been studying | 2
+en_s5_e017 | mc | Relative Pronouns | The book ___ I borrowed was very interesting. | which ; who ; where | which | 1
+en_s5_e018 | mc | Gerunds and Infinitives | They decided ___ a new language. | learn ; learning ; to learn | to learn | 1
+en_s5_e019 | mc | Reported Speech | Direct speech: Ali said, 'I am busy.' Choose the correct reported speech. | Ali said that he was busy. ; Ali said that I am busy. ; Ali said that he busy. | Ali said that he was busy. | 2
+en_s5_e020 | mc | Reading Comprehension | Read: Aisha saves part of her allowance every month. She wants to buy a bicycle. She compares prices before choosing one. What is Aisha saving money to buy? | A bicycle ; A computer ; A school bag | A bicycle | 2
+en_s6_e016 | mc | Future Perfect | By Friday, we ___ the project. | will have completed ; have complete ; will completing | will have completed | 2
+en_s6_e017 | mc | Third Conditional | If he had studied harder, he ___ the exam. | would pass ; would have passed ; will pass | would have passed | 2
+en_s6_e018 | mc | Causative Structures | I had my car ___ yesterday. | repair ; repaired ; repairing | repaired | 2
+en_s6_e019 | mc | Phrasal Verbs | What does 'give up' mean in this sentence: He gave up smoking. | Stopped ; Started ; Continued | Stopped | 2
+en_s6_e020 | mc | Reading Comprehension | Read: Many cities are investing in public transport to reduce traffic congestion. Reliable buses and trains can encourage people to leave their cars at home. What is one expected benefit of better public transport? | More traffic congestion ; Less traffic congestion ; More private cars | Less traffic congestion | 2
+en_s7_e016 | mc | Advanced Grammar | No sooner ___ the meeting started than the lights went out. | had ; has ; did | had | 2
+en_s7_e017 | mc | Advanced Vocabulary | What does 'inevitable' mean? | Impossible to avoid ; Easy to forget ; Unlikely to happen | Impossible to avoid | 2
+en_s7_e018 | mc | Advanced Grammar | Had I known about the delay, I ___ earlier. | would leave ; would have left ; will leave | would have left | 2
+en_s7_e019 | mc | Academic Vocabulary | Choose the closest meaning of 'sustainable'. | Able to continue over a long period ; Likely to disappear immediately ; Extremely expensive | Able to continue over a long period | 2
+en_s7_e020 | mc | Reading Comprehension | Read: Historical buildings provide valuable evidence about the cultures and technologies of earlier societies. Preserving them helps future generations understand their heritage. Why is preserving historical buildings important? | It helps future generations understand their heritage. ; It makes all buildings look identical. ; It prevents people from studying history. | It helps future generations understand their heritage. | 2
+# batch 5
+en_s1_e021 | mc | Home Vocabulary | Where do you sleep? (أين تنام؟) | Bedroom ; Kitchen ; Garden | Bedroom | 1
+en_s1_e022 | mc | Transportation | Which vehicle travels on railway tracks? (أي وسيلة نقل تسير على قضبان السكك الحديدية؟) | Train ; Boat ; Bicycle | Train | 1
+en_s1_e023 | mc | Nature | What gives us light during the day? (ما الذي يعطينا الضوء خلال النهار؟) | The sun ; The moon ; The stars | The sun | 1
+en_s1_e024 | mc | Actions | What do you do with a ball? (ماذا تفعل بالكرة؟) | Kick ; Drink ; Read | Kick | 1
+en_s1_e025 | mc | Time Vocabulary | Which meal do people usually eat in the morning? (أي وجبة يتناولها الناس عادةً في الصباح؟) | Breakfast ; Dinner ; Supper | Breakfast | 1
+en_s2_e021 | mc | Phonics | Which word begins with the /bl/ sound? | Blue ; Glue ; Clue | Blue | 1
+en_s2_e022 | mc | Vowel Sounds | Which word has the short /i/ sound as in 'sit'? | Bike ; Fish ; Time | Fish | 1
+en_s2_e023 | mc | Silent Letters | Which letter is silent in the word 'knock'? | K ; N ; O | K | 1
+en_s2_e024 | mc | Consonant Digraphs | Which word contains the /sh/ sound? | Brush ; Bread ; Green | Brush | 1
+en_s2_e025 | mc | Spelling | Choose the correctly spelled word. | Beautiful ; Beautifull ; Beutiful | Beautiful | 1
+en_s3_e021 | mc | Articles | She is ___ honest girl. | a ; an ; the | an | 1
+en_s3_e022 | mc | Possessive Adjectives | We love ___ school. | our ; their ; his | our | 1
+en_s3_e023 | order | Sentence Formation | Arrange the words to make a correct sentence. | usually ; They ; football ; play ; together | They ; usually ; play ; football ; together | 2
+en_s3_e024 | mc | Question Words | ___ do you go to school? By bus. | How ; Who ; Where | How | 1
+en_s3_e025 | mc | Reading Comprehension | Read: David has a pet parrot named Coco. Coco can say a few words and likes eating seeds. What is the name of David's parrot? | Max ; Coco ; Rocky | Coco | 2
+en_s4_e021 | mc | Present Continuous | Listen! Someone ___ at the door. | is knocking ; knock ; knocked | is knocking | 1
+en_s4_e022 | mc | Past Simple | My parents ___ to Salalah last summer. | go ; went ; going | went | 1
+en_s4_e023 | mc | Comparatives | A train is usually ___ than a bicycle. | fast ; faster ; fastest | faster | 1
+en_s4_e024 | mc | Prepositions | The meeting starts ___ 9 o'clock. | in ; on ; at | at | 1
+en_s4_e025 | mc | Reading Comprehension | Read: During the school holiday, Hassan visited his grandparents. He helped his grandfather water the trees and played games with his cousins. Who did Hassan visit? | His teachers ; His grandparents ; His neighbors | His grandparents | 2
+en_s5_e021 | mc | Past Perfect | She ___ dinner before her guests arrived. | had prepared ; has prepare ; was prepare | had prepared | 2
+en_s5_e022 | mc | Modal Verbs | You ___ see a doctor if you feel very unwell. | should ; would ; might not | should | 1
+en_s5_e023 | mc | First Conditional | If you heat ice, it ___. | melts ; melted ; will melted | melts | 1
+en_s5_e024 | mc | Adjective Order | Choose the correct phrase. | A wooden beautiful small box ; A beautiful small wooden box ; A small wooden beautiful box | A beautiful small wooden box | 2
+en_s5_e025 | mc | Reading Comprehension | Read: The local library introduced a reading club for young people. Members meet every Wednesday to discuss books and share recommendations. When do the members meet? | Every Monday ; Every Wednesday ; Every Friday | Every Wednesday | 2
+en_s6_e021 | mc | Future Continuous | This time tomorrow, I ___ to Muscat. | will be travelling ; travelled ; have travelled | will be travelling | 2
+en_s6_e022 | mc | Mixed Conditionals | If I were more organized, I ___ my passport yesterday. | would not have forgotten ; will not forget ; did not forget | would not have forgotten | 2
+en_s6_e023 | mc | Phrasal Verbs | Please ___ the form before submitting it. | fill in ; look after ; give up | fill in | 2
+en_s6_e024 | mc | Articles and General Statements | ___ information is important when making decisions. | An ; The ; No article | No article | 2
+en_s6_e025 | mc | Reading Comprehension | Read: Some farmers use drip irrigation to deliver water directly to plant roots. This method can reduce water waste, especially in dry regions. What is one advantage of drip irrigation? | It can reduce water waste. ; It increases soil pollution. ; It prevents plants from growing. | It can reduce water waste. | 2
+en_s7_e021 | mc | Advanced Grammar | Not only ___ the problem, but she also suggested a solution. | did she identify ; she identified ; identified she | did she identify | 2
+en_s7_e022 | mc | Advanced Vocabulary | What does 'deteriorate' mean? | To become worse ; To improve greatly ; To remain unchanged | To become worse | 2
+en_s7_e023 | mc | Advanced Grammar | She talks as though she ___ everything. | knows ; knew ; will know | knew | 2
+en_s7_e024 | mc | Collocations | Choose the correct collocation. | Make a decision ; Do a decision ; Build a decision | Make a decision | 2
+en_s7_e025 | mc | Reading Comprehension | Read: Artificial intelligence can help researchers analyze large amounts of data. Nevertheless, its results should be evaluated carefully because systems may produce inaccurate or biased outputs. What should researchers do with AI results? | Accept every result without checking. ; Evaluate the results carefully. ; Ignore all research data. | Evaluate the results carefully. | 2
+# batch 6
+en_s1_e026 | mc | Family Vocabulary | Who is your father's brother? (من هو أخو أبيك؟) | Uncle ; Cousin ; Grandfather | Uncle | 1
+en_s1_e027 | mc | Places | Where can you borrow books? (أين يمكنك استعارة الكتب؟) | Library ; Restaurant ; Airport | Library | 1
+en_s1_e028 | mc | Food Vocabulary | Which food is made from milk? (أي طعام يُصنع من الحليب؟) | Cheese ; Rice ; Bread | Cheese | 1
+en_s1_e029 | mc | Actions | What do you do with a book? (ماذا تفعل بالكتاب؟) | Read ; Swim ; Drive | Read | 1
+en_s1_e030 | mc | Weather | What do we call water falling from clouds? (ماذا نسمي الماء الذي يسقط من السحب؟) | Rain ; Smoke ; Dust | Rain | 1
+en_s2_e026 | mc | Vowel Sounds | Which word has the short /e/ sound as in 'pen'? | Bed ; Bike ; Home | Bed | 1
+en_s2_e027 | mc | Consonant Blends | Which word begins with the /tr/ blend? | Tree ; Three ; Free | Tree | 1
+en_s2_e028 | mc | Silent Letters | Which letter is silent in the word 'write'? | W ; R ; T | W | 1
+en_s2_e029 | mc | Word Families | Which word belongs to the '-ight' word family? | Night ; Net ; Note | Night | 1
+en_s2_e030 | mc | Syllables | How many syllables are in the word 'banana'? | Two ; Three ; Four | Three | 1
+en_s3_e026 | mc | There Is and There Are | ___ two windows in my bedroom. | There is ; There are ; It is | There are | 1
+en_s3_e027 | mc | Object Pronouns | I know Sara. I see ___ every day. | she ; her ; hers | her | 1
+en_s3_e028 | order | Sentence Formation | Arrange the words to make a correct sentence. | my ; I ; homework ; after ; school ; do | I ; do ; my ; homework ; after ; school | 2
+en_s3_e029 | mc | Question Words | ___ does your father work? He works in a hospital. | Where ; When ; Why | Where | 1
+en_s3_e030 | mc | Reading Comprehension | Read: Mia has a blue school bag. Inside it, she keeps two notebooks, a pencil case, and a water bottle. What does Mia keep inside her school bag? | Two notebooks, a pencil case, and a water bottle ; Three books and a football ; A lunch box and a toy | Two notebooks, a pencil case, and a water bottle | 2
+en_s4_e026 | mc | Past Simple Negatives | We ___ go to the beach yesterday because it was raining. | did not ; does not ; were not | did not | 1
+en_s4_e027 | mc | Future Plans | Look at those dark clouds! It ___ rain. | is going to ; has ; did | is going to | 1
+en_s4_e028 | mc | Adverbs of Manner | The children listened ___ to the teacher. | careful ; carefully ; carefulness | carefully | 1
+en_s4_e029 | order | Question Formation | Arrange the words to make a correct question. | you ; How ; often ; exercise ; do ; ? | How ; often ; do ; you ; exercise ; ? | 2
+en_s4_e030 | mc | Reading Comprehension | Read: During the weekend, Sami visited a museum with his family. He learned about ancient tools and traditional clothes. What did Sami learn about at the museum? | Modern computers and phones ; Ancient tools and traditional clothes ; Different sports | Ancient tools and traditional clothes | 2
+en_s5_e026 | mc | Past Continuous | While I ___, my sister was preparing dinner. | was studying ; study ; have study | was studying | 1
+en_s5_e027 | mc | Second Conditional | If I won a scholarship, I ___ abroad. | would study ; will studied ; study | would study | 2
+en_s5_e028 | mc | Articles | She wants to become ___ engineer. | a ; an ; the | an | 1
+en_s5_e029 | mc | Phrasal Verbs | Please turn ___ the lights before leaving the room. | off ; up ; into | off | 1
+en_s5_e030 | mc | Reading Comprehension | Read: A school introduced a weekly science activity. Students work in small groups to conduct simple experiments and record their observations. How do the students work during the activity? | Individually without recording anything ; In small groups ; Only with their parents | In small groups | 2
+en_s6_e026 | mc | Past Perfect Continuous | They were tired because they ___ for several hours. | had been walking ; have been walk ; are walking | had been walking | 2
+en_s6_e027 | mc | Third Conditional | If she had set an alarm, she ___ late. | would not have been ; will not be ; would not be | would not have been | 2
+en_s6_e028 | mc | Passive Voice | The invitations ___ by email last week. | were sent ; are send ; have sending | were sent | 2
+en_s6_e029 | mc | Phrasal Verbs | The plane will take ___ at six o'clock. | off ; after ; over | off | 2
+en_s6_e030 | mc | Reading Comprehension | Read: Coastal ecosystems protect shorelines from erosion and provide habitats for many species. Human activities such as pollution and excessive construction can damage these environments. What is one threat to coastal ecosystems? | Excessive construction ; Reading books ; Learning languages | Excessive construction | 2
+en_s7_e026 | mc | Advanced Grammar | Were the company to reduce its costs, it ___ more competitive. | would become ; will became ; has become | would become | 2
+en_s7_e027 | mc | Advanced Vocabulary | What does 'concise' mean? | Brief but clear ; Unnecessarily long ; Difficult to understand | Brief but clear | 2
+en_s7_e028 | mc | Advanced Grammar | The proposal, ___ was discussed yesterday, will be reviewed again. | which ; who ; where | which | 2
+en_s7_e029 | mc | Advanced Collocations | Choose the correct collocation. | Reach a conclusion ; Arrive a conclusion ; Do a conclusion | Reach a conclusion | 2
+en_s7_e030 | mc | Reading Comprehension | Read: Scientific research often involves uncertainty. Researchers must distinguish between evidence that supports a hypothesis and evidence that challenges it. This process helps improve the reliability of conclusions. What should researchers distinguish between? | Supporting and challenging evidence ; Old and new buildings ; Different types of sports | Supporting and challenging evidence | 2
+# batch 7
+en_s1_e031 | mc | Clothes Vocabulary | What do you wear on your head? (ماذا ترتدي على رأسك؟) | Hat ; Shoes ; Socks | Hat | 1
+en_s1_e032 | mc | Transportation | Which vehicle flies in the sky? (أي وسيلة نقل تطير في السماء؟) | Ship ; Airplane ; Bus | Airplane | 1
+en_s1_e033 | mc | Household Vocabulary | What do you use to clean your teeth? (ماذا تستخدم لتنظيف أسنانك؟) | Toothbrush ; Fork ; Ruler | Toothbrush | 1
+en_s1_e034 | mc | Nature Vocabulary | Which one is a natural source of water? (أيٌّ منها مصدر طبيعي للماء؟) | River ; Television ; Chair | River | 1
+en_s1_e035 | mc | Feelings | How do you feel when you are very tired? (كيف تشعر عندما تكون متعبًا جدًا؟) | Sleepy ; Excited ; Thirsty | Sleepy | 1
+en_s2_e031 | mc | Long Vowel Sounds | Which word has the long O sound as in 'home'? | Dog ; Rose ; Hot | Rose | 1
+en_s2_e032 | mc | Consonant Blends | Which word begins with the /gr/ blend? | Green ; Clean ; Dream | Green | 1
+en_s2_e033 | mc | Silent Letters | Which letter is silent in the word 'lamb'? | L ; B ; A | B | 1
+en_s2_e034 | mc | Consonant Digraphs | Which word contains the /ph/ sound? | Phone ; Chair ; Ship | Phone | 1
+en_s2_e035 | mc | Syllables | How many syllables are in the word 'computer'? | Two ; Three ; Four | Three | 1
+en_s3_e031 | mc | Present Simple | My brother ___ his room every Saturday. | clean ; cleans ; cleaning | cleans | 1
+en_s3_e032 | mc | Object Pronouns | The teacher helps Ali and me. She helps ___. | we ; us ; our | us | 1
+en_s3_e033 | order | Sentence Formation | Arrange the words to make a correct sentence. | because ; I ; am ; happy ; today | I ; am ; happy ; today | 2
+en_s3_e034 | mc | Prepositions of Place | The school is ___ the bank and the hospital. | between ; inside ; above | between | 1
+en_s3_e035 | mc | Reading Comprehension | Read: Peter visits his uncle every Friday. They usually play chess after lunch. What do Peter and his uncle usually play? | Football ; Chess ; Basketball | Chess | 2
+en_s4_e031 | mc | Present Perfect | I ___ my keys. I cannot find them. | have lost ; lose ; was losing | have lost | 1
+en_s4_e032 | mc | Comparatives | This exercise is ___ than the previous one. | more difficult ; most difficult ; difficultest | more difficult | 1
+en_s4_e033 | mc | Question Tags | You are a student, ___? | are you ; aren't you ; do you | aren't you | 2
+en_s4_e034 | mc | Conjunctions | ___ he was tired, he finished his homework. | Although ; Because ; So | Although | 1
+en_s4_e035 | mc | Reading Comprehension | Read: A family decided to spend their holiday in the mountains. They packed warm clothes because the weather was expected to be cold. Why did they pack warm clothes? | Because the weather was expected to be cold ; Because they planned to swim ; Because they were going to the desert | Because the weather was expected to be cold | 2
+en_s5_e031 | mc | Future Continuous | At 8 p.m. tonight, we ___ a film. | will be watching ; watched ; have watch | will be watching | 2
+en_s5_e032 | mc | Passive Voice | The classroom ___ every morning. | is cleaned ; clean ; cleaned by | is cleaned | 1
+en_s5_e033 | mc | Gerunds | He avoids ___ too much sugar. | eat ; eating ; to eating | eating | 1
+en_s5_e034 | mc | Relative Clauses | The man ___ car was stolen reported it to the police. | whose ; who ; which | whose | 2
+en_s5_e035 | mc | Reading Comprehension | Read: A community group organized a beach cleanup. Volunteers collected plastic waste and separated recyclable materials. Why did the volunteers collect plastic waste? | To help keep the beach clean ; To decorate their homes ; To build fishing boats | To help keep the beach clean | 2
+en_s6_e031 | mc | Future Perfect Continuous | By next month, she ___ here for five years. | will have been working ; has been work ; will working | will have been working | 2
+en_s6_e032 | mc | Inversion | Rarely ___ such a beautiful performance. | have I seen ; I have seen ; I saw have | have I seen | 2
+en_s6_e033 | mc | Modal Perfect | You ___ told me that the meeting was cancelled. | should have ; should to ; must to have | should have | 2
+en_s6_e034 | mc | Phrasal Verbs | The meeting was ___ until next Monday. | put off ; look after ; take after | put off | 2
+en_s6_e035 | mc | Reading Comprehension | Read: Digital learning platforms allow students to access educational materials at different times and locations. However, effective learning still requires motivation, reliable internet access, and suitable study habits. According to the passage, what is necessary for effective learning? | Motivation and suitable study habits ; Avoiding all educational materials ; Using only printed books | Motivation and suitable study habits | 2
+en_s7_e031 | mc | Advanced Grammar | It is essential that every applicant ___ the form accurately. | complete ; completes ; completed | complete | 2
+en_s7_e032 | mc | Advanced Vocabulary | What does 'pragmatic' mean? | Practical and focused on results ; Based entirely on imagination ; Unwilling to solve problems | Practical and focused on results | 2
+en_s7_e033 | mc | Advanced Grammar | Despite ___ several difficulties, the team completed the project. | facing ; face ; faced | facing | 2
+en_s7_e034 | mc | Academic Vocabulary | What is the closest meaning of 'substantial'? | Considerable ; Insignificant ; Temporary | Considerable | 2
+en_s7_e035 | mc | Reading Comprehension | Read: Economic growth can create employment opportunities, but its long-term benefits depend partly on how resources are distributed. Policies that support education and infrastructure may help ensure that more people benefit. According to the passage, what can help more people benefit from economic growth? | Policies supporting education and infrastructure ; Reducing access to education ; Ignoring the distribution of resources | Policies supporting education and infrastructure | 2

@@ -18,6 +18,61 @@
   "en_s2_e005": {
    "t": "Choose the correct word for the picture.",
    "why": "«Choose the correct word for:» بقيت ناقصة بعد نقل الرمز 🐶 إلى صورة: أُكملت الجملة"
+  },
+  "en_s7_e012": {
+   "o": [
+    "submits",
+    "submit",
+    "submitting"
+   ],
+   "why": "بعد recommended that يأتي الفعل بصيغة المصدر (submit)، لكن «submits» مقبولة في الإنجليزية البريطانية: استُبدلت بـ«submitting» حتى يبقى جواب واحد صحيح"
+  },
+  "en_s2_e020": {
+   "t": "Listen to the word. Which pair of letters makes its first sound?",
+   "au": "three",
+   "why": "السؤال كان يكتب كلمة three فيظهر الجواب th فيها: صارت الكلمة تُسمع بزر 🔊"
+  },
+  "en_s3_e022": {
+   "o": [
+    "our",
+    "we",
+    "us"
+   ],
+   "why": "«their» و«his» صحيحتان لغويًا أيضًا (We love their school): استُبدلتا بخيارين خاطئين نحويًا"
+  },
+  "en_s5_e023": {
+   "e": "هذه جملة شرطية من النوع الصفري (Zero Conditional) لحقيقة علمية: If + مضارع، مضارع.",
+   "why": "الموضوع كان «First Conditional» والجملة من نوع Zero Conditional (حقيقة علمية: If + مضارع، مضارع): صُحّح الموضوع وأُضيف شرح",
+   "topic": "Zero Conditional"
+  },
+  "en_s6_e024": {
+   "t": "Choose the correct option for a general statement: ___ information is important when making decisions.",
+   "why": "«The information is important…» صحيحة أيضًا إن قُصدت معلومات بعينها: حُدّد أن الجملة عامة"
+  },
+  "en_s7_e023": {
+   "t": "She talks as though she ___ everything, but she doesn't.",
+   "why": "«knows» صحيحة أيضًا إن كان المتكلم يظنها تعرف فعلًا: أُضيف «but she doesn't» ليكون المعنى غير حقيقي فيبقى knew وحده"
+  },
+  "en_s2_e034": {
+   "t": "Which word has the letters 'ph' that make the /f/ sound?",
+   "why": "/ph/ ليس صوتًا؛ الحرفان ph يُنطقان /f/: صُحّح نص السؤال"
+  },
+  "en_s3_e033": {
+   "o": [
+    "I",
+    "am",
+    "happy",
+    "today"
+   ],
+   "why": "بطاقة «because» زائدة لا تدخل في الجملة الصحيحة: حُذفت"
+  },
+  "en_s7_e031": {
+   "o": [
+    "complete",
+    "completed",
+    "completing"
+   ],
+   "why": "«completes» مقبولة في الإنجليزية البريطانية بعد It is essential that: استُبدلت بـ«completing» حتى يبقى جواب واحد صحيح"
   }
  },
  "skip": {
@@ -38,6 +93,20 @@
   "en_s5_e012": "مكرر مع EN-0262 (enjoy reading books)",
   "en_s5_e013": "مكرر مع EN-0260 (too heavy)",
   "en_s6_e004": "مكرر مع EN-0249 (The boy who lives next door)",
-  "en_s6_e008": "مكرر مع EN-0320 (This is the house where I was born)"
+  "en_s6_e008": "مكرر مع EN-0320 (This is the house where I was born)",
+  "en_s1_e016": "مكرر في المعنى مع EN-0015 (بماذا نكتب: Pencil)",
+  "en_s1_e020": "مكرر مع EN-0121 (How do you feel when you receive a wonderful gift?)",
+  "en_s1_e028": "مكرر مع EN-0034 (طعام يُصنع من الحليب: Cheese)",
+  "en_s2_e016": "مكرر مع EN-0005 (أي الحروف vowel: E)",
+  "en_s2_e017": "مكرر مع EN-0028 (كلمة تبدأ بصوت F: Fish)",
+  "en_s3_e017": "مكرر مع EN-0154 (This book belongs to me. It is mine)",
+  "en_s4_e018": "مكرر مع EN-0062 (جمع box: boxes)",
+  "en_s4_e023": "مكرر مع EN-0113 (… is faster than a bicycle)",
+  "en_s4_e024": "مكرر مع EN-0385 (The meeting starts at …)",
+  "en_s4_e028": "مكرر مع EN-0210 (The students listened carefully)",
+  "en_s5_e017": "مكرر مع EN-0363 (the book which I borrowed)",
+  "en_s5_e018": "مكرر مع EN-0376 (She decided to learn a new language)",
+  "en_s5_e019": "مكرر مع en_s6_e005 (الدفعة 1: He said, 'I am tired' ← he was tired)",
+  "en_s7_e024": "مكرر مع EN-0458 (Make a decision)"
  }
 }
