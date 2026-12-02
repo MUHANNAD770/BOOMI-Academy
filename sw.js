@@ -1,7 +1,7 @@
 /* sw.js — ذاكرة العمل دون اتصال (Offline Cache) لمنصة حروفي */
 'use strict';
 
-const CACHE = 'hurufi-app-v301';
+const CACHE = 'hurufi-app-v302';
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap';
 const FONTS = 'hurufi-fonts-v1';
 
@@ -136,7 +136,9 @@ const OFFLINE = ["./",
 "./src/voice/lex-ext.js",
 "./src/voice/lex.js",
 "./src/voice/pron.js",
+"./src/voice/tamarbuta.js",
 "./src/voice/tashkeel.js",
+"./src/voice/tm-map.json",
 "./data/ar-bank.json",
 "./data/en-bank.json",
 "./data/math/batch-00.json",
