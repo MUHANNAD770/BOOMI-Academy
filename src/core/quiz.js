@@ -162,17 +162,7 @@
     if (x.sp && !L.some(z => z[0] === x.sp[0] && z[1] === x.sp[1])) {
       L.push([x.sp[0], x.sp[1]]);
     }
-    /* الخيارات تُقرأ في مرحلة المبتدئ فقط (التأسيس المبكر)؛ بعدها يقرأ بومي السؤال وحده ليقرأ الطالب الخيارات بنفسه */
-    if (!x.typ && !x.w && Array.isArray(x.opts) && isBeginner()) {
-      const os = x.opts.map(o => tx(o.h)).filter(t => t && t.length <= 48 && /[\p{L}\p{N}]/u.test(t));
-      if (os.length >= 2) {
-        L.push(['الْخِيَارَاتُ', 'ar']);
-        os.forEach(t => {
-          const sg = qSegs(t);
-          if (sg.length) sg.forEach(z => L.push(z));
-        });
-      }
-    }
+    /* زر «اسمع السؤال» ينطق السؤال وحده؛ كل خيار يُنطق فقط عندما يضغط الطالب زره */
     return L;
   }
 

@@ -48,7 +48,6 @@
     delete P.voice;
     delete P.voiceCloud;
     if (!P.voiceId) P.voiceId = P.teacher === 'male' ? 'puck' : 'kore';
-    if (P.autoSpeak === undefined) P.autoSpeak = 1;
     ['done', 'sc', 'sk', 'fd', 'wl', 'cd', 'pr', 'stat', 'exams', 'mistakes'].forEach(k => {
       if (!P[k] || typeof P[k] !== 'object' || Array.isArray(P[k])) {
         P[k] = {};

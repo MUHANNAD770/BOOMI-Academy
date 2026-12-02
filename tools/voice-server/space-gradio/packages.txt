@@ -1,3 +1,0 @@
-ffmpeg
-build-essential
-cmake
