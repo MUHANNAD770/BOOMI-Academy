@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   const SUBJ = {
-    ar: { file: 'data/ar-bank.json?v=5', name: 'أكاديمية العربية', sub: 'حروف • نحو • إملاء • بلاغة', ic: 'ض', cls: 'ar', l: 'ar' },
-    en: { file: 'data/en-bank.json?v=4', name: 'أكاديمية الإنجليزية', sub: 'Letters • Phonics • Words • Grammar', ic: 'ABC', cls: 'en', l: 'en' }
+    ar: { file: 'data/ar-bank.json?v=6', name: 'أكاديمية العربية', sub: 'حروف • نحو • إملاء • بلاغة', ic: 'ض', cls: 'ar', l: 'ar' },
+    en: { file: 'data/en-bank.json?v=5', name: 'أكاديمية الإنجليزية', sub: 'Letters • Phonics • Words • Grammar', ic: 'ABC', cls: 'en', l: 'en' }
   };
   const DATA = {}, LOAD = {}, IDX = {};
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -133,11 +133,14 @@
           { idx: 6, title: 'المرحلة الثانوية والبلاغة', meta: '١٦–١٨ سنة · الصف العاشر إلى الثاني عشر', core: [], bank: bankSlice(5, 0), courses: [] }
         ]
       : [
-          { idx: 0, title: 'التأسيس المبكر · Early Foundation', meta: '٣–٤ سنوات · مبتدئ', core: coreOf(0, window.G && G.g2 ? [G.g2] : []), bank: bankSlice(0, 0, 6), courses: courseEntries(['en-print', 'bi-colors-shapes', 'en-visual-1']) },
-          { idx: 1, title: 'تعلّم الحروف والصوتيات · Letters & Phonics', meta: '٥–٦ سنوات', core: coreOf(1), bank: bankSlice(0, 6), courses: [] },
-          { idx: 2, title: 'بداية القراءة والكتابة · Elementary', meta: '٧–٨ سنوات · مبتدئ إلى ابتدائي', core: coreOf(2), bank: bankSlice(1, 0, 9), courses: [] },
-          { idx: 3, title: 'تطوير المهارات · Building Skills', meta: '٩–١٠ سنوات', core: coreOf(3), bank: bankSlice(1, 9), courses: courseEntries(['en-visual-3']) },
-          { idx: 4, title: 'الإتقان والتطوير · Advanced Mastery', meta: '١١–١٢ سنة · ابتدائي متقدم', core: coreOf(4), bank: bankSlice(2, 0), courses: courseEntries(['en-visual-4']) }
+          { idx: 0, title: 'التأسيس المبكر · Early Foundation', meta: '٣–٤ سنوات · مبتدئ', core: coreOf(0, window.G && G.g2 ? [G.g2] : []), bank: [...bankSlice(0, 0, 6), ...bankSlice(3, 0)], courses: courseEntries(['en-print', 'bi-colors-shapes', 'en-visual-1']) },
+          { idx: 1, title: 'تعلّم الحروف والصوتيات · Letters & Phonics', meta: '٥–٦ سنوات', core: coreOf(1), bank: [...bankSlice(0, 6), ...bankSlice(4, 0)], courses: [] },
+          { idx: 2, title: 'بداية القراءة والكتابة · Elementary', meta: '٧–٨ سنوات · مبتدئ إلى ابتدائي', core: coreOf(2), bank: [...bankSlice(1, 0, 9), ...bankSlice(5, 0)], courses: [] },
+          { idx: 3, title: 'تطوير المهارات · Building Skills', meta: '٩–١٠ سنوات', core: coreOf(3), bank: [...bankSlice(1, 9), ...bankSlice(6, 0)], courses: courseEntries(['en-visual-3']) },
+          { idx: 4, title: 'الإتقان والتطوير · Advanced Mastery', meta: '١١–١٢ سنة · ابتدائي متقدم', core: coreOf(4), bank: [...bankSlice(2, 0), ...bankSlice(7, 0)], courses: courseEntries(['en-visual-4']) },
+          /* مراحل البنك ٣–٩ = دفعات التمارين الجديدة stage_1..7 (tools/bank/add_en_batches.py) */
+          { idx: 5, title: 'المرحلة المتوسطة · Intermediate', meta: '١٣–١٥ سنة · الصف السابع إلى التاسع', core: [], bank: bankSlice(8, 0), courses: [] },
+          { idx: 6, title: 'المرحلة المتقدمة · Upper Intermediate', meta: '١٦–١٨ سنة · الصف العاشر إلى الثاني عشر', core: [], bank: bankSlice(9, 0), courses: [] }
         ];
 
     /* فتح المراحل حسب مستوى الطالب: المرحلة مفتوحة إن كانت ضمن مستواه (اختبار المستوى) أو أتقن كل ما في المرحلة السابقة */
@@ -312,7 +315,8 @@
         ${q._rt ? '<p class=bq-retry>🔁 فُرْصَةٌ ثَانِيَةٌ لِهَذَا السُّؤَالِ</p>' : ''}
         ${q.p ? `<div class=bq-pass dir=${dir}><small>📖 اقرأ النص:</small>${esc(q.p)}</div>` : ''}
         ${NAMES[q.m] ? `<div class=bq-kind>${NAMES[q.m]}</div>` : ''}
-        ${q.img ? `<div class="bq-img">${q.img}</div>` : ''}${qText(q, dir)}
+        ${q.img ? `<div class="bq-img">${q.img}</div>` : ''}${qText(q, dir)}${q.tr ? `<div class=bq-tr dir=rtl>${esc(q.tr)}</div>` : ''}
+        ${q.au ? `<button class="big bq-au" onclick="bankSayAu()">🔊 اِسْتَمِعْ</button>` : ''}
         <div class=bq-tools><button class=alt onclick="bankSay()">🔊 اسمع ${q.p ? 'النص والسؤال' : 'السؤال'}</button><button class=alt onclick="bankHint()">💡 تلميح</button><button class="alt bq-ask" onclick="bankBomi()">🦉 اسأل بومي</button></div>
         <p id=bq-hint class=bq-hint hidden></p>
         ${body(q, dir)}
@@ -320,11 +324,15 @@
       </div></section>`);
   }
 
+  /* أسئلة الاستماع (au): ما يُسأل عنه يُسمع ولا يُكتب، حتى لا يكشف الجواب */
+  window.bankSayAu = () => { const q = S && S.qs[S.i]; if (q && q.au) say(q.au, S.L); };
   window.bankSay = () => {
     const q = S && S.qs[S.i];
     if (!q) return;
     const L = [...(q.p ? [[q.p, S.L]] : []), [q.t, isAr(q.t) ? 'ar' : S.L]];
     /* زر «اسمع السؤال» ينطق النص والسؤال فقط؛ كل خيار يُنطق عندما يضغطه الطالب */
+    if (q.tr) L.push([q.tr, 'ar']);
+    if (q.au) L.push([q.au, S.L]);
     if (q.m === 'fix') L.push([q.bad, S.L]);
     if (q.m === 'order') L.push(...q.o.map(k => [q.o0[k], S.L]));
     (window.sayList || (lst => say(lst.map(x => x[0]).join('، '), 'ar')))(L);
@@ -592,7 +600,9 @@
       r.n = (r.n || 0) + 1;
       r.t = Math.round(Date.now() / 1000);
       r.l = +sc.toFixed(2);
-      nx = d.stages[si].lessons[li + 1] ? [si, li + 1] : d.stages[si + 1] ? [si + 1, 0] : null;
+      /* الدرس التالي بترتيب مراحل الأكاديمية كما تظهر للطالب (دروس الدفعات في مراحل البنك الأخيرة تُعرض داخل مراحلها) */
+      const seq = buildUnifiedStages(sub, d).flatMap(sp => sp.bank.map(x => [x.si, x.li])), at = seq.findIndex(x => x[0] === si && x[1] === li);
+      nx = at >= 0 ? seq[at + 1] || null : d.stages[si].lessons[li + 1] ? [si, li + 1] : d.stages[si + 1] ? [si + 1, 0] : null;
     }
     const gain = Math.round(sc * 5) + (S.best >= 5 ? 1 : 0);
     P.star = (+P.star || 0) + gain;

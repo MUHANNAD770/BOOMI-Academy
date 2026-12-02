@@ -1,0 +1,110 @@
+# دفعات تمارين الإنجليزية الجديدة كما أرسلها صاحب المشروع — سطر لكل تمرين:
+# id | النوع (mc/letter/order) | الموضوع | السؤال | الخيارات ; … | الجواب (في order: الكلمات بالترتيب مفصولة بـ ;) | النقاط
+# batch 1
+en_s1_e001 | letter | Alphabet | اختر الحرف الذي تسمعه: A | A ; B ; C | A | 1
+en_s1_e002 | mc | Basic Vocabulary | What is this? 🐱 (ما هذا؟) | Cat ; Dog ; Bird | Cat | 1
+en_s1_e003 | mc | Colors | What color is the sun usually shown as? (ما لون الشمس عادةً في الرسومات؟) | Blue ; Yellow ; Green | Yellow | 1
+en_s1_e004 | mc | Numbers | What number comes after two? (ما الرقم الذي يأتي بعد اثنين؟) | One ; Three ; Five | Three | 1
+en_s1_e005 | mc | Greetings | What do you say when you meet someone in the morning? (ماذا تقول عندما تقابل شخصًا في الصباح؟) | Good morning ; Good night ; Goodbye | Good morning | 1
+en_s2_e001 | letter | Alphabet Recognition | Which letter comes after C? (أي حرف يأتي بعد C؟) | B ; D ; E | D | 1
+en_s2_e002 | mc | Beginning Sounds | Which word begins with the letter B? (أي كلمة تبدأ بحرف B؟) | Apple ; Ball ; Cat | Ball | 1
+en_s2_e003 | mc | Phonics | Which word has the short A sound as in cat? (أي كلمة تحتوي على صوت A القصير كما في cat؟) | Cake ; Map ; Bike | Map | 1
+en_s2_e004 | mc | Vocabulary | What is the plural of book? (ما جمع كلمة book؟) | Bookes ; Books ; Book | Books | 1
+en_s2_e005 | mc | Simple Words | Choose the correct word for: 🐶 | Dog ; Duck ; Doll | Dog | 1
+en_s3_e001 | mc | Pronouns | Choose the correct pronoun: Sara is a girl. ___ is happy. | He ; She ; It | She | 1
+en_s3_e002 | mc | Verb To Be | Choose the correct answer: I ___ a student. | am ; is ; are | am | 1
+en_s3_e003 | order | Sentence Formation | رتب الكلمات لتكوين جملة صحيحة. | like ; I ; apples | I ; like ; apples | 2
+en_s3_e004 | mc | Articles | Choose the correct article: This is ___ orange. | a ; an ; the | an | 1
+en_s3_e005 | mc | Reading Comprehension | Read: Tom has a red ball. He plays with it every day. What color is Tom's ball? | Blue ; Red ; Green | Red | 2
+en_s4_e001 | mc | Present Simple | Choose the correct verb: She ___ to school every day. | go ; goes ; going | goes | 1
+en_s4_e002 | mc | Prepositions | The book is ___ the table. | on ; under ; between | on | 1
+en_s4_e003 | order | Question Formation | رتب الكلمات لتكوين سؤال صحيح. | you ; Where ; live ; do ; ? | Where ; do ; you ; live ; ? | 2
+en_s4_e004 | mc | Adjectives | Choose the opposite of tall. (اختر عكس كلمة طويل.) | Short ; Big ; Long | Short | 1
+en_s4_e005 | mc | Past Simple | Yesterday, we ___ football. | play ; played ; playing | played | 1
+en_s5_e001 | mc | Present Continuous | Look! The children ___ in the garden. | play ; are playing ; played | are playing | 1
+en_s5_e002 | mc | Comparatives | An elephant is ___ than a cat. | big ; bigger ; biggest | bigger | 1
+en_s5_e003 | mc | Future Simple | I think it ___ rain tomorrow. | will ; did ; was | will | 1
+en_s5_e004 | mc | Countable and Uncountable Nouns | How ___ apples do you need? | much ; many ; any | many | 1
+en_s5_e005 | mc | Reading Comprehension | Read: Emma wakes up at seven o'clock. She eats breakfast and walks to school with her brother. How does Emma go to school? | By bus ; By car ; On foot | On foot | 2
+en_s6_e001 | mc | Present Perfect | She ___ already finished her homework. | has ; have ; had | has | 2
+en_s6_e002 | mc | Passive Voice | Choose the correct passive sentence: People speak English around the world. | English is spoken around the world. ; English speaks around the world. ; English was speak around the world. | English is spoken around the world. | 2
+en_s6_e003 | mc | Conditionals | If you study hard, you ___ pass the exam. | will ; would have ; had | will | 2
+en_s6_e004 | mc | Relative Pronouns | The woman ___ lives next door is a doctor. | who ; where ; when | who | 2
+en_s6_e005 | mc | Reported Speech | Direct speech: He said, 'I am tired.' Choose the correct reported speech. | He said that he was tired. ; He said that I am tired. ; He says that he tired. | He said that he was tired. | 2
+en_s7_e001 | mc | Advanced Grammar | Choose the correct form: By the time we arrived, the film ___. | already started ; had already started ; has already start | had already started | 2
+en_s7_e002 | mc | Vocabulary | What does the word 'reluctant' mean? | Unwilling or hesitant ; Very excited ; Completely certain | Unwilling or hesitant | 2
+en_s7_e003 | mc | Advanced Conditionals | If I had known about the meeting, I ___ attended it. | will have ; would have ; would | would have | 2
+en_s7_e004 | mc | Academic Vocabulary | Choose the closest meaning of 'significant'. | Important ; Ordinary ; Unnecessary | Important | 2
+en_s7_e005 | mc | Reading Comprehension | Read: Although modern technology has made communication faster, it has also created challenges related to privacy and the reliability of information. What is one challenge mentioned in the passage? | Lack of electricity ; Privacy concerns ; Fewer communication methods | Privacy concerns | 2
+# batch 2
+en_s1_e006 | mc | Family Vocabulary | Who is your mother's mother? (من هي أم أمك؟) | Sister ; Grandmother ; Aunt | Grandmother | 1
+en_s1_e007 | mc | Body Parts | Which part of the body do you use to see? (أي جزء من الجسم تستخدمه للرؤية؟) | Eyes ; Ears ; Hands | Eyes | 1
+en_s1_e008 | mc | Animals | Which animal can fly? (أي حيوان يستطيع الطيران؟) | Fish ; Bird ; Elephant | Bird | 1
+en_s1_e009 | mc | Shapes | How many sides does a triangle have? (كم ضلعًا للمثلث؟) | Three ; Four ; Five | Three | 1
+en_s1_e010 | mc | Everyday Vocabulary | What do you drink when you are thirsty? (ماذا تشرب عندما تشعر بالعطش؟) | Water ; Bread ; Rice | Water | 1
+en_s2_e006 | letter | Uppercase and Lowercase | Choose the lowercase form of the letter G. (اختر الحرف الصغير المقابل للحرف G.) | g ; q ; j | g | 1
+en_s2_e007 | mc | Phonics | Which word begins with the /sh/ sound? | Ship ; Sun ; Top | Ship | 1
+en_s2_e008 | mc | Rhyming Words | Which word rhymes with 'cake'? | Lake ; Book ; Fish | Lake | 1
+en_s2_e009 | mc | CVC Words | Which word has the consonant-vowel-consonant pattern? | Dog ; Tree ; Play | Dog | 1
+en_s2_e010 | mc | Beginning Sounds | Which word begins with the letter M? | Moon ; Sun ; Pen | Moon | 1
+en_s3_e006 | mc | Demonstrative Pronouns | Choose the correct word: ___ is my pencil here. | This ; Those ; These | This | 1
+en_s3_e007 | mc | Possessive Adjectives | Ali has a bicycle. This is ___ bicycle. | his ; her ; their | his | 1
+en_s3_e008 | mc | Plural Nouns | What is the plural of 'child'? | Childs ; Children ; Childes | Children | 1
+en_s3_e009 | order | Sentence Formation | Arrange the words to make a correct sentence. | is ; My ; teacher ; kind | My ; teacher ; is ; kind | 2
+en_s3_e010 | mc | Reading Comprehension | Read: Lily has two rabbits. One rabbit is white and the other is brown. What color is the second rabbit? | White ; Brown ; Black | Brown | 2
+en_s4_e006 | mc | Past Simple Irregular Verbs | Yesterday, Ahmed ___ a new book. | buy ; bought ; buys | bought | 1
+en_s4_e007 | mc | Adverbs of Frequency | Choose the correct sentence. | She always is happy. ; She is always happy. ; Always she happy is. | She is always happy. | 1
+en_s4_e008 | mc | Present Simple Negatives | He ___ like coffee. | do not ; does not ; is not | does not | 1
+en_s4_e009 | mc | Conjunctions | I was tired, ___ I went to bed early. | so ; but ; or | so | 1
+en_s4_e010 | mc | Reading Comprehension | Read: Omar visited the library on Saturday. He borrowed three books about animals. Where did Omar go? | The hospital ; The library ; The supermarket | The library | 2
+en_s5_e006 | mc | Modal Verbs | You ___ wear a seat belt in a car. | must ; might ; could | must | 1
+en_s5_e007 | mc | Superlatives | Mount Everest is the ___ mountain in the world above sea level. | high ; higher ; highest | highest | 1
+en_s5_e008 | mc | Present Perfect | They ___ visited London twice. | has ; have ; having | have | 1
+en_s5_e009 | mc | Quantifiers | There is not ___ milk left in the bottle. | many ; much ; few | much | 1
+en_s5_e010 | mc | Reading Comprehension | Read: Nora has been learning English for two years. She practices speaking with her friends every weekend. How long has Nora been learning English? | One year ; Two years ; Three years | Two years | 2
+en_s6_e006 | mc | Modal Verbs | You ___ have told me earlier. I could have helped you. | should ; must ; can | should | 2
+en_s6_e007 | mc | Passive Voice | The letters ___ yesterday. | were delivered ; are deliver ; was delivering | were delivered | 2
+en_s6_e008 | mc | Relative Clauses | This is the house ___ I grew up. | where ; who ; whose | where | 2
+en_s6_e009 | mc | Second Conditional | If I ___ more free time, I would learn another language. | have ; had ; will have | had | 2
+en_s6_e010 | mc | Reported Questions | Direct speech: She asked, 'Where do you live?' Choose the correct reported question. | She asked where I lived. ; She asked where did I live. ; She asked where do I live. | She asked where I lived. | 2
+en_s7_e006 | mc | Mixed Conditionals | If she had taken the job, she ___ in London now. | would live ; will live ; lived | would live | 2
+en_s7_e007 | mc | Inversion | Choose the correct sentence. | Never have I seen such a beautiful view. ; Never I have seen such a beautiful view. ; Never seen I have such a beautiful view. | Never have I seen such a beautiful view. | 2
+en_s7_e008 | mc | Advanced Vocabulary | What does 'meticulous' mean? | Very careful and precise ; Extremely careless ; Quick and noisy | Very careful and precise | 2
+en_s7_e009 | mc | Advanced Grammar | Choose the correct form: I would rather you ___ me the truth. | tell ; told ; will tell | told | 2
+en_s7_e010 | mc | Reading Comprehension | Read: Renewable energy sources such as solar and wind power can reduce dependence on fossil fuels. However, their efficiency may depend on weather conditions and available technology. What can affect the efficiency of these energy sources? | Weather conditions ; The number of books ; The color of buildings | Weather conditions | 2
+# batch 3
+en_s1_e011 | mc | Food Vocabulary | Which one is a fruit? (أيٌّ منها فاكهة؟) | Carrot ; Apple ; Bread | Apple | 1
+en_s1_e012 | mc | Clothing | What do you wear on your feet? (ماذا ترتدي في قدميك؟) | Shoes ; Hat ; Gloves | Shoes | 1
+en_s1_e013 | mc | Weather | What do you use when it rains? (ماذا تستخدم عندما تمطر؟) | Umbrella ; Sunglasses ; Fan | Umbrella | 1
+en_s1_e014 | mc | Daily Actions | What do you do before going to bed? (ماذا تفعل قبل النوم؟) | Sleep ; Wake up ; Have lunch | Sleep | 1
+en_s1_e015 | mc | Opposites | What is the opposite of hot? (ما عكس كلمة حار؟) | Cold ; Warm ; Big | Cold | 1
+en_s2_e011 | mc | Phonics | Which word begins with the /ch/ sound? | Chair ; Shirt ; Three | Chair | 1
+en_s2_e012 | mc | Vowel Sounds | Which word has the long E sound? | Bed ; Tree ; Pen | Tree | 1
+en_s2_e013 | mc | Consonant Blends | Which word begins with the blend /st/? | Stop ; Shop ; Top | Stop | 1
+en_s2_e014 | mc | Word Recognition | Which word is spelled correctly? | Frend ; Friend ; Freind | Friend | 1
+en_s2_e015 | mc | Ending Sounds | Which word ends with the /t/ sound? | Hat ; Dog ; Sun | Hat | 1
+en_s3_e011 | mc | Question Words | ___ is your birthday? | When ; Who ; What | When | 1
+en_s3_e012 | mc | Prepositions of Place | The cat is ___ the chair. (القطة تحت الكرسي.) | under ; between ; behind | under | 1
+en_s3_e013 | mc | Can and Cannot | A fish ___ swim. | can ; cannot ; is | can | 1
+en_s3_e014 | order | Question Formation | Arrange the words to make a correct question. | your ; What ; name ; is ; ? | What ; is ; your ; name ; ? | 2
+en_s3_e015 | mc | Reading Comprehension | Read: Ben gets up early. He washes his face, eats breakfast, and then goes to school. What does Ben do after washing his face? | He goes to sleep ; He eats breakfast ; He plays football | He eats breakfast | 2
+en_s4_e011 | mc | Present Simple Questions | ___ your brother play football? | Do ; Does ; Is | Does | 1
+en_s4_e012 | mc | Past Simple Irregular Verbs | Last night, I ___ a strange noise. | hear ; heard ; hears | heard | 1
+en_s4_e013 | mc | Adverbs | She speaks English ___. | fluent ; fluently ; fluency | fluently | 1
+en_s4_e014 | mc | Conjunctions | I stayed at home ___ it was raining. | because ; although ; or | because | 1
+en_s4_e015 | mc | Reading Comprehension | Read: Fatima planted five flowers in her garden. She watered them every morning. After two weeks, the flowers began to grow. What did Fatima do every morning? | She watered the flowers ; She picked the flowers ; She painted the garden | She watered the flowers | 2
+en_s5_e011 | mc | Past Continuous | I ___ dinner when the phone rang. | was cooking ; cook ; have cooked | was cooking | 1
+en_s5_e012 | mc | Gerunds | She enjoys ___ books. | read ; reading ; to reads | reading | 1
+en_s5_e013 | mc | Too and Enough | The box is ___ heavy for the child to lift. | too ; enough ; very much | too | 1
+en_s5_e014 | mc | First Conditional | If it rains tomorrow, we ___ at home. | stay ; will stay ; stayed | will stay | 1
+en_s5_e015 | mc | Reading Comprehension | Read: A group of students organized a recycling project at school. They collected paper, plastic bottles, and cardboard. Their goal was to reduce waste and protect the environment. What was the main goal of the project? | To sell school books ; To reduce waste and protect the environment ; To build a new classroom | To reduce waste and protect the environment | 2
+en_s6_e011 | mc | Past Perfect | When I arrived, the train ___. | had left ; has leave ; leaves | had left | 2
+en_s6_e012 | mc | Third Conditional | If they had left earlier, they ___ the bus. | would catch ; would have caught ; will catch | would have caught | 2
+en_s6_e013 | mc | Passive Voice | The new bridge ___ next year. | will be built ; will built ; is build | will be built | 2
+en_s6_e014 | mc | Modal Verbs | You ___ park here. It is prohibited. | must not ; might ; should | must not | 2
+en_s6_e015 | mc | Reading Comprehension | Read: Scientists study ocean currents because they influence weather patterns and marine ecosystems. Changes in these currents can affect the movement of heat around the planet. What do ocean currents influence? | Weather patterns and marine ecosystems ; The shape of mountains ; The length of the day | Weather patterns and marine ecosystems | 2
+en_s7_e011 | mc | Advanced Tenses | By next June, she ___ at this company for ten years. | will have worked ; has worked ; would work | will have worked | 2
+en_s7_e012 | mc | Subjunctive | The manager recommended that he ___ the report immediately. | submits ; submit ; submitted | submit | 2
+en_s7_e013 | mc | Advanced Vocabulary | What does 'ambiguous' mean? | Having more than one possible meaning ; Extremely expensive ; Easy to measure | Having more than one possible meaning | 2
+en_s7_e014 | mc | Linking Words | The task was difficult; ___, everyone completed it successfully. | nevertheless ; because ; unless | nevertheless | 2
+en_s7_e015 | mc | Reading Comprehension | Read: Urban green spaces provide important benefits, including cleaner air, opportunities for exercise, and places for social interaction. However, maintaining these areas requires careful planning and sufficient funding. What is one challenge of maintaining urban green spaces? | The need for careful planning and sufficient funding ; The lack of sunlight everywhere ; The absence of public transportation | The need for careful planning and sufficient funding | 2
