@@ -247,7 +247,6 @@ try { MC.view(); } catch (_) {}
   'use strict';
   const AD = '٠١٢٣٤٥٦٧٨٩', D = n => String(n).replace(/\d/g, d => AD[d]);
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const PER = 25;
 
   function days() {
     const t = new Date().toDateString(), y = new Date(Date.now() - 864e5).toDateString();
@@ -262,17 +261,18 @@ try { MC.view(); } catch (_) {}
 
   function card() {
     if (!window.P) return '';
-    const st = P.star || 0, lv = Math.floor(st / PER) + 1, pc = Math.round((st % PER) / PER * 100), f = P.gender === 'female';
+    /* المرحلة الحقيقية في المنهج، والشريط = نسبة إتقان المنهج (كانت «المستوى» تُحسب من النجوم فتبدو أعلى من التقدّم الفعلي) */
+    const st = P.star || 0, SP = window.studentProgress ? studentProgress() : { stage: 0, mastery: 0 }, lv = SP.stage + 1, pc = SP.mastery, f = P.gender === 'female';
     let bd = 0;
     try { bd = window.earnedBadges ? earnedBadges().length : Object.keys(P.badges || {}).length; } catch (_) {}
-    const dn = Object.keys(P.done || {}).length, dy = days();
+    const dn = SP.done != null ? SP.done : Object.keys(P.done || {}).length, dy = days();
     return `<button class="owl-me${window.V === 'home' ? '' : ' mini'}" onclick="sec('ach')" aria-label="إنجازاتي">
       <span class=om-av>${f ? '👧' : '👦'}</span>
       <span class=om-b><b class=om-n>${esc(P.name || 'صديقي')}</b>
-        <span class=om-lv><span>المستوى ${D(lv)}</span><i class=om-bar><i style="width:${Math.max(4, pc)}%"></i></i></span>
+        <span class=om-lv><span>المرحلة ${D(lv)}</span><i class=om-bar><i style="width:${Math.max(4, pc)}%"></i></i></span>
       </span>
       <span class=om-ch>
-        <span>⭐ <b>${D(st)}</b><small>نقطة</small></span>
+        <span>⭐ <b>${D(st)}</b><small>نجمة</small></span>
         <span>🏅 <b>${D(bd)}</b><small>شارة</small></span>
         <span>📚 <b>${D(dn)}</b><small>درس</small></span>
         <span>🔥 <b>${D(dy)}</b><small>${dy > 1 ? 'أيام' : 'يوم'}</small></span>

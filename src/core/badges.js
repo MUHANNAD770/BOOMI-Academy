@@ -11,6 +11,29 @@
   /* مستوى الطالب في كل لغة (من اختبار تحديد المستوى والاختبارات المتدرّجة)؛ قبل أي اختبار = مرحلته المحفوظة */
   const lvl = l => { const v = P && P.lvl && P.lvl[l]; return v != null && !isNaN(+v) ? +v : Math.max(+P.stage || 0, 0); };
   window.langLevel = lvl;
+  /* التقدّم الحقيقي للطالب (مصدر واحد للوحة ولي الأمر وبطاقة الطالب):
+     إتقان المنهج = الدروس المتقنة ÷ كل دروس لغاته؛ دقة الإجابات = متوسط (الصحيح ÷ عدد الأسئلة) في الدروس التي اختُبر فيها */
+  window.studentProgress = () => {
+    const P0 = window.P || {}, done = P0.done || {}, sc = P0.sc || {}, sq = P0.sq || {};
+    const langs = P0.lang === 'ar' ? ['ar'] : P0.lang === 'en' ? ['en'] : ['ar', 'en'];
+    const by = {};
+    let all = 0, dn = 0;
+    for (const l of langs) {
+      const us = S.flatMap(st => st.u.filter(u => u.l === l));
+      const d = us.filter(u => done[u.id]).length;
+      by[l] = { done: d, all: us.length };
+      all += us.length; dn += d;
+    }
+    const acc = [];
+    for (const st of S) for (const u of st.u) if (langs.includes(u.l) && sc[u.id] != null) {
+      const tot = +sq[u.id] || Math.max(5, +sc[u.id]); /* دروس قديمة بلا عدد أسئلة محفوظ: ٥ أسئلة على الأقل */
+      acc.push(Math.min(1, (+sc[u.id] || 0) / tot));
+    }
+    const mastery = all ? (dn ? Math.max(1, Math.round(dn / all * 100)) : 0) : 0;
+    const accuracy = acc.length ? Math.round(acc.reduce((a, b) => a + b, 0) / acc.length * 100) : null;
+    const main = langs[0], si = Math.min(S.length - 1, Math.max(0, lvl(main)));
+    return { langs, by, done: dn, all, mastery, accuracy, stage: si, stageName: S[si] ? S[si].n : '' };
+  };
   const stageOpen = (a, l) => a <= lvl(l) || (a > 0 && mastery(a - 1, l) >= 1) /* المرحلة التالية بعد إتقان كل دروس السابقة */;
 
   function unlocked(u) {

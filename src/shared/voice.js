@@ -91,6 +91,22 @@
     return t.normalize('NFC').slice(0, 3000);
   }
 
+  /* النص المنطوق = النص الظاهر للطالب (src/shared/phase9.js يعرض الكلمة المنفردة بتنوينها وتشكيلها الكامل):
+     • الكلمة المنفردة في الدرس والتمارين تُنطق بتنوينها كما تظهر (أَرْنَبٌ لا أَرْنَب) — نفس Tashkeel.nunWord المستعمل في العرض.
+     • النص غير المشكول يُشكَّل بالقاموس نفسه (Tashkeel.apply)، والحرف المنفرد يُنطق باسمه (ب ← بَاء).
+     • الشدّة قبل الحركة (الترتيب الذي تفهمه محركات النطق). لا يُحذف أي تشكيل مكتوب. */
+  const NAMES = { 'ا': 'أَلِف', 'ب': 'بَاء', 'ت': 'تَاء', 'ث': 'ثَاء', 'ج': 'جِيم', 'ح': 'حَاء', 'خ': 'خَاء', 'د': 'دَال', 'ذ': 'ذَال', 'ر': 'رَاء', 'ز': 'زَاي', 'س': 'سِين', 'ش': 'شِين', 'ص': 'صَاد', 'ض': 'ضَاد', 'ط': 'طَاء', 'ظ': 'ظَاء', 'ع': 'عَيْن', 'غ': 'غَيْن', 'ف': 'فَاء', 'ق': 'قَاف', 'ك': 'كَاف', 'ل': 'لَام', 'م': 'مِيم', 'ن': 'نُون', 'ه': 'هَاء', 'و': 'وَاو', 'ي': 'يَاء', 'ء': 'هَمْزَة', 'ة': 'تَاءٌ مَرْبُوطَة', 'ى': 'أَلِفٌ مَقْصُورَة' };
+  const fixAr = t => String(t).replace(/[\u200E\u200F\u061C\u0640]/g, '').replace(/([\u064B-\u0650])\u0651/g, '\u0651$1').replace(/([\u064B-\u0652])\1+/g, '$1');
+  function spoken(t, lang) {
+    if (lang === 'en' || !AR.test(t)) return t;
+    let x = fixAr(t).trim();
+    if (NAMES[x]) return NAMES[x];
+    try { if (window.Tashkeel && Tashkeel.apply) x = fixAr(Tashkeel.apply(x)); } catch (_) {}
+    const m = x.match(/^([\u0621-\u064A\u064B-\u0652\u0670]+)([.!؟?،]*)$/);
+    if (m && !/\u0652$/.test(m[1])) try { if (Tashkeel.nunWord) x = fixAr(Tashkeel.nunWord(m[1])) + m[2]; } catch (_) {}
+    return x;
+  }
+
   /* نص مختلط ← أجزاء [نص، لغة]: الحروف العربية للعربية واللاتينية للإنجليزية، والأرقام والعلامات تتبع ما قبلها */
   const AR = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/, LA = /[A-Za-z]/;
   function splitParts(text, hint) {
@@ -301,7 +317,7 @@
     if (!clean || window.muted()) { later(onEnd, 20, ep); return 0; }
     if (!allowed()) { later(onEnd, Math.min(4000, Math.max(500, clean.length * 55)), ep); return 0; }
     if (!HAS && !useGemini()) { note('🔇 لا يتوفر النطق الآن. تحقّق من الإنترنت، ويمكنك متابعة الدرس بالقراءة'); later(onEnd, 300, ep); return 0; }
-    speakItems([[clean, lang === 'en' ? 'en' : 'ar']], onEnd, { kind: 'text', text, lang });
+    speakItems([[spoken(clean, lang), lang === 'en' ? 'en' : 'ar']], onEnd, { kind: 'text', text, lang });
     return say.tk;
   }
   say.tk = 0;
@@ -315,7 +331,7 @@
     if (!L.length || window.muted()) { later(cb, 20, ep); return 0; }
     if (!allowed()) { later(cb, Math.min(4000, Math.max(500, L.reduce((a, x) => a + x[0].length, 0) * 55)), ep); return 0; }
     if (!HAS && !useGemini()) { note('🔇 لا يتوفر النطق الآن. تحقّق من الإنترنت، ويمكنك متابعة الدرس بالقراءة'); later(cb, 300, ep); return 0; }
-    speakItems(L, cb, { kind: 'list', list });
+    speakItems(L.map(([t, l]) => [spoken(t, l), l]), cb, { kind: 'list', list });
     return say.tk;
   }
 
@@ -348,6 +364,7 @@
   say.last = () => lastJob;
   say.onState = fn => { if (typeof fn === 'function') listeners.add(fn); return () => listeners.delete(fn); };
   say.clean = cleanSpeechText;
+  say.spoken = spoken;
   say.parts = splitParts;
   say.supported = () => HAS;
   window.say = say;
