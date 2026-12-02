@@ -73,6 +73,52 @@
     "completing"
    ],
    "why": "«completes» مقبولة في الإنجليزية البريطانية بعد It is essential that: استُبدلت بـ«completing» حتى يبقى جواب واحد صحيح"
+  },
+  "en_s2_e036": {
+   "t": "Listen to the word. Which letter makes its first sound?",
+   "au": "ball",
+   "why": "السؤال كان يكتب كلمة ball فيظهر الحرف B فيها: صارت الكلمة تُسمع بزر 🔊"
+  },
+  "en_s2_e041": {
+   "t": "Listen to the word. Which letter makes its first sound?",
+   "au": "moon",
+   "why": "السؤال كان يكتب كلمة moon فيظهر الحرف M فيها: صارت الكلمة تُسمع بزر 🔊"
+  },
+  "en_s6_e040": {
+   "o": [
+    "because",
+    "stayed",
+    "it",
+    "raining",
+    "We",
+    "was",
+    "home"
+   ],
+   "why": "البطاقة «It» كبيرة الحرف و«we» صغيرة، والجملة الصحيحة تبدأ بـ We: صُحّحت حالة الحرفين"
+  },
+  "en_s5_e044": {
+   "o": [
+    "Although",
+    "tired",
+    "was",
+    "she",
+    "continued",
+    "working",
+    "she"
+   ],
+   "why": "الجواب فيه «she» مرتين والبطاقات فيها واحدة، و«although» بحرف صغير: أُضيفت بطاقة she وصُحّح الحرف الكبير"
+  },
+  "en_s6_e045": {
+   "o": [
+    "Although",
+    "the",
+    "was",
+    "difficult",
+    "continued",
+    "task",
+    "we"
+   ],
+   "why": "«although» بحرف صغير والجملة تبدأ بها: صُحّح الحرف الكبير"
   }
  },
  "skip": {
@@ -107,6 +153,42 @@
   "en_s5_e017": "مكرر مع EN-0363 (the book which I borrowed)",
   "en_s5_e018": "مكرر مع EN-0376 (She decided to learn a new language)",
   "en_s5_e019": "مكرر مع en_s6_e005 (الدفعة 1: He said, 'I am tired' ← he was tired)",
-  "en_s7_e024": "مكرر مع EN-0458 (Make a decision)"
+  "en_s7_e024": "مكرر مع EN-0458 (Make a decision)",
+  "en_s1_e036": "مكرر في المعنى مع en_s1_e003 (الدفعة 1: لون الشمس في الرسومات)",
+  "en_s1_e037": "مكرر مع EN-0013 (الحيوان الذي يموء: Cat)",
+  "en_s1_e039": "مكرر مع EN-0015 (بماذا نكتب: Pencil)",
+  "en_s1_e040": "مكرر مع EN-0021 (تحية الصباح: Good morning)",
+  "en_s1_e041": "مكرر مع EN-0034 (طعام من الحليب: Cheese)",
+  "en_s1_e043": "مكرر مع en_s1_e006 (الدفعة 2: mother's mother = Grandmother)",
+  "en_s1_e044": "مكرر مع en_s1_e013 (الدفعة 3: Umbrella)",
+  "en_s2_e037": "مكرر مع EN-0028 (كلمة تبدأ بـ F: Fish)",
+  "en_s2_e038": "مكرر مع en_s2_e003 (الدفعة 1: صوت a القصير)",
+  "en_s2_e039": "مكرر مع EN-0029 (كلمة تنتهي بصوت t: Hat)",
+  "en_s2_e042": "مكرر مع en_s2_e007 (الدفعة 2: صوت sh: Ship)",
+  "en_s2_e043": "مكرر مع EN-0075 (صوت ee الطويل: Tree)",
+  "en_s2_e044": "مكرر مع en_s2_e013 (الدفعة 3: st: Stop)",
+  "en_s3_e038": "مكرر مع EN-0041 (I see an elephant)",
+  "en_s3_e039": "مكرر مع EN-0056 (on the table)؛ وفيه خيار «under» صحيح أيضًا",
+  "en_s3_e040": "مكرر مع en_s3_e001 (الدفعة 1: Sara … She)",
+  "en_s3_e044": "مكرر مع EN-0085 (under the bed)",
+  "en_s4_e038": "مكرر مع en_s4_e003 (الدفعة 1: Where do you live?)",
+  "en_s4_e039": "مكرر مع EN-0112 (An elephant is bigger than a cat)",
+  "en_s4_e040": "مكرر مع EN-0078 (A bird can fly)",
+  "en_s4_e044": "مكرر مع EN-0332 (wear a seat belt)",
+  "en_s5_e036": "مكرر مع EN-0478 (Look! The children are playing)",
+  "en_s5_e038": "مكرر مع EN-0252 (How many books do you have?)",
+  "en_s5_e040": "مكرر مع EN-0157 (I was tired, so …)",
+  "en_s5_e045": "مكرر مع EN-0249 (who lives next door)",
+  "en_s6_e037": "مكرر مع en_s5_e023 (الدفعة 5: If you heat ice, it melts)",
+  "en_s6_e039": "مكرر مع en_s6_e005 (الدفعة 1: He said, 'I am tired')",
+  "en_s6_e041": "مكرر مع en_s7_e001 (الدفعة 1: By the time we arrived, the film had started)",
+  "en_s6_e042": "مكرر مع en_s6_e009 (الدفعة 2: If I had more free time …)",
+  "en_s6_e043": "مكرر مع en_s6_e007 (الدفعة 2: The letters were delivered)",
+  "en_s6_e044": "مكرر مع en_s6_e010 (الدفعة 2: 'Where do you live?')",
+  "en_s7_e037": "مكرر مع en_s7_e003 (الدفعة 1: If I had known about the meeting)",
+  "en_s7_e038": "مكرر مع en_s7_e002 (الدفعة 1: 'reluctant')",
+  "en_s7_e043": "مكرر مع en_s7_e008 (الدفعة 2: 'meticulous')",
+  "en_s7_e044": "مكرر مع en_s7_e017 (الدفعة 4: 'inevitable')",
+  "en_s4_e036": "مكرر مع EN-0064 (My father goes to work every day)"
  }
 }

@@ -1,0 +1,73 @@
+# دفعات تمارين الإنجليزية 8–9 كما أرسلها صاحب المشروع (الصيغة نفسها في batches-01-03.raw.txt)
+# batch 8
+en_s1_e036 | mc | Colors | What color is the sun usually shown as in children's drawings? | Yellow ; Blue ; Green | Yellow | 1
+en_s1_e037 | mc | Animals | Which animal says 'Meow'? | Dog ; Cat ; Cow | Cat | 1
+en_s1_e038 | mc | Numbers | What number comes after eight? | Seven ; Nine ; Ten | Nine | 1
+en_s1_e039 | mc | Everyday Objects | What do you use to write on paper? | Pencil ; Plate ; Shoe | Pencil | 1
+en_s1_e040 | mc | Greetings | What do you say when you meet someone in the morning? | Good night ; Good morning ; Goodbye | Good morning | 1
+en_s2_e036 | mc | Letter Sounds | Which letter makes the /b/ sound in 'ball'? | B ; D ; P | B | 1
+en_s2_e037 | mc | Beginning Sounds | Which word begins with the letter F? | Fish ; Dog ; Apple | Fish | 1
+en_s2_e038 | mc | Vowel Sounds | Which word has the short /a/ sound? | Cake ; Cat ; Bike | Cat | 1
+en_s2_e039 | mc | Ending Sounds | Which word ends with the /t/ sound? | Sun ; Hat ; Leg | Hat | 1
+en_s2_e040 | mc | Alphabet | Which letter comes before M? | L ; N ; O | L | 1
+en_s3_e036 | mc | Simple Sentences | Choose the correct sentence. | She likes apples. ; She like apples. ; She liking apples. | She likes apples. | 1
+en_s3_e037 | order | Sentence Building | Put the words in the correct order. | is ; The ; baby ; sleeping | The ; baby ; is ; sleeping | 1
+en_s3_e038 | mc | Articles | Choose the correct word: I see ___ elephant. | a ; an ; the | an | 1
+en_s3_e039 | mc | Prepositions | The book is ___ the table. | on ; under ; between | on | 1
+en_s3_e040 | mc | Pronouns | Choose the correct pronoun: Sara is my sister. ___ is kind. | He ; She ; They | She | 1
+en_s4_e036 | mc | Present Simple | My father ___ to work every day. | go ; goes ; going | goes | 1
+en_s4_e037 | mc | Past Simple | Yesterday, we ___ a movie. | watch ; watched ; watching | watched | 1
+en_s4_e038 | order | Question Formation | Put the words in the correct order to make a question. | you ; Where ; do ; live | Where ; do ; you ; live | 1
+en_s4_e039 | mc | Comparatives | An elephant is ___ than a cat. | bigger ; smaller ; shorter | bigger | 1
+en_s4_e040 | mc | Can and Cannot | A bird ___ fly. | can ; cannot ; does | can | 1
+en_s5_e036 | mc | Present Continuous | Look! The children ___ in the garden. | play ; are playing ; played | are playing | 1
+en_s5_e037 | mc | Future Forms | I think it ___ rain tomorrow. | will ; was ; did | will | 1
+en_s5_e038 | mc | Countable Nouns | How ___ books do you have? | much ; many ; any | many | 1
+en_s5_e039 | order | Adverbs of Frequency | Put the words in the correct order. | usually ; breakfast ; I ; eat ; at ; seven | I ; usually ; eat ; breakfast ; at ; seven | 1
+en_s5_e040 | mc | Conjunctions | I was tired, ___ I went to bed early. | so ; because ; but | so | 1
+en_s6_e036 | mc | Present Perfect | She ___ already finished her homework. | has ; have ; having | has | 1
+en_s6_e037 | mc | Conditionals | If you heat ice, it ___. | melts ; melted ; will melting | melts | 1
+en_s6_e038 | mc | Passive Voice | Choose the correct passive sentence. | The cake was made by Ali. ; Ali was made the cake. ; The cake made Ali. | The cake was made by Ali. | 1
+en_s6_e039 | mc | Reported Speech | He said, 'I am tired.' Choose the correct reported speech. | He said that he was tired. ; He said that I am tired. ; He says that he tired. | He said that he was tired. | 1
+en_s6_e040 | order | Complex Sentences | Put the words in the correct order. | because ; stayed ; It ; raining ; we ; was ; home | We ; stayed ; home ; because ; it ; was ; raining | 1
+en_s7_e036 | mc | Advanced Grammar | Choose the grammatically correct sentence. | Neither of the answers is correct. ; Neither of the answers are correct. ; Neither answers is correct. | Neither of the answers is correct. | 1
+en_s7_e037 | mc | Third Conditional | If I had known about the meeting, I ___ attended it. | would have ; will have ; would | would have | 1
+en_s7_e038 | mc | Advanced Vocabulary | What does 'reluctant' mean? | Unwilling or hesitant ; Very excited ; Completely certain | Unwilling or hesitant | 1
+en_s7_e039 | mc | Linking Words | The evidence was limited; ___, the researchers avoided making a firm conclusion. | therefore ; however ; for example | therefore | 1
+en_s7_e040 | order | Inversion | Put the words in the correct order. | had ; Never ; such ; I ; seen ; a ; view | Never ; had ; I ; seen ; such ; a ; view | 1
+# batch 9
+en_s1_e041 | mc | Food | Which food is made from milk? | Cheese ; Bread ; Rice | Cheese | 1
+en_s1_e042 | mc | Body Parts | Which body part do you use to smell? | Eyes ; Nose ; Hands | Nose | 1
+en_s1_e043 | mc | Family | Your mother's mother is your ___. | Aunt ; Grandmother ; Sister | Grandmother | 1
+en_s1_e044 | mc | Weather | What do you use when it rains? | Umbrella ; Sunglasses ; Fan | Umbrella | 1
+en_s1_e045 | mc | Actions | What does 'jump' mean? | Move up off the ground ; Drink water ; Read a book | Move up off the ground | 1
+en_s2_e041 | mc | Letter Sounds | Which letter makes the /m/ sound in 'moon'? | N ; M ; W | M | 1
+en_s2_e042 | mc | Beginning Sounds | Which word begins with the /sh/ sound? | Ship ; Chip ; Sip | Ship | 1
+en_s2_e043 | mc | Vowel Sounds | Which word has the long /ee/ sound? | Bed ; Tree ; Pen | Tree | 1
+en_s2_e044 | mc | Consonant Blends | Which word begins with the blend 'st'? | Stop ; Top ; Shop | Stop | 1
+en_s2_e045 | mc | Alphabet | Which letter comes after R? | Q ; S ; T | S | 1
+en_s3_e041 | mc | Past Simple | Yesterday, I ___ my grandmother. | visit ; visited ; visiting | visited | 1
+en_s3_e042 | order | Sentence Building | Put the words in the correct order. | my ; I ; homework ; finished | I ; finished ; my ; homework | 1
+en_s3_e043 | mc | Possessive Adjectives | This is Ahmed. ___ bag is blue. | His ; Her ; Their | His | 1
+en_s3_e044 | mc | Prepositions | The cat is hiding ___ the bed. | under ; between ; above | under | 1
+en_s3_e045 | mc | Question Words | ___ is your birthday? | When ; Who ; Why | When | 1
+en_s4_e041 | mc | Past Continuous | At 8 p.m. yesterday, I ___ a book. | was reading ; read ; am reading | was reading | 1
+en_s4_e042 | mc | Superlatives | Mount Everest is the ___ mountain in the world above sea level. | high ; higher ; highest | highest | 1
+en_s4_e043 | order | Question Formation | Put the words in the correct order to make a question. | does ; What ; she ; like | What ; does ; she ; like | 1
+en_s4_e044 | mc | Modal Verbs | You ___ wear a seat belt in a car. | should ; might ; would | should | 1
+en_s4_e045 | mc | Adverbs | The turtle walks ___. | slow ; slowly ; slower | slowly | 1
+en_s5_e041 | mc | Present Perfect | I have ___ this book twice. | read ; reads ; reading | read | 1
+en_s5_e042 | mc | Gerunds | She enjoys ___ in the sea. | swim ; swimming ; to swim | swimming | 1
+en_s5_e043 | mc | First Conditional | If it rains, we ___ at home. | will stay ; stayed ; would staying | will stay | 1
+en_s5_e044 | order | Sentence Building | Put the words in the correct order. | although ; tired ; was ; she ; continued ; working | Although ; she ; was ; tired ; she ; continued ; working | 1
+en_s5_e045 | mc | Relative Pronouns | The woman ___ lives next door is a doctor. | who ; which ; where | who | 1
+en_s6_e041 | mc | Past Perfect | By the time we arrived, the film ___. | had started ; has started ; starts | had started | 1
+en_s6_e042 | mc | Second Conditional | If I had more free time, I ___ another language. | would learn ; will learn ; learned | would learn | 1
+en_s6_e043 | mc | Passive Voice | The letters ___ yesterday. | were delivered ; delivered ; are delivering | were delivered | 1
+en_s6_e044 | mc | Reported Questions | She asked me, 'Where do you live?' Choose the correct reported question. | She asked me where I lived. ; She asked me where did I live. ; She asked me where do I live. | She asked me where I lived. | 1
+en_s6_e045 | order | Complex Sentences | Put the words in the correct order. | although ; the ; was ; difficult ; continued ; task ; we | Although ; the ; task ; was ; difficult ; we ; continued | 1
+en_s7_e041 | mc | Mixed Conditionals | If she had studied medicine, she ___ a doctor now. | would be ; will be ; would have been | would be | 1
+en_s7_e042 | mc | Advanced Grammar | Choose the correct sentence. | Hardly had I arrived when it started raining. ; Hardly I had arrived when it started raining. ; Hardly had I arrive when it started raining. | Hardly had I arrived when it started raining. | 1
+en_s7_e043 | mc | Advanced Vocabulary | What does 'meticulous' mean? | Very careful and precise ; Careless and hurried ; Loud and aggressive | Very careful and precise | 1
+en_s7_e044 | mc | Academic Vocabulary | Choose the closest meaning of 'inevitable'. | Certain to happen ; Easy to prevent ; Impossible to understand | Certain to happen | 1
+en_s7_e045 | mc | Formal Grammar | Choose the correct sentence. | It is essential that every applicant be present. ; It is essential that every applicant is be present. ; It is essential every applicant being present. | It is essential that every applicant be present. | 1

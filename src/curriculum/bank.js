@@ -3,7 +3,7 @@
   'use strict';
   const SUBJ = {
     ar: { file: 'data/ar-bank.json?v=6', name: 'أكاديمية العربية', sub: 'حروف • نحو • إملاء • بلاغة', ic: 'ض', cls: 'ar', l: 'ar' },
-    en: { file: 'data/en-bank.json?v=5', name: 'أكاديمية الإنجليزية', sub: 'Letters • Phonics • Words • Grammar', ic: 'ABC', cls: 'en', l: 'en' }
+    en: { file: 'data/en-bank.json?v=6', name: 'أكاديمية الإنجليزية', sub: 'Letters • Phonics • Words • Grammar', ic: 'ABC', cls: 'en', l: 'en' }
   };
   const DATA = {}, LOAD = {}, IDX = {};
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

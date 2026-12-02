@@ -45,6 +45,12 @@ def check(q):
     if q['id'] in ids: errs.append(f'{q["id"]}: معرّف مكرر')
     ids.add(q['id'])
 
+def seq_of(o, w):  # البطاقة المكررة (she … she) تأخذ أول نسخة لم تُستعمل
+    used, out = set(), []
+    for x in w:
+        i = next((k for k, t in enumerate(o) if t == x and k not in used), -1); used.add(i); out.append(i)
+    return out
+
 FX = json.load(open(os.path.join(BD, 'fixes.json'), encoding='utf8'))
 rows, b, raw_ids = [], 0, set()
 for f in sorted(glob.glob(os.path.join(BD, 'batches-*.raw.txt'))):
@@ -79,7 +85,7 @@ for e in rows:
         punct = ''.join(x for x in want if x in '?.!')
         o = [x for x in toks if x not in '?.!']; w = [x for x in want if x not in '?.!']
         if sorted(o) != sorted(w): errs.append(f'{e["id"]}: كلمات الترتيب لا تطابق الخيارات')
-        q.update({'m': 'order', 'ty': 'ordering', 'o': o, 'seq': [o.index(x) for x in w], 'a': ' '.join(w) + punct})
+        q.update({'m': 'order', 'ty': 'ordering', 'o': o, 'seq': seq_of(o, w), 'a': ' '.join(w) + punct})
         if punct: fmt.append('علامة الاستفهام في آخر الجملة لا بطاقة مستقلة')
     else:
         q.update({'m': 'mc', 'o': fx.get('o', e['o']), 'a': fx.get('a', e['a'])})
