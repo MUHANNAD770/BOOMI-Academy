@@ -1,0 +1,37 @@
+# دفعة تمارين الإنجليزية 10 كما أرسلها صاحب المشروع (الصيغة نفسها في batches-01-03.raw.txt)
+# batch 10
+en_s1_e046 | mc | Clothes | What do you wear on your feet? | Shoes ; Hat ; Shirt | Shoes | 1
+en_s1_e047 | mc | Transport | Which vehicle travels on railway tracks? | Train ; Car ; Bicycle | Train | 1
+en_s1_e048 | mc | Daily Actions | What do you do before going to bed? | Sleep ; Drive ; Swim | Sleep | 1
+en_s1_e049 | mc | Shapes | Which shape has three sides? | Circle ; Triangle ; Square | Triangle | 1
+en_s1_e050 | mc | Nature | Where do fish usually live? | In water ; In trees ; In the sky | In water | 1
+en_s2_e046 | mc | Beginning Sounds | Which word begins with the /ch/ sound? | Chair ; Share ; Pair | Chair | 1
+en_s2_e047 | mc | Long Vowels | Which word has the long /a/ sound? | Cake ; Cat ; Bag | Cake | 1
+en_s2_e048 | mc | Consonant Blends | Which word begins with the blend 'bl'? | Black ; Back ; Lack | Black | 1
+en_s2_e049 | mc | Ending Sounds | Which word ends with the /m/ sound? | Jam ; Jet ; Jog | Jam | 1
+en_s2_e050 | mc | Digraphs | Which two letters make the /th/ sound in 'thumb'? | th ; sh ; ch | th | 1
+en_s3_e046 | mc | Present Simple | They ___ football every Friday. | play ; plays ; playing | play | 1
+en_s3_e047 | order | Sentence Building | Put the words in the correct order. | is ; My ; very ; happy ; friend | My ; friend ; is ; very ; happy | 1
+en_s3_e048 | mc | Negatives | Choose the correct negative sentence. | I do not like coffee. ; I does not like coffee. ; I not like coffee. | I do not like coffee. | 1
+en_s3_e049 | mc | Plural Nouns | What is the plural of 'box'? | Boxs ; Boxes ; Boxies | Boxes | 1
+en_s3_e050 | mc | Question Formation | ___ is your English teacher? | Who ; Where ; When | Who | 1
+en_s4_e046 | mc | Past Simple | She ___ a letter last night. | writes ; wrote ; writing | wrote | 1
+en_s4_e047 | mc | Future Plans | We ___ visit our grandparents next weekend. | are going to ; was ; did | are going to | 1
+en_s4_e048 | order | Question Formation | Put the words in the correct order. | did ; Where ; you ; go ; yesterday | Where ; did ; you ; go ; yesterday | 1
+en_s4_e049 | mc | Adjectives | The opposite of 'expensive' is ___. | Cheap ; Heavy ; Beautiful | Cheap | 1
+en_s4_e050 | mc | Modal Verbs | You ___ eat more vegetables to stay healthy. | should ; cannot ; might not | should | 1
+en_s5_e046 | mc | Present Perfect | They have lived here ___ 2020. | since ; for ; during | since | 1
+en_s5_e047 | mc | Past Continuous | While I ___ dinner, the phone rang. | was cooking ; cook ; am cooking | was cooking | 1
+en_s5_e048 | mc | Quantifiers | There is ___ milk left in the fridge. | a few ; a little ; many | a little | 1
+en_s5_e049 | order | Complex Sentences | Put the words in the correct order. | because ; missed ; the ; bus ; was ; late ; he | He ; was ; late ; because ; he ; missed ; the ; bus | 1
+en_s5_e050 | mc | Relative Clauses | This is the book ___ I told you about. | that ; who ; where | that | 1
+en_s6_e046 | mc | Past Perfect | She was tired because she ___ all day. | had worked ; has work ; working | had worked | 1
+en_s6_e047 | mc | Third Conditional | If they had left earlier, they ___ the train. | would have caught ; will catch ; would catch | would have caught | 1
+en_s6_e048 | mc | Passive Voice | The new bridge ___ next year. | will be built ; will build ; built | will be built | 1
+en_s6_e049 | mc | Gerunds and Infinitives | He decided ___ a new language. | to learn ; learning ; learned | to learn | 1
+en_s6_e050 | mc | Reported Speech | Mona said, 'I have finished.' Choose the correct reported speech. | Mona said that she had finished. ; Mona said that I have finished. ; Mona says she finish. | Mona said that she had finished. | 1
+en_s7_e046 | mc | Advanced Vocabulary | What does 'ambiguous' mean? | Open to more than one interpretation ; Completely obvious ; Extremely expensive | Open to more than one interpretation | 1
+en_s7_e047 | mc | Inversion | Choose the correct sentence. | Not only did she sing, but she also danced. ; Not only she did sing, but she also danced. ; Not only did she sang, but she also danced. | Not only did she sing, but she also danced. | 1
+en_s7_e048 | mc | Concession | Choose the correct word: ___ being exhausted, he completed the task. | Despite ; Although ; Because | Despite | 1
+en_s7_e049 | mc | Formal Grammar | Choose the grammatically correct sentence. | Had I known, I would have helped. ; If I would know, I helped. ; Had I knew, I would help. | Had I known, I would have helped. | 1
+en_s7_e050 | mc | Academic Vocabulary | What does 'substantial' mean? | Large or considerable ; Very tiny ; Unimportant | Large or considerable | 1
