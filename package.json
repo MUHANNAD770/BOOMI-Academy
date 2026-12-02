@@ -8,14 +8,11 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node -e \"console.log('Static build ok')\"",
-    "test": "node tools/tests/suite.js && node tools/offline/gen-sw-list.js --check",
-    "audio:audit": "node tools/generate-missing-audio.js --audit",
-    "audio:backfill": "node tools/generate-missing-audio.js"
+    "test": "node tools/tests/suite.js && node tools/offline/gen-sw-list.js --check"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
     "@netlify/blobs": "^11.1.11",
-    "express": "^4.21.2",
-    "ws": "^8.18.0"
+    "express": "^4.21.2"
   }
 }

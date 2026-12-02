@@ -1,7 +1,7 @@
 /* sw.js — ذاكرة العمل دون اتصال (Offline Cache) لمنصة حروفي */
 'use strict';
 
-const CACHE = 'hurufi-app-v236';
+const CACHE = 'hurufi-app-v300';
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap';
 const FONTS = 'hurufi-fonts-v1';
 
@@ -36,11 +36,7 @@ const PRECACHE = [
   './src/voice/lex-ext.js',
   './src/voice/tashkeel.js',
   './src/voice/pron.js',
-  './src/voice/tamarbuta.js',
-  './src/voice/voice-parts.js',
-  './src/voice/clips.js',
   './src/shared/voice.js',
-  './src/voice/myvoice.js',
   './src/shared/grader.js',
   './src/shared/mic.js',
   './src/core/curriculum-core.js',
@@ -109,7 +105,6 @@ const OFFLINE = ["./",
 "./src/games/mini-games.js",
 "./src/games/phaser-games.js",
 "./src/parent/parent-panel.js",
-"./src/parent/sound-check.js",
 "./src/shared/anim.js",
 "./src/shared/emoji3d.js",
 "./src/shared/grader.js",
@@ -138,16 +133,10 @@ const OFFLINE = ["./",
 "./src/tutor/mind-coach.js",
 "./src/tutor/mind-hub.js",
 "./src/tutor/mind-memory.js",
-"./src/voice/clips.js",
 "./src/voice/lex-ext.js",
 "./src/voice/lex.js",
-"./src/voice/myvoice.js",
 "./src/voice/pron.js",
-"./src/voice/studio.js",
-"./src/voice/tamarbuta.js",
 "./src/voice/tashkeel.js",
-"./src/voice/tm-map.json",
-"./src/voice/voice-parts.js",
 "./data/ar-bank.json",
 "./data/en-bank.json",
 "./data/math/batch-00.json",
@@ -1188,8 +1177,8 @@ self.addEventListener('fetch', event => {
 
   // لا تخزّن نقاط النهاية الديناميكية لـ API أو Netlify Functions
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.netlify/')) return;
-  // المقاطع المسجّلة: لها ذاكرتها الخاصة وطلبات جزئية (Range) — لا يتدخّل عامل الخدمة
-  if (url.pathname.startsWith('/audio/clips/') || req.headers.has('range')) return;
+  // الطلبات الجزئية (Range، مثل الفيديو) لا يتدخّل فيها عامل الخدمة
+  if (req.headers.has('range')) return;
 
   // الصفحة الرئيسية وملفات الكود والبيانات: الشبكة أولًا مع تحديث الذاكرة والتراجع إليها عند انقطاع الاتصال
   if (req.mode === 'navigate' || url.pathname.startsWith('/data/') || /\.(?:html?|js|css|json|webmanifest)$/i.test(url.pathname)) {

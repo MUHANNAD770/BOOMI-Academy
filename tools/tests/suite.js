@@ -196,32 +196,28 @@ test('ExamEngine tier calculation, unresolvedMistakes filter, and TIERS integrit
   assert.strictEqual(ctx.ExamEngine.unresolvedMistakes('en').length, 1);
 });
 
-test('Gemini AI backend provider, TTS separation, and streaming routes are properly configured', () => {
+test('Gemini AI tutor backend is configured, and no server-side speech/TTS remains', () => {
   const gemCli = fs.readFileSync(path.join(ROOT, 'server', 'gemini-client.js'), 'utf8');
   const aiProv = fs.readFileSync(path.join(ROOT, 'server', 'ai-provider.js'), 'utf8');
-  const ttsProv = fs.readFileSync(path.join(ROOT, 'server', 'tts-provider.js'), 'utf8');
   const srv = fs.readFileSync(path.join(ROOT, 'server.js'), 'utf8');
   assert(/new GoogleGenAI\s*\(/.test(gemCli), 'Must use @google/genai GoogleGenAI');
   assert(/process\.env\.GEMINI_API_KEY/.test(gemCli), 'Must read GEMINI_API_KEY from server env');
   assert(!/\/tmp\/boomi-auth\.log/.test(aiProv), 'No temporary debug file logging in ai-provider.js');
   assert(/ThinkingLevel\.LOW/.test(aiProv), 'Must configure ThinkingLevel.LOW for fast non-empty replies');
-  assert(/streamGemini/.test(aiProv), 'Must export streamGemini');
-  assert(/gemini-3\.8-flash-lite-tts/.test(ttsProv), 'tts-provider.js must use gemini-3.8-flash-lite-tts');
-  assert(/getGemini\(['"]v1beta['"]\)/.test(ttsProv), 'tts-provider.js must request v1beta client for speechMetadata/speechConfig');
-  assert(/err\.message\s*===\s*['"]empty['"]/.test(ttsProv), 'ttsErrorResponse must only map local empty text to 400 empty');
-  assert(/responseModalities:\s*\['AUDIO'\]/.test(ttsProv), 'tts-provider.js must request AUDIO modality');
-  assert(/prebuiltVoiceConfig/.test(ttsProv), 'tts-provider.js must configure prebuiltVoiceConfig');
-  assert(/cleanSpeechText/.test(ttsProv), 'tts-provider.js must sanitize code/markdown/HTML before TTS');
-  assert(/streamGemini/.test(srv) && /synthesizeSpeech/.test(srv) && /streamSpeech/.test(srv), 'server.js must wire Gemini chat and TTS routes');
-  assert(/tts\(\?:-stream\)\?/.test(srv), 'server.js must exclude tts/tts-stream from buffered gzip');
-  assert(!/myvoice/.test(srv), 'Obsolete myvoice route must be removed from server.js');
+  assert(/streamGemini/.test(aiProv) && /streamGemini/.test(srv), 'Tutor streaming must stay wired');
+  assert(!/tts|synthesizeSpeech|streamSpeech|audio-storage|audio-db/i.test(srv), 'server.js must not contain speech/TTS routes');
+  for (const f of ['server/tts-provider.js', 'server/audio-storage.js', 'server/audio-db.js', 'server/audio-catalog.js', 'netlify/functions/tts.js', 'netlify/functions/edge-tts.mjs', 'netlify/functions/myvoice.mjs', 'netlify/functions/studio.mjs', 'audio/clips', 'src/voice/clips.js', 'src/voice/myvoice.js', 'src/voice/studio.js', 'tools/clips', 'tools/voice-server'])
+    assert(!fs.existsSync(path.join(ROOT, f)), 'Old speech system file must be removed: ' + f);
+  const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
+  assert(!/tts|audio\/clips/.test(toml), 'netlify.toml must not route or cache old speech files');
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  assert(!pkg.dependencies.ws && !Object.keys(pkg.scripts).some(k => /audio/.test(k)), 'Old speech dependencies and scripts must be removed');
 
   const { resolveProvider } = require(path.join(ROOT, 'server', 'gemini-client.js'));
   const envEx = fs.readFileSync(path.join(ROOT, '.env.example'), 'utf8');
   const gitIg = fs.readFileSync(path.join(ROOT, '.gitignore'), 'utf8');
-  assert(/AI_PROVIDER=gemini/.test(envEx) && /GEMINI_API_KEY=/.test(envEx) && /TTS_MODEL=gemini-3\.8-flash-lite-tts/.test(envEx), '.env.example must configure AI_PROVIDER=gemini, GEMINI_API_KEY, and TTS_MODEL');
+  assert(/AI_PROVIDER=gemini/.test(envEx) && /GEMINI_API_KEY=/.test(envEx) && !/TTS/.test(envEx), '.env.example must configure the tutor only (no TTS settings)');
   assert(/^\.env$/m.test(gitIg), '.gitignore must ignore .env secrets');
-
   const prevProv = process.env.AI_PROVIDER;
   const prevGem = process.env.GEMINI_API_KEY;
   process.env.AI_PROVIDER = '';
@@ -229,36 +225,41 @@ test('Gemini AI backend provider, TTS separation, and streaming routes are prope
   assert.strictEqual(resolveProvider(), 'gemini', 'resolveProvider must default to gemini when GEMINI_API_KEY is set without OpenAI/Anthropic');
   if (prevProv === undefined) delete process.env.AI_PROVIDER; else process.env.AI_PROVIDER = prevProv;
   if (prevGem === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = prevGem;
-
-  const { cleanSpeechText, detectLang, resolveVoice } = require(path.join(ROOT, 'server', 'tts-provider.js'));
-  assert.strictEqual(cleanSpeechText('<script>alert(1)</script>```js\nconst x=1;\n``` **مَرْحَبًا** 🌟 https://example.com'), 'مَرْحَبًا');
-  assert.strictEqual(cleanSpeechText('```python\nprint(1)\n``` <style>.a{}</style>'), '');
-  assert.strictEqual(cleanSpeechText('Read [this story](https://x.test) with `apple` and `const a = 1;`!'), 'Read this story with apple and!');
-  assert.strictEqual(detectLang('مَرْحَبًا بك', ''), 'ar');
-  assert.strictEqual(detectLang('Hello world', ''), 'en');
-  assert.strictEqual(detectLang('حرف A جميل', ''), 'mixed');
-  assert.strictEqual(resolveVoice('female').voiceName, 'Kore');
-  assert.strictEqual(resolveVoice('male').voiceName, 'Puck');
-  assert.strictEqual(resolveVoice('zephyr').voiceName, 'Zephyr');
 });
 
-test('Client voice engine uses Google Gemini TTS exclusively with centralized settings and Pause/Resume/Replay controls', () => {
+test('Device voice engine: speechSynthesis only, on tap only, full diacritics, right language, no overlap', () => {
   const voice = fs.readFileSync(path.join(ROOT, 'src', 'shared', 'voice.js'), 'utf8');
-  const css = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'components.css'), 'utf8');
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  const pp = fs.readFileSync(path.join(ROOT, 'src', 'parent', 'parent-panel.js'), 'utf8');
-  assert(!fs.existsSync(path.join(ROOT, 'src', 'shared', 'voice-cloud.js')), 'Obsolete voice-cloud.js must be removed');
-  /* قرار صاحب المشروع: المقاطع المسجّلة داخل المشروع أولًا، ثم Gemini (يُحفظ دائمًا) للنص غير المسجّل، و«صوتي الشخصي» يبقى */
-  assert(!/speechSynthesis|SpeechSynthesisUtterance/.test(voice), 'voice.js must not fall back to browser speechSynthesis');
-  assert(/HurufiClips\.play/.test(voice) && voice.indexOf('HurufiClips.play') < voice.indexOf('playSegment(geminiText'), 'Recorded clips must be tried before Gemini');
-  assert(/voice-cloud\.js/.test(html + sw) === false, 'index.html and sw.js must not reference the removed voice-cloud.js');
-  assert(fs.existsSync(path.join(ROOT, 'audio', 'clips', 'male.json')), 'Recorded clip indexes must exist in the project');
-  assert(/BumiVoiceConfig/.test(voice), 'Centralized BumiVoiceConfig must be defined');
-  assert(/say\.pause\s*=/.test(voice) && /say\.resume\s*=/.test(voice) && /say\.replay\s*=/.test(voice) && /say\.stop\s*=/.test(voice), 'voice.js must expose pause/resume/replay/stop controls');
-  assert(/cleanSpeechText/.test(voice) && /extractVisibleText/.test(voice), 'voice.js must sanitize and extract visible text only');
-  assert(/\.boomi-player\[hidden\]/.test(css), 'CSS must keep hidden #boomi-player collapsed');
-  assert(!/yn\('snd'/.test(pp), 'parent-panel.js must not duplicate voice sound toggle outside voiceSet()');
+  assert(/speechSynthesis/.test(voice) && /SpeechSynthesisUtterance/.test(voice), 'voice.js must use the device speech engine');
+  assert(!/fetch\(|new Audio\(|AudioContext|gemini|edge-tts|\/api\/tts/i.test(voice.replace(/\/\*[\s\S]*?\*\//g, '')), 'voice.js must not fetch or play any audio files or use external engines');
+  const vm = require('vm');
+  const spoken = [], listeners = {};
+  const SS = { speaking: false, paused: false, cancels: 0, speak(u) { spoken.push(u); }, cancel() { this.cancels++; }, pause() {}, resume() {},
+    getVoices: () => [{ lang: 'ar-SA', name: 'Arabic', default: false, localService: true }, { lang: 'en-US', name: 'English', default: true, localService: true }], addEventListener() {} };
+  function Utt(t) { this.text = t; }
+  const doc = { addEventListener: (t, f) => { (listeners[t] = listeners[t] || []).push(f); }, getElementById: () => null, querySelectorAll: () => [], createElement: () => ({ setAttribute() {}, remove() {} }), body: { appendChild() {} }, hidden: false };
+  const win = { speechSynthesis: SS, SpeechSynthesisUtterance: Utt, document: doc, navigator: { userAgent: 'test', language: 'ar' }, localStorage: { removeItem() {} }, addEventListener() {}, setTimeout, clearTimeout, setInterval: () => 0, clearInterval() {}, P: { snd: 1 }, h() {} };
+  win.window = win;
+  vm.createContext(win);
+  vm.runInContext(voice, win);
+  const tap = () => listeners.pointerdown.forEach(f => f());
+  win.say('بَيْتٌ', 'ar');
+  assert.strictEqual(spoken.length, 0, 'No speech without a tap (no autoplay on open)');
+  tap();
+  win.say('بَيْتٌ', 'ar');
+  assert.strictEqual(spoken.length, 1);
+  assert.strictEqual(spoken[0].text, 'بَيْتٌ', 'Diacritics and tanween must be sent exactly as written');
+  assert(/^ar/.test(spoken[0].lang), 'Arabic text must use an Arabic voice');
+  const c0 = SS.cancels;
+  win.say('Apple', 'en');
+  assert(SS.cancels > c0, 'A new request must cancel the previous speech');
+  assert(/^en/.test(spoken[1].lang), 'English text must use an English voice');
+  win.say('كَلِمَةُ apple تَعْنِي تُفَّاحَةً', 'ar');
+  assert.deepStrictEqual(spoken.slice(2).map(u => [u.text, u.lang.slice(0, 2)]).slice(0, 1), [['كَلِمَةُ', 'ar']], 'Mixed text is split by language');
+  assert.strictEqual(win.say.clean('افتح https://x.test أو app.js `const a=1`'), 'افتح أو', 'Links, file names and code are not spoken');
+  win.BumiAudio.navigate();
+  const n = spoken.length;
+  win.say('دَرْسٌ جَدِيدٌ', 'ar');
+  assert.strictEqual(spoken.length, n, 'Opening a new lesson must not start speech by itself');
 });
 
 test('Boomi chat UI removes covering chips/buttons, uses collapsible drawer, and disables local fake replies', () => {
@@ -509,160 +510,6 @@ test('Stories routes set CS to stories instead of games and render stories secti
   assert.strictEqual(ctx.CS, 'stories', 'story() must set CS to stories, not games');
   ctx.talk('c1');
   assert.strictEqual(ctx.CS, 'stories', 'talk() must set CS to stories, not games');
-});
-
-test('Persistent TTS audio storage, DB metadata lookup-first, generate-once, and missing-only backfill', async () => {
-  const os = require('os');
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'boomi-tts-test-'));
-  const prevStorageDir = process.env.AUDIO_STORAGE_DIR;
-  const prevDbPath = process.env.AUDIO_DB_PATH;
-  const prevGemKey = process.env.GEMINI_API_KEY;
-  const prevNetlify = process.env.NETLIFY;
-
-  try {
-    process.env.AUDIO_STORAGE_DIR = path.join(tmpDir, 'tts');
-    process.env.AUDIO_DB_PATH = path.join(tmpDir, 'tts-audio.sqlite');
-    delete process.env.NETLIFY;
-
-    // Clear module cache so audio-storage/db/tts-provider use isolated test paths
-    for (const m of ['server/audio-storage.js', 'server/audio-db.js', 'server/tts-provider.js', 'server/audio-catalog.js', 'server/gemini-client.js']) {
-      delete require.cache[require.resolve(path.join(ROOT, m))];
-    }
-
-    const storage = require(path.join(ROOT, 'server/audio-storage.js'));
-    const db = require(path.join(ROOT, 'server/audio-db.js'));
-    const gemClient = require(path.join(ROOT, 'server/gemini-client.js'));
-
-    // 1. Deterministic IDs & language/voice/tashkeel separation
-    const id1 = storage.makeAudioId('أَسَدٌ جَمِيلٌ', 'Kore', 'ar');
-    const id2 = storage.makeAudioId('أَسَدٌ جَمِيلٌ', 'Kore', 'ar');
-    const idDiffVoice = storage.makeAudioId('أَسَدٌ جَمِيلٌ', 'Puck', 'ar');
-    const idDiffTashkeel = storage.makeAudioId('أسد جميل', 'Kore', 'ar');
-    const idEn = storage.makeAudioId('Hello world', 'Kore', 'en');
-    const idAr = storage.makeAudioId('Hello world', 'Kore', 'ar');
-    assert.strictEqual(id1, id2, 'Deterministic ID must be identical for same (text, voice, lang)');
-    assert.notStrictEqual(id1, idDiffVoice, 'Different voices must yield different clip IDs');
-    assert.notStrictEqual(id1, idDiffTashkeel, 'Arabic Tashkeel differences must remain distinct');
-    assert.notStrictEqual(idEn, idAr, 'Different languages must yield different clip IDs');
-    assert.throws(() => storage.validateStorageKey('tts/ar/Kore/../../etc/passwd.wav'), /invalid_storage_key/);
-
-    // 2. Ephemeral Netlify guard without external Object Storage
-    process.env.NETLIFY = 'true';
-    assert.strictEqual(storage.isServerlessEphemeral(), true, 'Must detect Netlify serverless runtime');
-    assert.strictEqual(storage.detectStorageProvider(), 'readonly-static', 'Must NOT pretend ephemeral Netlify disk is writable permanent storage');
-    delete process.env.NETLIFY;
-
-    // 3. Stub Gemini API to count exact invocations
-    let geminiCalls = 0;
-    const samplePcm = Buffer.alloc(4800, 1);
-    const header = Buffer.alloc(44);
-    header.write('RIFF', 0);
-    header.writeUInt32LE(36 + samplePcm.length, 4);
-    header.write('WAVE', 8);
-    header.write('fmt ', 12);
-    header.writeUInt32LE(16, 16);
-    header.writeUInt16LE(1, 20);
-    header.writeUInt16LE(1, 22);
-    header.writeUInt32LE(24000, 24);
-    header.writeUInt32LE(48000, 28);
-    header.writeUInt16LE(2, 32);
-    header.writeUInt16LE(16, 34);
-    header.write('data', 36);
-    header.writeUInt32LE(samplePcm.length, 40);
-    const fakeWavB64 = Buffer.concat([header, samplePcm]).toString('base64');
-
-    gemClient.getGemini = async () => ({
-      ai: {
-        models: {
-          generateContent: async () => {
-            geminiCalls++;
-            await new Promise(r => setTimeout(r, 15));
-            return { candidates: [{ content: { parts: [{ inlineData: { data: fakeWavB64 } }] } }] };
-          }
-        }
-      }
-    });
-
-    const tts = require(path.join(ROOT, 'server/tts-provider.js'));
-
-    // Concurrent requests for same un-generated text must invoke Gemini ONLY ONCE
-    const [rA, rB] = await Promise.all([
-      tts.synthesizeSpeech({ text: 'بَيْتٌ جَمِيلٌ', lang: 'ar', voiceId: 'kore', mood: 'happy', sourceType: 'lesson', sourceRef: '0-0' }),
-      tts.synthesizeSpeech({ text: 'بَيْتٌ جَمِيلٌ', lang: 'ar', voiceId: 'kore', mood: 'normal', sourceType: 'story', sourceRef: 'a1' })
-    ]);
-    assert.strictEqual(geminiCalls, 1, 'Concurrent identical requests must call Gemini only once');
-    assert.strictEqual(rA.audioId, rB.audioId);
-    assert.strictEqual(rA.persisted, true, 'Generated audio must be persisted to permanent storage + DB');
-
-    // Verify DB record exists and file exists on storage
-    const dbRow = await db.getById(rA.audioId);
-    assert(dbRow && dbRow.storage_key === rA.storageKey, 'DB must record permanent storage_key and metadata');
-    assert.strictEqual(await storage.hasAudio(rA.storageKey), true, 'Audio file must exist in permanent storage');
-
-    // Simulate server restart + broken/missing Gemini API key: saved clip MUST still play from DB + Storage!
-    delete require.cache[require.resolve(path.join(ROOT, 'server/tts-provider.js'))];
-    gemClient.getGemini = async () => { throw new Error('upstream_down'); };
-    process.env.GEMINI_API_KEY = '';
-    const ttsAfterRestart = require(path.join(ROOT, 'server/tts-provider.js'));
-    const catalog = require(path.join(ROOT, 'server/audio-catalog.js'));
-
-    const hitAfterRestart = await ttsAfterRestart.synthesizeSpeech({ text: 'بَيْتٌ جَمِيلٌ', lang: 'ar', voiceId: 'kore', mood: 'soft' });
-    assert.strictEqual(hitAfterRestart.cached, true, 'Saved audio must be reused after restart without calling Gemini');
-    assert.strictEqual(geminiCalls, 1, 'Gemini must NOT be called again for already-saved audio');
-    const clipDirect = await ttsAfterRestart.getSavedClipById(rA.audioId);
-    assert(clipDirect && clipDirect.audio.length === header.length + samplePcm.length, 'Direct clip lookup must serve full saved WAV');
-    await assert.rejects(
-      () => ttsAfterRestart.synthesizeSpeech({ text: 'نَصٌّ غَيْرُ مَحْفُوظٍ', lang: 'ar', voiceId: 'kore' }),
-      /upstream_down/,
-      'Uncached text fails cleanly when Gemini is unavailable without affecting saved clips'
-    );
-
-    // 4. Curriculum catalog & missing-only backfill
-    const items = catalog.collectCatalog({ lang: 'all' });
-    assert(items.length >= 3000, `Expected full curriculum+stories catalog (>=3000 unique items), got ${items.length}`);
-
-    // Restore stubbed Gemini for missing-only backfill test (pre-seed first catalog item, verify backfill skips it)
-    const firstItem = items[0];
-    let backfillGenCalls = 0;
-    gemClient.getGemini = async () => ({
-      ai: {
-        models: {
-          generateContent: async () => {
-            backfillGenCalls++;
-            return { candidates: [{ content: { parts: [{ inlineData: { data: fakeWavB64 } }] } }] };
-          }
-        }
-      }
-    });
-    await ttsAfterRestart.synthesizeSpeech({ text: firstItem.cleanText, lang: firstItem.lang, voiceId: 'kore', sourceType: firstItem.sourceType });
-    assert.strictEqual(backfillGenCalls, 1);
-
-    const bf = await catalog.generateMissingAudio({ voiceId: 'kore', lang: 'all', limit: 2, concurrency: 1, delayMs: 0 });
-    assert.strictEqual(bf.generated, 2, 'Backfill must generate only the requested missing limit');
-    assert(bf.alreadySavedBefore >= 1, 'Audit must count already-saved clips and skip them');
-    assert.strictEqual(backfillGenCalls, 3, 'Pre-saved clip must NOT be regenerated by backfill');
-
-    // 5. Client voice.js must check permanent clip endpoint / static audio pack before generating/streaming
-    const voiceJs = fs.readFileSync(path.join(ROOT, 'src/shared/voice.js'), 'utf8');
-    assert(/computeAudioId/.test(voiceJs) && /\/api\/tts\/clip\//.test(voiceJs) && /\/audio\/tts\//.test(voiceJs), 'voice.js must check deterministic saved clips before Gemini');
-
-    // 6. Zero extra API keys required across .env.example, storage, DB, and Netlify Blobs runtime
-    assert.strictEqual(storage.getStorageInfo().extraApiKeysRequired, false);
-    assert.strictEqual(db.getDbInfo().extraApiKeysRequired, false);
-    const envEx = fs.readFileSync(path.join(ROOT, '.env.example'), 'utf8');
-    assert(!/S3_ACCESS_KEY_ID|SUPABASE_SERVICE_ROLE_KEY|TURSO_AUTH_TOKEN|NETLIFY_BLOBS_TOKEN/.test(envEx), '.env.example must not ask for extra storage/DB API keys');
-    const netlifyFn = fs.readFileSync(path.join(ROOT, 'netlify/functions/tts.js'), 'utf8');
-    assert(/connectLambda/.test(netlifyFn) && /enableNetlifyBlobs/.test(netlifyFn), 'netlify/functions/tts.js must wire native key-free Netlify Blobs');
-  } finally {
-    for (const m of ['server/audio-storage.js', 'server/audio-db.js', 'server/tts-provider.js', 'server/audio-catalog.js', 'server/gemini-client.js']) {
-      delete require.cache[require.resolve(path.join(ROOT, m))];
-    }
-    if (prevStorageDir === undefined) delete process.env.AUDIO_STORAGE_DIR; else process.env.AUDIO_STORAGE_DIR = prevStorageDir;
-    if (prevDbPath === undefined) delete process.env.AUDIO_DB_PATH; else process.env.AUDIO_DB_PATH = prevDbPath;
-    if (prevGemKey === undefined) delete process.env.GEMINI_API_KEY; else process.env.GEMINI_API_KEY = prevGemKey;
-    if (prevNetlify === undefined) delete process.env.NETLIFY; else process.env.NETLIFY = prevNetlify;
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-  }
 });
 
 Promise.all(pending).then(() => {

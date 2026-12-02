@@ -607,8 +607,9 @@
       recall: window.Brain ? Brain.recent(8) : []
     };
 
-    const autoSpeak = !(window.muted && muted()) && (!window.P || P.autoSpeak !== 0);
-    const speechStream = autoSpeak && window.say && say.stream ? say.stream('ar') : null;
+    /* لا نطق تلقائي لردود بومي: الطالب يضغط 🔊 بجانب الرد ليسمعه بصوت جهازه */
+    const autoSpeak = false;
+    const speechStream = null;
     activeSpeech = speechStream;
     let streamFeedLen = 0;
 
