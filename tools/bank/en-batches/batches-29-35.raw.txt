@@ -1,0 +1,253 @@
+# دفعات تمارين الإنجليزية 29–35 كما أرسلها صاحب المشروع (الصيغة نفسها في batches-01-03.raw.txt؛ الدفعات 33–35 بأربعة خيارات)
+# batch 29
+en_s1_e141 | mc | Household objects | Which object do you use to open a locked door? | Key ; Plate ; Pillow | Key | 1
+en_s1_e142 | mc | Nature | What do plants need from the sun to grow? | Light ; Noise ; Smoke | Light | 1
+en_s1_e143 | mc | Body parts | Which body part do you use to hear sounds? | Ears ; Eyes ; Hands | Ears | 1
+en_s1_e144 | mc | Food | Which food is made from milk? | Cheese ; Bread ; Pasta | Cheese | 1
+en_s1_e145 | mc | Daily routines | What do you usually do before going to bed? | Brush your teeth ; Eat breakfast ; Go to school | Brush your teeth | 1
+en_s2_e141 | mc | Beginning sounds | Which word begins with the /t/ sound? | Tiger ; Lion ; Rabbit | Tiger | 1
+en_s2_e142 | mc | Short vowels | Which word has the short 'i' sound? | Ship ; Sheep ; Shine | Ship | 1
+en_s2_e143 | mc | Consonant blends | Which word begins with the /gr/ blend? | Green ; Clean ; Queen | Green | 1
+en_s2_e144 | mc | Rhyming words | Which word rhymes with 'cake'? | Lake ; Look ; Lock | Lake | 1
+en_s2_e145 | mc | Digraphs | Which two letters make the /th/ sound in 'three'? | th ; sh ; ch | th | 1
+en_s3_e141 | mc | Present simple | Water ___ at 100 degrees Celsius at standard atmospheric pressure. | boils ; boil ; boiling | boils | 1
+en_s3_e142 | mc | Past simple | She ___ her homework before dinner yesterday. | finished ; finish ; finishing | finished | 1
+en_s3_e143 | mc | Articles | My uncle is ___ engineer. | an ; a ; the | an | 1
+en_s3_e144 | mc | Prepositions | Our school is ___ the bank and the library. | between ; inside ; above | between | 1
+en_s3_e145 | mc | Conjunctions | I wanted to go outside, ___ it was raining. | but ; because ; so | but | 1
+en_s4_e141 | mc | Present perfect | We ___ this book twice. | have read ; has read ; are read | have read | 1
+en_s4_e142 | mc | Past continuous | The students ___ when the teacher entered the classroom. | were talking ; talk ; have talked | were talking | 1
+en_s4_e143 | mc | Superlatives | This is the ___ building in our town. | tallest ; taller ; tall | tallest | 1
+en_s4_e144 | mc | First conditional | If you do not hurry, you ___ the bus. | will miss ; missed ; would missed | will miss | 1
+en_s4_e145 | mc | Adverbs | The athlete ran ___ and won the race. | quickly ; quick ; quickness | quickly | 1
+en_s5_e141 | mc | Present perfect | I ___ my keys, so I cannot open the door. | have lost ; lost tomorrow ; am lose | have lost | 1
+en_s5_e142 | mc | Past perfect | After they ___ the meal, they washed the dishes. | had finished ; have finish ; finishing | had finished | 1
+en_s5_e143 | mc | Passive voice | The museum ___ every year by thousands of visitors. | is visited ; visits ; is visiting | is visited | 1
+en_s5_e144 | mc | Relative clauses | This is the restaurant ___ we had dinner last night. | where ; who ; whose | where | 1
+en_s5_e145 | mc | Modal verbs | The road is icy. You ___ drive carefully. | should ; may not ; cannot | should | 1
+en_s6_e141 | mc | Third conditional | If they had followed the instructions, they ___ the mistake. | would have avoided ; will avoid ; would avoid | would have avoided | 1
+en_s6_e142 | mc | Passive voice | The documents ___ before the meeting began. | had been prepared ; have preparing ; were prepare | had been prepared | 1
+en_s6_e143 | mc | Reported speech | She said, 'I will call you tomorrow.' Which is the correct reported form? | She said that she would call me the next day. ; She said that she will called me yesterday. ; She said that I would call her tomorrow. | She said that she would call me the next day. | 1
+en_s6_e144 | mc | Modal deduction | The lights are off and nobody is answering the door. They ___ be at home. | may not ; must ; cannot have | may not | 1
+en_s6_e145 | mc | Advanced connectors | The plan was carefully designed. ___, it failed because of poor communication. | Nevertheless ; Consequently ; Similarly | Nevertheless | 1
+en_s7_e141 | mc | Inversion | Only after the meeting ___ the seriousness of the problem. | did we understand ; we did understand ; we understand did | did we understand | 1
+en_s7_e142 | mc | Advanced vocabulary | Which word means 'based on careful observation or experience'? | Empirical ; Imaginary ; Arbitrary | Empirical | 1
+en_s7_e143 | mc | Cleft sentences | It was the research team ___ discovered the error. | that ; where ; whose | that | 1
+en_s7_e144 | mc | Advanced grammar | I would rather you ___ the matter confidential. | kept ; keep ; will keep | kept | 1
+en_s7_e145 | mc | Advanced vocabulary | Which word means 'to examine something carefully in order to understand it'? | Analyze ; Ignore ; Postpone | Analyze | 1
+# batch 30
+en_s1_e146 | mc | Animals | Which animal lives in water and has fins? | Fish ; Cat ; Camel | Fish | 1
+en_s1_e147 | mc | Colors | What color do you get when you mix blue and yellow paint? | Green ; Purple ; Orange | Green | 1
+en_s1_e148 | mc | Food | Which food is commonly made from potatoes? | French fries ; Yogurt ; Bread | French fries | 1
+en_s1_e149 | mc | Places | Where do people borrow books? | Library ; Airport ; Restaurant | Library | 1
+en_s1_e150 | mc | Daily actions | What do you do when you are thirsty? | Drink water ; Put on shoes ; Read a book | Drink water | 1
+en_s2_e146 | mc | Beginning sounds | Which word begins with the /b/ sound? | Ball ; Tall ; Fall | Ball | 1
+en_s2_e147 | mc | Short vowels | Which word has the short 'o' sound? | Clock ; Coat ; Goat | Clock | 1
+en_s2_e148 | mc | Consonant blends | Which word begins with the /pl/ blend? | Plant ; Slant ; Flame | Plant | 1
+en_s2_e149 | mc | Rhyming words | Which word rhymes with 'train'? | Rain ; Tree ; Truck | Rain | 1
+en_s2_e150 | mc | Digraphs | Which two letters make the /ph/ sound in 'phone'? | ph ; th ; sh | ph | 1
+en_s3_e146 | mc | Present simple | My brother ___ his room every Saturday. | cleans ; clean ; cleaning | cleans | 1
+en_s3_e147 | mc | Past simple | We ___ a new restaurant last night. | tried ; try ; trying | tried | 1
+en_s3_e148 | mc | Articles | He wants to buy ___ bicycle. | a ; an ; the | a | 1
+en_s3_e149 | mc | Prepositions | The meeting starts ___ Monday morning. | on ; at ; in | on | 1
+en_s3_e150 | mc | Conjunctions | She stayed at home ___ she was ill. | because ; although ; but | because | 1
+en_s4_e146 | mc | Present continuous | Please be quiet. The baby ___. | is sleeping ; sleep ; slept | is sleeping | 1
+en_s4_e147 | mc | Present perfect | He has already ___ the report. | written ; write ; wrote | written | 1
+en_s4_e148 | mc | Comparatives | A train is usually ___ than a bicycle. | faster ; fastest ; fast | faster | 1
+en_s4_e149 | mc | First conditional | If you heat ice, it ___. | melts ; melted ; will melted | melts | 1
+en_s4_e150 | mc | Adverbs | The students listened ___ to the instructions. | carefully ; careful ; care | carefully | 1
+en_s5_e146 | mc | Present perfect continuous | They ___ for the exam all morning. | have been studying ; has been studying ; are study | have been studying | 1
+en_s5_e147 | mc | Past perfect | When I arrived, the guests ___ already ___. | had / left ; have / leave ; were / leaving tomorrow | had / left | 1
+en_s5_e148 | mc | Passive voice | The emails ___ yesterday afternoon. | were sent ; sent ; are sending | were sent | 1
+en_s5_e149 | mc | Relative clauses | The student ___ won the prize is my cousin. | who ; where ; when | who | 1
+en_s5_e150 | mc | Third conditional | If I had known about the meeting, I ___ it. | would have attended ; will attend ; would attend | would have attended | 1
+en_s6_e146 | mc | Future perfect | By next Friday, we ___ the project. | will have completed ; will completed ; have completing | will have completed | 1
+en_s6_e147 | mc | Passive voice | The road ___ when we passed through the town. | was being repaired ; was repairing ; has repaired | was being repaired | 1
+en_s6_e148 | mc | Reported speech | Tom said, 'I have finished my homework.' Which is the correct reported form? | Tom said that he had finished his homework. ; Tom said that he has finish his homework. ; Tom said that I had finished my homework. | Tom said that he had finished his homework. | 1
+en_s6_e149 | mc | Modal deduction | The office is locked, and the lights are off. The staff ___ have gone home. | must ; cannot ; should not | must | 1
+en_s6_e150 | mc | Advanced connectors | The instructions were unclear. ___, several participants made mistakes. | Consequently ; Nevertheless ; Similarly | Consequently | 1
+en_s7_e146 | mc | Inversion | Under no circumstances ___ confidential information. | should you reveal ; you should reveal ; you reveal should | should you reveal | 1
+en_s7_e147 | mc | Advanced vocabulary | Which word means 'to make an idea or statement clearer by giving details'? | Elaborate ; Dismiss ; Obscure | Elaborate | 1
+en_s7_e148 | mc | Subjunctive | It is essential that every applicant ___ the form. | complete ; completes ; completed | complete | 1
+en_s7_e149 | mc | Advanced grammar | Scarcely had we sat down ___ the fire alarm rang. | when ; than ; while | when | 1
+en_s7_e150 | mc | Advanced vocabulary | Which word means 'likely to change or fail suddenly'? | Unstable ; Permanent ; Reliable | Unstable | 1
+# batch 31
+en_s1_e151 | mc | Clothes | What do you wear on your head to protect it from the sun? | Hat ; Boots ; Belt | Hat | 1
+en_s1_e152 | mc | Nature | What falls from clouds as drops of water? | Rain ; Sand ; Smoke | Rain | 1
+en_s1_e153 | mc | Transport | Which vehicle has two wheels and pedals? | Bicycle ; Bus ; Ship | Bicycle | 1
+en_s1_e154 | mc | Food | Which food is commonly used to make a sandwich? | Bread ; Ice cream ; Soup | Bread | 1
+en_s1_e155 | mc | Places | Where can you see many different animals? | Zoo ; Bank ; Bakery | Zoo | 1
+en_s2_e151 | mc | Beginning sounds | Which word begins with the /d/ sound? | Door ; Four ; More | Door | 1
+en_s2_e152 | mc | Short vowels | Which word has the short 'a' sound? | Map ; Make ; Mail | Map | 1
+en_s2_e153 | mc | Consonant blends | Which word begins with the /tr/ blend? | Tree ; Three ; Free | Tree | 1
+en_s2_e154 | mc | Rhyming words | Which word rhymes with 'snow'? | Grow ; Now ; New | Grow | 1
+en_s2_e155 | mc | Digraphs | Which two letters make the /ng/ sound at the end of 'ring'? | ng ; sh ; ch | ng | 1
+en_s3_e151 | mc | Present simple | The sun ___ in the east. | rises ; rise ; rising | rises | 1
+en_s3_e152 | mc | Past simple | He ___ a letter to his friend last week. | sent ; send ; sending | sent | 1
+en_s3_e153 | mc | Question words | ___ does this bag belong to? It belongs to Ali. | Whom ; Where ; When | Whom | 1
+en_s3_e154 | mc | Prepositions | The children are playing ___ the garden. | in ; at ; between | in | 1
+en_s3_e155 | mc | Pronouns | Mona and I are classmates. ___ study together. | We ; They ; She | We | 1
+en_s4_e151 | mc | Past continuous | I ___ a book when my friend called. | was reading ; read every day ; have read | was reading | 1
+en_s4_e152 | mc | Present perfect | She has just ___ the kitchen. | cleaned ; clean ; cleaning | cleaned | 1
+en_s4_e153 | mc | Superlatives | Of all the runners, Adam is the ___. | fastest ; faster ; fast | fastest | 1
+en_s4_e154 | mc | First conditional | If you save enough money, you ___ a new laptop. | will buy ; would bought ; buying | will buy | 1
+en_s4_e155 | mc | Modal verbs | You ___ see a dentist if your tooth continues to hurt. | should ; must not ; cannot | should | 1
+en_s5_e151 | mc | Present perfect continuous | How long ___ you ___ English? | have / been studying ; has / studying ; did / been study | have / been studying | 1
+en_s5_e152 | mc | Past perfect | She was tired because she ___ very little the night before. | had slept ; has sleep ; is sleeping | had slept | 1
+en_s5_e153 | mc | Passive voice | The invitations ___ next week. | will be delivered ; will delivered ; are deliver | will be delivered | 1
+en_s5_e154 | mc | Relative clauses | The book, ___ cover is blue, belongs to my sister. | whose ; who ; where | whose | 1
+en_s5_e155 | mc | Second conditional | If I were the manager, I ___ the working hours. | would change ; will changed ; changed tomorrow | would change | 1
+en_s6_e151 | mc | Future perfect continuous | By June, she ___ at the company for ten years. | will have been working ; will be work ; has working | will have been working | 1
+en_s6_e152 | mc | Passive voice | The results ___ by the research team at the moment. | are being analyzed ; are analyzing ; have analyze | are being analyzed | 1
+en_s6_e153 | mc | Reported speech | Anna said, 'I can solve this problem.' Which is the correct reported form? | Anna said that she could solve that problem. ; Anna said that she can solved this problem. ; Anna said that I could solve this problem. | Anna said that she could solve that problem. | 1
+en_s6_e154 | mc | Modal deduction | He has not answered any calls and his phone is switched off. He ___ be in a meeting, but I am not certain. | might ; must have ; cannot | might | 1
+en_s6_e155 | mc | Advanced connectors | The equipment was expensive. ___, it was necessary for the experiment. | Nevertheless ; Consequently ; For example | Nevertheless | 1
+en_s7_e151 | mc | Inversion | Little ___ that the decision would change everything. | did they know ; they did know ; they knew did | did they know | 1
+en_s7_e152 | mc | Advanced vocabulary | Which word means 'to support an idea with evidence'? | Substantiate ; Contradict ; Abandon | Substantiate | 1
+en_s7_e153 | mc | Advanced grammar | The manager insisted that the report ___ submitted immediately. | be ; is ; was | be | 1
+en_s7_e154 | mc | Advanced conditionals | Were the evidence stronger, the court ___ a different conclusion. | might reach ; will reached ; might have reach | might reach | 1
+en_s7_e155 | mc | Advanced vocabulary | Which word means 'existing or happening at the same time'? | Simultaneous ; Temporary ; Unrelated | Simultaneous | 1
+# batch 32
+en_s1_e156 | mc | Animals | Which animal has a long neck? | Giraffe ; Monkey ; Rabbit | Giraffe | 1
+en_s1_e157 | mc | Food | Which drink comes from oranges? | Orange juice ; Milk ; Tea | Orange juice | 1
+en_s1_e158 | mc | Household objects | Which object do you use to tell the time? | Clock ; Cup ; Chair | Clock | 1
+en_s1_e159 | mc | Weather | What do you see in the sky during a storm? | Lightning ; Flowers ; Leaves | Lightning | 1
+en_s1_e160 | mc | Numbers | What is twelve minus five? | Six ; Seven ; Eight | Seven | 1
+en_s2_e156 | mc | Beginning sounds | Which word begins with the /h/ sound? | House ; Mouse ; Louse | House | 1
+en_s2_e157 | mc | Short vowels | Which word has the short 'u' sound? | Cup ; Cute ; Cube | Cup | 1
+en_s2_e158 | mc | Consonant blends | Which word begins with the /cl/ blend? | Clock ; Block ; Flock | Clock | 1
+en_s2_e159 | mc | Rhyming words | Which word rhymes with 'chair'? | Share ; Cheer ; Shore | Share | 1
+en_s2_e160 | mc | Long vowels | Which word has a long 'e' sound? | Green ; Grip ; Get | Green | 1
+en_s3_e156 | mc | Present simple | My father ___ to work by car every day. | goes ; go ; going | goes | 1
+en_s3_e157 | mc | Past simple | The children ___ their grandmother last Friday. | visited ; visit ; visiting | visited | 1
+en_s3_e158 | mc | Question words | ___ are you crying? Because I am sad. | Why ; Where ; Who | Why | 1
+en_s3_e159 | mc | Prepositions | The lesson begins ___ eight o'clock. | at ; on ; in | at | 1
+en_s3_e160 | mc | Countable nouns | How many ___ are there in the basket? | apples ; apple ; applees | apples | 1
+en_s4_e156 | mc | Present continuous | Listen! Someone ___ at the door. | is knocking ; knocked yesterday ; knock | is knocking | 1
+en_s4_e157 | mc | Past simple | She ___ her phone on the table this morning. | left ; leave ; leaving | left | 1
+en_s4_e158 | mc | Comparatives | My new school is ___ than my old school. | larger ; largest ; large | larger | 1
+en_s4_e159 | mc | Future forms | Look at those dark clouds! It ___ soon. | is going to rain ; rained yesterday ; rain | is going to rain | 1
+en_s4_e160 | mc | Quantifiers | There are only ___ chairs in the room, so some people must stand. | a few ; much ; a little | a few | 1
+en_s5_e156 | mc | Present perfect | She ___ three emails since this morning. | has written ; have wrote ; is write | has written | 1
+en_s5_e157 | mc | Past perfect | They ___ the house before the guests arrived. | had cleaned ; have clean ; cleaning | had cleaned | 1
+en_s5_e158 | mc | Passive voice | The windows ___ every month. | are cleaned ; clean ; are cleaning | are cleaned | 1
+en_s5_e159 | mc | First conditional | If you practice regularly, you ___ your English. | will improve ; would improved ; improved tomorrow | will improve | 1
+en_s5_e160 | mc | Modal verbs | You ___ park here. This space is reserved for emergency vehicles. | must not ; should ; might | must not | 1
+en_s6_e156 | mc | Third conditional | If we had booked earlier, we ___ a cheaper hotel. | would have found ; will find ; would find | would have found | 1
+en_s6_e157 | mc | Passive voice | The new system ___ by the technical team at present. | is being tested ; has testing ; is tested yesterday | is being tested | 1
+en_s6_e158 | mc | Reported speech | Mary said, 'I cannot attend the meeting.' Which is the correct reported form? | Mary said that she could not attend the meeting. ; Mary said that she cannot attended the meeting. ; Mary said that I could not attend the meeting. | Mary said that she could not attend the meeting. | 1
+en_s6_e159 | mc | Modal deduction | The door is locked, and nobody has a key. We ___ be able to enter without help. | may not ; must ; should have | may not | 1
+en_s6_e160 | mc | Advanced connectors | The first experiment failed. ___, the researchers tried a different method. | Therefore ; Although ; Whereas | Therefore | 1
+en_s7_e156 | mc | Inversion | Never before ___ such a challenging examination. | had I taken ; I had taken ; did I took | had I taken | 1
+en_s7_e157 | mc | Advanced vocabulary | Which word means 'to make something easier to understand'? | Clarify ; Complicate ; Conceal | Clarify | 1
+en_s7_e158 | mc | Subjunctive | The doctor recommended that he ___ more water. | drink ; drinks ; drank | drink | 1
+en_s7_e159 | mc | Advanced conditionals | Had she prepared more carefully, she ___ the error. | might have avoided ; might avoid tomorrow ; will have avoided | might have avoided | 1
+en_s7_e160 | mc | Advanced vocabulary | Which word means 'lasting for a very short time'? | Transient ; Permanent ; Enduring | Transient | 1
+# batch 33
+en_s1_e161 | mc | Animals | Which animal can fly? | Bird ; Cat ; Dog ; Horse | Bird | 1
+en_s1_e162 | mc | Food Vocabulary | Which food is usually yellow and long? | Banana ; Apple ; Grape ; Strawberry | Banana | 1
+en_s1_e163 | mc | Body Parts | Which part of your body do you use to hear? | Eyes ; Ears ; Hands ; Feet | Ears | 1
+en_s1_e164 | mc | Everyday Vocabulary | What do you wear on your feet? | Shoes ; Gloves ; Hat ; Shirt | Shoes | 1
+en_s1_e165 | mc | Basic Grammar | Choose the correct sentence. | I am happy. ; I is happy. ; I are happy. ; I be happy. | I am happy. | 1
+en_s2_e161 | mc | Beginning Sounds | Which word begins with the /m/ sound? | Moon ; Sun ; Fish ; Dog | Moon | 1
+en_s2_e162 | mc | Ending Sounds | Which word ends with the /t/ sound? | Cat ; Sun ; Dog ; Map | Cat | 1
+en_s2_e163 | mc | Short Vowel Sounds | Which word has the short 'i' sound? | Pin ; Cake ; Moon ; Tree | Pin | 1
+en_s2_e164 | mc | Letter Recognition | Which letter comes after the letter G? | F ; H ; I ; J | H | 1
+en_s2_e165 | mc | Phonics | Which word begins with the /sh/ sound? | Ship ; Chip ; Thin ; Sun | Ship | 1
+en_s3_e161 | mc | Present Simple | My brother ___ football every Friday. | play ; plays ; playing ; played | plays | 1
+en_s3_e162 | mc | Articles | She has ___ umbrella. | a ; an ; the ; no article | an | 1
+en_s3_e163 | mc | Prepositions | The shoes are ___ the bed. | under ; between ; during ; from | under | 1
+en_s3_e164 | mc | Past Simple | Yesterday, we ___ a movie. | watch ; watches ; watched ; watching | watched | 1
+en_s3_e165 | mc | Pronouns | Sara and I are friends. ___ study together. | We ; They ; He ; She | We | 1
+en_s4_e161 | mc | Present Perfect | She ___ her homework already. | has finished ; have finished ; finishing ; finish | has finished | 1
+en_s4_e162 | mc | Comparatives | This road is ___ than the old one. | wide ; wider ; widest ; more wide | wider | 1
+en_s4_e163 | mc | Modal Verbs | You ___ wear a seat belt while driving. | must ; might ; could ; would | must | 1
+en_s4_e164 | mc | First Conditional | If it rains, we ___ at home. | stay ; will stay ; stayed ; staying | will stay | 1
+en_s4_e165 | mc | Adverbs | The teacher explained the lesson ___. | clear ; clearly ; clearness ; clearing | clearly | 1
+en_s5_e161 | mc | Past Perfect | By the time we arrived, the train ___. | leaves ; has left ; had left ; was leaving tomorrow | had left | 1
+en_s5_e162 | mc | Passive Voice | The new bridge ___ last year. | built ; was built ; has build ; is building | was built | 1
+en_s5_e163 | mc | Second Conditional | If I had more free time, I ___ another language. | learn ; will learn ; would learn ; learned yesterday | would learn | 1
+en_s5_e164 | mc | Reported Speech | He said, 'I am tired.' Choose the correct reported speech. | He said that he was tired. ; He said that I am tired. ; He says that he were tired. ; He said that he tired. | He said that he was tired. | 1
+en_s5_e165 | mc | Relative Clauses | The woman ___ lives next door is a doctor. | who ; where ; when ; whose | who | 1
+en_s6_e161 | mc | Future Perfect | By next June, she ___ her university degree. | will complete ; will have completed ; has completed ; would complete | will have completed | 1
+en_s6_e162 | mc | Third Conditional | If they had left earlier, they ___ the train. | would catch ; will catch ; would have caught ; caught tomorrow | would have caught | 1
+en_s6_e163 | mc | Inversion | Rarely ___ such a beautiful performance. | I have seen ; have I seen ; I saw have ; seen I have | have I seen | 1
+en_s6_e164 | mc | Advanced Modal Verbs | The ground is wet. It ___ during the night. | must have rained ; must rain yesterday ; should raining ; can rains | must have rained | 1
+en_s6_e165 | mc | Gerunds and Infinitives | She admitted ___ the mistake. | make ; to make ; making ; made | making | 1
+en_s7_e161 | mc | Advanced Vocabulary | Which word means 'to make something less severe'? | Aggravate ; Mitigate ; Prohibit ; Neglect | Mitigate | 1
+en_s7_e162 | mc | Concessive Clauses | ___ the heavy rain, the event continued. | Despite ; Although ; Because ; Unless | Despite | 1
+en_s7_e163 | mc | Advanced Grammar | Not until the report was published ___ the full details. | we understood ; did we understand ; we did understood ; understood we | did we understand | 1
+en_s7_e164 | mc | Academic Vocabulary | Which word means 'based on careful thought and evidence'? | Arbitrary ; Rational ; Vague ; Impulsive | Rational | 1
+en_s7_e165 | mc | Mixed Conditionals | If she had accepted the offer, she ___ in London now. | would live ; will live ; would be living ; lived yesterday | would be living | 1
+# batch 34
+en_s1_e166 | mc | Basic Vocabulary | Which word means the opposite of 'hot'? | Cold ; Warm ; Sunny ; Dry | Cold | 1
+en_s1_e167 | mc | Animals | Which animal says 'meow'? | Dog ; Cat ; Cow ; Duck | Cat | 1
+en_s1_e168 | mc | Colors | What color are most healthy leaves? | Blue ; Red ; Green ; Black | Green | 1
+en_s1_e169 | mc | Numbers | What number comes after eight? | Six ; Seven ; Nine ; Ten | Nine | 1
+en_s1_e170 | mc | Everyday Objects | What do you use to write on paper? | Pencil ; Plate ; Spoon ; Cup | Pencil | 1
+en_s2_e166 | mc | Letter Sounds | Which letter makes the first sound in 'sun'? | S ; M ; T ; B | S | 1
+en_s2_e167 | mc | Beginning Sounds | Which word begins with the /b/ sound? | Ball ; Fish ; Sun ; Dog | Ball | 1
+en_s2_e168 | mc | Short Vowel Sounds | Which word has the short 'a' sound? | Cake ; Rain ; Cat ; Name | Cat | 1
+en_s2_e169 | mc | Ending Sounds | Which word ends with the /t/ sound? | Hat ; Sun ; Dog ; Map | Hat | 1
+en_s2_e170 | mc | Letter Recognition | Which letter comes after G? | F ; H ; I ; J | H | 1
+en_s3_e166 | mc | Present Simple | My sister ___ to school every morning. | walk ; walks ; walking ; walked | walks | 1
+en_s3_e167 | mc | Articles | He ate ___ apple after lunch. | a ; an ; the ; some | an | 1
+en_s3_e168 | mc | Prepositions | The picture is ___ the wall. | on ; under ; between ; through | on | 1
+en_s3_e169 | mc | Past Simple | Yesterday, Ali ___ his grandmother. | visits ; visit ; visited ; visiting | visited | 1
+en_s3_e170 | mc | Question Words | ___ is your birthday? | Where ; When ; Who ; Why | When | 1
+en_s4_e166 | mc | Present Perfect | They ___ this film before. | have seen ; has seen ; seeing ; sees | have seen | 1
+en_s4_e167 | mc | Comparatives | This exercise is ___ than the previous one. | easy ; easier ; easiest ; more easy | easier | 1
+en_s4_e168 | mc | Modal Verbs | You ___ smoke inside this hospital. | must not ; might ; could ; would | must not | 1
+en_s4_e169 | mc | First Conditional | If she studies hard, she ___ the exam. | passes ; passed ; will pass ; passing | will pass | 1
+en_s4_e170 | mc | Adverbs | The children listened to the story ___. | careful ; carefully ; carefulness ; care | carefully | 1
+en_s5_e166 | mc | Past Perfect | She ___ dinner before her guests arrived. | had prepared ; has prepare ; prepares ; is preparing | had prepared | 1
+en_s5_e167 | mc | Passive Voice | The letters ___ yesterday. | were delivered ; delivered ; are deliver ; have delivering | were delivered | 1
+en_s5_e168 | mc | Second Conditional | If I lived near the sea, I ___ swimming every day. | go ; will go ; would go ; went tomorrow | would go | 1
+en_s5_e169 | mc | Reported Speech | Maya said, 'I can swim.' Choose the correct reported speech. | Maya said that she could swim. ; Maya said that I can swim. ; Maya said that she swimming. ; Maya says that she could swam. | Maya said that she could swim. | 1
+en_s5_e170 | mc | Relative Clauses | This is the house ___ I grew up. | where ; who ; whose ; which time | where | 1
+en_s6_e166 | mc | Future Perfect | By the end of this month, we ___ the project. | will have finished ; finish ; have finishing ; finished tomorrow | will have finished | 1
+en_s6_e167 | mc | Third Conditional | If he had checked the map, he ___ lost. | would not have got ; will not get ; does not get ; would not get yesterday | would not have got | 1
+en_s6_e168 | mc | Inversion | Never ___ such a difficult question. | I have answered ; have I answered ; I answered have ; answered I have | have I answered | 1
+en_s6_e169 | mc | Modal Verbs of Deduction | The lights are on and I can hear music. Someone ___ inside. | must be ; cannot being ; must have be ; should been | must be | 1
+en_s6_e170 | mc | Gerunds and Infinitives | He avoided ___ about the problem. | talk ; to talk ; talking ; talked | talking | 1
+en_s7_e166 | mc | Advanced Vocabulary | Which word means 'to examine something carefully'? | Scrutinize ; Ignore ; Abandon ; Diminish | Scrutinize | 1
+en_s7_e167 | mc | Concessive Clauses | ___ he was exhausted, he completed the assignment. | Although ; Despite ; Because of ; In spite | Although | 1
+en_s7_e168 | mc | Inverted Conditional | ___ I known about the delay, I would have changed my plans. | Had ; Have ; Would ; Did | Had | 1
+en_s7_e169 | mc | Academic Vocabulary | Which word means 'clear and easy to understand'? | Ambiguous ; Lucid ; Obscure ; Contradictory | Lucid | 1
+en_s7_e170 | mc | Advanced Grammar | The proposal, ___ by the committee, will be reviewed next week. | approved ; approving ; approve ; approves | approved | 1
+# batch 35
+en_s1_e171 | mc | Family Vocabulary | Who is your mother's mother? | Grandmother ; Sister ; Aunt ; Cousin | Grandmother | 1
+en_s1_e172 | mc | Food Vocabulary | Which one is a drink? | Milk ; Bread ; Rice ; Cheese | Milk | 1
+en_s1_e173 | mc | Weather | What do we use when it rains? | Umbrella ; Sunglasses ; Fan ; Blanket | Umbrella | 1
+en_s1_e174 | mc | Shapes | Which shape has three sides? | Circle ; Square ; Triangle ; Rectangle | Triangle | 1
+en_s1_e175 | mc | Basic Grammar | Choose the correct sentence. | She is my friend. ; She are my friend. ; She am my friend. ; She be my friend. | She is my friend. | 1
+en_s2_e171 | mc | Beginning Sounds | Which word begins with the /f/ sound? | Fish ; Dog ; Cat ; Man | Fish | 1
+en_s2_e172 | mc | Short Vowel Sounds | Which word has the short 'e' sound? | Bed ; Bike ; Home ; Cute | Bed | 1
+en_s2_e173 | mc | Consonant Digraphs | Which word begins with the /ch/ sound? | Chair ; Share ; Thin ; Ship | Chair | 1
+en_s2_e174 | mc | Long Vowel Sounds | Which word has the long 'a' sound? | Cake ; Cat ; Map ; Bag | Cake | 1
+en_s2_e175 | mc | Rhyming Words | Which word rhymes with 'light'? | Night ; Look ; Late ; Long | Night | 1
+en_s3_e171 | mc | Present Continuous | Look! The baby ___. | sleeps ; is sleeping ; sleep ; slept | is sleeping | 1
+en_s3_e172 | mc | Plural Nouns | What is the plural of 'child'? | Childs ; Childes ; Children ; Childrens | Children | 1
+en_s3_e173 | mc | Possessive Adjectives | This is Sara. ___ bag is red. | His ; Her ; Their ; Our | Her | 1
+en_s3_e174 | mc | Past Simple | We ___ to the beach last weekend. | go ; goes ; went ; going | went | 1
+en_s3_e175 | mc | Countable Nouns | How ___ books do you have? | much ; many ; little ; any of | many | 1
+en_s4_e171 | mc | Present Perfect | I ___ never ___ sushi. | have / tried ; has / try ; am / tried ; did / trying | have / tried | 1
+en_s4_e172 | mc | Superlatives | Mount Everest is the ___ mountain in the world. | high ; higher ; highest ; most high | highest | 1
+en_s4_e173 | mc | Modal Verbs | ___ you please open the window? | Could ; Must ; Should ; Might | Could | 1
+en_s4_e174 | mc | First Conditional | If you do not hurry, you ___ the bus. | miss ; missed ; will miss ; missing | will miss | 1
+en_s4_e175 | mc | Adjective Order | She bought a ___ bag. | beautiful small leather ; leather beautiful small ; small leather beautiful ; beautiful leather small | beautiful small leather | 1
+en_s5_e171 | mc | Past Perfect Continuous | He was tired because he ___ for three hours. | had been working ; has work ; is working ; works | had been working | 1
+en_s5_e172 | mc | Passive Voice | English ___ in many countries. | speaks ; is spoken ; is speaking ; spoken | is spoken | 1
+en_s5_e173 | mc | Third Conditional | If we had booked earlier, we ___ better seats. | would get ; will get ; would have got ; get | would have got | 1
+en_s5_e174 | mc | Reported Questions | He asked me, 'Where do you live?' Choose the correct reported question. | He asked me where I lived. ; He asked me where did I live. ; He asked me where do I live. ; He asked me where I live yesterday. | He asked me where I lived. | 1
+en_s5_e175 | mc | Relative Clauses | The student ___ project won the prize was very happy. | whose ; who ; where ; which | whose | 1
+en_s6_e171 | mc | Mixed Conditionals | If I had studied medicine, I ___ a doctor now. | would be ; will be ; am ; would have been yesterday | would be | 1
+en_s6_e172 | mc | Causative Structures | I had my car ___ yesterday. | repair ; repaired ; repairing ; to repair | repaired | 1
+en_s6_e173 | mc | Advanced Linking Words | The flight was delayed ___ bad weather. | due to ; although ; whereas ; unless | due to | 1
+en_s6_e174 | mc | Participle Clauses | ___ by the sudden noise, the horse ran away. | Startled ; Startling ; Startle ; To startle | Startled | 1
+en_s6_e175 | mc | Advanced Vocabulary | Which word means 'to make something happen'? | Facilitate ; Prevent ; Conceal ; Withdraw | Facilitate | 1
+en_s7_e171 | mc | Academic Vocabulary | Which word means 'a conclusion based on evidence'? | Inference ; Contradiction ; Distraction ; Assumption | Inference | 1
+en_s7_e172 | mc | Advanced Inversion | Only after the meeting ___ the decision. | they announced ; did they announce ; they did announced ; announced they | did they announce | 1
+en_s7_e173 | mc | Advanced Vocabulary | Which word means 'lasting for a very short time'? | Transient ; Permanent ; Enduring ; Constant | Transient | 1
+en_s7_e174 | mc | Subjunctive Mood | The committee recommended that the proposal ___ revised. | be ; is ; was ; being | be | 1
+en_s7_e175 | mc | Advanced Grammar | No sooner ___ the station than the train departed. | had we reached ; we had reached ; have we reach ; we reached had | had we reached | 1
