@@ -255,10 +255,12 @@
     }
 
     const P0 = window.P || {};
-    const scArr = Object.values(P0.sc || {}).map(Number).filter(x => x >= 0);
-    const pct = scArr.length ? Math.round((scArr.reduce((a, b) => a + b, 0) / scArr.length / 5) * 100) : 0;
-    const done = Object.keys(P0.done || {}).length;
-    const bd = Object.keys(P0.badges || {}).length;
+    const SP = window.studentProgress ? studentProgress() : { mastery: 0, accuracy: null, done: 0, all: 0, by: {} };
+    const pct = SP.mastery;
+    const done = SP.done;
+    const byTxt = Object.entries(SP.by).map(([l, x]) => `<li><span>${l === 'ar' ? '📗' : '📘'}</span>${l === 'ar' ? 'العربية' : 'الإنجليزية'}<b>${D(x.done)} من ${D(x.all)}</b></li>`).join('');
+    let bd = 0; /* نفس عدد الشارات في بطاقة الطالب وصفحة الإنجازات */
+    try { bd = window.earnedBadges ? earnedBadges().length : Object.keys(P0.badges || {}).length; } catch (_) { bd = Object.keys(P0.badges || {}).length; }
     const st = +P0.star || 0, R = 44, C = 2 * Math.PI * R;
 
     const sel = (id, arr, curVal, fn) => `<select id=${id} onchange="${fn}">${arr.map(x => `<option value="${x[0]}" ${x[0] == curVal ? 'selected' : ''}>${x[1]}</option>`).join('')}</select>`;
@@ -267,13 +269,16 @@
       <div class=pm-card>
         <div class=pm-ring>
           <svg viewBox="0 0 110 110" aria-hidden=true><circle cx=55 cy=55 r=${R} class=pm-bg /><circle cx=55 cy=55 r=${R} class=pm-fg stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" /></svg>
-          <b>${D(pct)}٪</b><small>مستوى الإتقان</small>
+          <b>${D(pct)}٪</b><small>إتقان المنهج</small>
         </div>
         <div class=pm-who><span class=pm-av>${P0.gender === 'female' ? '👧' : '👦'}</span><div><b>${esc(P0.name)}</b><small>${P0.age ? D(esc(P0.age)) + ' سنوات' : ''}</small></div></div>
         <ul class=pm-st>
           <li><span>🏆</span>الإنجازات<b>${D(bd)}</b></li>
           <li><span>⭐</span>النجوم<b>${D(st)}</b></li>
-          <li><span>📚</span>الدروس المكتملة<b>${D(done)}</b></li>
+          <li><span>📚</span>الدروس المتقنة<b>${D(done)}</b></li>
+          <li><span>🎯</span>دقة الإجابات<b>${SP.accuracy == null ? '—' : D(SP.accuracy) + '٪'}</b></li>
+          ${byTxt}
+          ${SP.stageName ? `<li><span>📍</span>المرحلة الحالية<b>${esc(SP.stageName)}</b></li>` : ''}
           <li><span>⏱️</span>وَقْتُ التَّعَلُّمِ<b dir=ltr>${tmTxt(P0.tm)}</b></li>
         </ul>
       </div>

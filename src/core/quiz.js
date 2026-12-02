@@ -655,6 +655,8 @@
       return;
     }
 
+    if (!P.sq) P.sq = {};
+    if (sc >= (P.sc[c.id] || 0)) P.sq[c.id] = total; /* عدد أسئلة المحاولة الأفضل: لحساب دقة الإجابات بدقة */
     P.sc[c.id] = Math.max(P.sc[c.id] || 0, sc);
     P.fd[c.id] = P.fd[c.id] || day();
     if (pass && !P.done[c.id]) P.star = (P.star || 0) + 5;
