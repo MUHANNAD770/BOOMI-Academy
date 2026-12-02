@@ -430,7 +430,9 @@ test('Integrated curriculum is cleanly merged into Arabic and English academies 
     arBankCount++;
     assert(arHtml.includes(`bankLesson(${si},${li},'ar')`), `Missing Arabic bank lesson ${si}.${li} inside Arabic academy`);
   }));
-  assert.strictEqual(arBankCount, 29, 'All 29 Arabic bank lessons must be present');
+  const arAll = arBank.stages.reduce((n, st) => n + st.lessons.length, 0), arBase = arBank.stages.reduce((n, st) => n + st.lessons.filter(l => !l.batch).length, 0);
+  assert.strictEqual(arBankCount, arAll, 'Every Arabic bank lesson (original and corrected batches) must be present');
+  assert.strictEqual(arBase, 29, 'The 29 original Arabic bank lessons must be kept');
 
   let enBankCount = 0;
   enBank.stages.forEach((st, si) => st.lessons.forEach((_, li) => {

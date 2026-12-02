@@ -1,0 +1,268 @@
+{
+  "academy": "Boomi Academy",
+  "section_id": "arabic_academy",
+  "section_name": "أكاديمية اللغة العربية",
+  "direction": "rtl",
+  "stages": [
+    {
+      "id": "stage_1",
+      "name": "التأسيس المبكر",
+      "age": "3-4 سنوات",
+      "level": "مبتدئ",
+      "lessons_count": 21,
+      "exercises": [
+        {
+          "id": "s1_e1",
+          "type": "picture_choice",
+          "question": "اختر صورة الأَسَد.",
+          "options": ["أسد", "قطة", "سمكة"],
+          "correct_answer": "أسد",
+          "feedback_correct": "أحسنت! هذا أَسَدٌ.",
+          "feedback_wrong": "حاول مرة أخرى."
+        },
+        {
+          "id": "s1_e2",
+          "type": "letter_choice",
+          "question": "أين حرف أ؟",
+          "options": ["أ", "ب", "ت"],
+          "correct_answer": "أ",
+          "feedback_correct": "رائع! هذا حرف الألف.",
+          "feedback_wrong": "ابحث عن حرف الألف."
+        },
+        {
+          "id": "s1_e3",
+          "type": "sound_matching",
+          "question": "ما الحرف الذي تبدأ به كلمة بَطَّة؟",
+          "options": ["ب", "م", "س"],
+          "correct_answer": "ب",
+          "feedback_correct": "ممتاز! بَطَّة تبدأ بحرف الباء.",
+          "feedback_wrong": "استمع إلى الكلمة وحاول."
+        }
+      ]
+    },
+    {
+      "id": "stage_2",
+      "name": "تعلّم الحروف",
+      "age": "5-6 سنوات",
+      "grades": "الصف الأول والثاني",
+      "lessons_count": 79,
+      "exercises": [
+        {
+          "id": "s2_e1",
+          "type": "letter_completion",
+          "question": "أكمل ترتيب الحروف: أ، ب، ___، ث.",
+          "options": ["ج", "ت", "ح"],
+          "correct_answer": "ت",
+          "feedback_correct": "صحيح! الحرف التالي هو التاء.",
+          "feedback_wrong": "تذكّر ترتيب الحروف الأبجدية."
+        },
+        {
+          "id": "s2_e2",
+          "type": "vowel_choice",
+          "question": "ما الحركة على حرف الباء في كلمة بِنت؟",
+          "options": ["الفتحة", "الضمة", "الكسرة"],
+          "correct_answer": "الكسرة",
+          "feedback_correct": "أحسنت! الباء عليها كسرة.",
+          "feedback_wrong": "انظر إلى الحركة أسفل الحرف."
+        },
+        {
+          "id": "s2_e3",
+          "type": "long_vowel",
+          "question": "اختر الكلمة التي تحتوي على مد بالألف.",
+          "options": ["بَاب", "بِنْت", "قُلْب"],
+          "correct_answer": "بَاب",
+          "feedback_correct": "ممتاز! الألف حرف مد.",
+          "feedback_wrong": "ابحث عن ألف المد."
+        }
+      ]
+    },
+    {
+      "id": "stage_3",
+      "name": "بداية القراءة والكتابة",
+      "age": "7-8 سنوات",
+      "grades": "الصف الثالث والرابع",
+      "lessons_count": 61,
+      "exercises": [
+        {
+          "id": "s3_e1",
+          "type": "word_reading",
+          "question": "اختر الكلمة المكتوبة بشكل صحيح.",
+          "options": ["مَدْرَسَة", "مَدْرَسَه", "مَدْرَسَت"],
+          "correct_answer": "مَدْرَسَة",
+          "feedback_correct": "صحيح! تنتهي كلمة مدرسة بتاء مربوطة.",
+          "feedback_wrong": "انتبه إلى الحرف الأخير."
+        },
+        {
+          "id": "s3_e2",
+          "type": "sun_moon",
+          "question": "ما نوع اللام في كلمة الْقَمَر؟",
+          "options": ["لام شمسية", "لام قمرية"],
+          "correct_answer": "لام قمرية",
+          "feedback_correct": "أحسنت! ننطق اللام القمرية.",
+          "feedback_wrong": "لاحظ نطق اللام في الكلمة."
+        },
+        {
+          "id": "s3_e3",
+          "type": "sentence_order",
+          "question": "رتّب الكلمات لتكوين جملة.",
+          "words": ["الكتابَ", "أحمدُ", "يقرأُ"],
+          "correct_answer": "أحمدُ يقرأُ الكتابَ",
+          "feedback_correct": "رائع! جملة صحيحة.",
+          "feedback_wrong": "ابدأ بالفاعل ثم الفعل والمفعول به."
+        }
+      ]
+    },
+    {
+      "id": "stage_4",
+      "name": "تطوير المهارات",
+      "age": "9-10 سنوات",
+      "grades": "الصف الخامس والسادس",
+      "lessons_count": 50,
+      "exercises": [
+        {
+          "id": "s4_e1",
+          "type": "spelling",
+          "question": "اختر الكتابة الصحيحة.",
+          "options": ["مسؤول", "مسوول", "مسئول"],
+          "correct_answer": "مسؤول",
+          "feedback_correct": "أحسنت! الكتابة المعتمدة هنا مسؤول.",
+          "feedback_wrong": "راجع كتابة الهمزة."
+        },
+        {
+          "id": "s4_e2",
+          "type": "grammar",
+          "question": "ما نوع كلمة يَكْتُبُ؟",
+          "options": ["اسم", "فعل مضارع", "حرف"],
+          "correct_answer": "فعل مضارع",
+          "feedback_correct": "صحيح! يكتب فعل مضارع.",
+          "feedback_wrong": "الفعل المضارع يدل على الحاضر أو المستقبل."
+        },
+        {
+          "id": "s4_e3",
+          "type": "sentence_analysis",
+          "question": "حدّد الفاعل في الجملة: كَتَبَ الطَّالِبُ الدَّرْسَ.",
+          "options": ["كَتَبَ", "الطَّالِبُ", "الدَّرْسَ"],
+          "correct_answer": "الطَّالِبُ",
+          "feedback_correct": "ممتاز! الطالب هو الذي قام بالفعل.",
+          "feedback_wrong": "اسأل: من الذي كتب؟"
+        }
+      ]
+    },
+    {
+      "id": "stage_5",
+      "name": "الإتقان والتطوير",
+      "age": "11-12 سنة",
+      "lessons_count": 150,
+      "exercises": [
+        {
+          "id": "s5_e1",
+          "type": "grammar",
+          "question": "ما إعراب كلمة العلم في: العلمُ نورٌ؟",
+          "options": ["مبتدأ مرفوع", "خبر مرفوع", "مفعول به"],
+          "correct_answer": "مبتدأ مرفوع",
+          "feedback_correct": "صحيح! العلم مبتدأ مرفوع.",
+          "feedback_wrong": "الجملة اسمية وتبدأ بالمبتدأ."
+        },
+        {
+          "id": "s5_e2",
+          "type": "spelling",
+          "question": "اختر الكلمة الصحيحة.",
+          "options": ["استعمال", "إستعمال", "استعمالّ"],
+          "correct_answer": "استعمال",
+          "feedback_correct": "أحسنت! استعمال تبدأ بهمزة وصل.",
+          "feedback_wrong": "راجع قاعدة همزة الوصل."
+        },
+        {
+          "id": "s5_e3",
+          "type": "comprehension",
+          "passage": "القراءة غذاء العقل، فهي توسّع المعرفة وتنمّي الخيال.",
+          "question": "ما فائدة القراءة المذكورة في النص؟",
+          "options": [
+            "توسيع المعرفة وتنمية الخيال",
+            "تقليل المعرفة",
+            "إضاعة الوقت"
+          ],
+          "correct_answer": "توسيع المعرفة وتنمية الخيال",
+          "feedback_correct": "إجابة ممتازة.",
+          "feedback_wrong": "اقرأ النص مرة أخرى."
+        }
+      ]
+    },
+    {
+      "id": "stage_6",
+      "name": "المرحلة المتوسطة",
+      "age": "13-15 سنة",
+      "grades": "الصف السابع إلى التاسع",
+      "lessons_count": 40,
+      "exercises": [
+        {
+          "id": "s6_e1",
+          "type": "grammar",
+          "question": "ما إعراب كلمة المعلم في: شرحَ المعلمُ الدرسَ؟",
+          "options": ["فاعل مرفوع", "مفعول به منصوب", "مبتدأ"],
+          "correct_answer": "فاعل مرفوع",
+          "feedback_correct": "صحيح! المعلم هو الذي شرح.",
+          "feedback_wrong": "حدّد من قام بالفعل."
+        },
+        {
+          "id": "s6_e2",
+          "type": "grammar",
+          "question": "ما نوع الأسلوب في: لا تهملْ واجبك؟",
+          "options": ["نهي", "أمر", "استفهام"],
+          "correct_answer": "نهي",
+          "feedback_correct": "أحسنت! لا الناهية تفيد النهي.",
+          "feedback_wrong": "انتبه إلى معنى الجملة."
+        },
+        {
+          "id": "s6_e3",
+          "type": "rhetoric",
+          "question": "ما نوع الصورة في: العلم نور؟",
+          "options": ["تشبيه بليغ", "استفهام", "نداء"],
+          "correct_answer": "تشبيه بليغ",
+          "feedback_correct": "ممتاز! شُبّه العلم بالنور.",
+          "feedback_wrong": "فكّر في المعنى المجازي."
+        }
+      ]
+    },
+    {
+      "id": "stage_7",
+      "name": "المرحلة الثانوية والبلاغة",
+      "age": "16-18 سنة",
+      "grades": "الصف العاشر إلى الثاني عشر",
+      "lessons_count": 50,
+      "exercises": [
+        {
+          "id": "s7_e1",
+          "type": "grammar",
+          "question": "ما إعراب كلمة المجتهد في: إن الطالبَ المجتهدَ ناجحٌ؟",
+          "options": [
+            "نعت منصوب",
+            "خبر إن مرفوع",
+            "فاعل مرفوع"
+          ],
+          "correct_answer": "نعت منصوب",
+          "feedback_correct": "صحيح! المجتهد نعت للطالب منصوب.",
+          "feedback_wrong": "النعت يتبع المنعوت في الإعراب."
+        },
+        {
+          "id": "s7_e2",
+          "type": "rhetoric",
+          "question": "ما المحسن البديعي في: الليل والنهار؟",
+          "options": ["طباق", "جناس", "سجع"],
+          "correct_answer": "طباق",
+          "feedback_correct": "أحسنت! الليل والنهار متضادان.",
+          "feedback_wrong": "ابحث عن كلمتين متضادتين."
+        },
+        {
+          "id": "s7_e3",
+          "type": "literature",
+          "question": "ما الغرض الأساسي من النص الأدبي الذي يصف جمال الطبيعة؟",
+          "options": ["الوصف", "التعليمات", "الإعلان"],
+          "correct_answer": "الوصف",
+          "feedback_correct": "صحيح! النص يصف مظاهر الطبيعة.",
+          "feedback_wrong": "راجع هدف النص وطريقة عرضه."
+        }
+      ]
+    }
+  ]
+}
