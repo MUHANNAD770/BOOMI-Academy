@@ -80,18 +80,23 @@ for f in sorted(glob.glob(os.path.join(BD, 'batches-*.raw.txt'))):
         if not ln.strip() or ln.startswith('#'): continue
         own = ln.startswith('! '); p = [x.strip() for x in (ln[2:] if own else ln).split(' | ')]
         e = {'b': b, 'id': p[0], 'ty': p[1], 'topic': p[2], 't': p[3], 'o': [x.strip() for x in p[4].split(' ; ')], 'a': p[5], 'p': p[6] if len(p) > 6 else ''}
-        if own: over[e['id']] = (b, e)
+        if own:  # «! 3:s7_e10» = تصحيح لمعرّف الدفعة ٣ تحديدًا (حين يتكرر المعرّف بين دفعتين)
+            ok = e['id']; e['id'] = ok.split(':')[-1]; over[ok] = (b, e)
         else: rows.append(e)
-known = {e['id'] for e in rows}
+from collections import Counter
+DUP = {i for i, c in Counter(e['id'] for e in rows).items() if c > 1}  # معرّف مكرر بين دفعتين (s1_e10 في الدفعة ٣ والنسخة الكاملة للدفعة ٢)
+K = lambda e: f"{e['b']}:{e['id']}" if e['id'] in DUP else e['id']  # فيُكتب التصحيح له بصيغة «رقم الدفعة:المعرّف»
+known = {K(e) for e in rows}
 for i in list(FX['fix']) + list(FX['skip']) + list(over) + list(EXP):
     if i not in known: errs.append(f'تصحيح لمعرّف غير موجود: {i}')
 for e in rows:
     n = e['b']; L = log.setdefault(n, NEWLOG()); L['recv'] += 1
-    if e['id'] in over:
-        ob, oe = over[e['id']]; log.setdefault(ob, NEWLOG())['own'].append(e['id'])
+    rk = K(e)
+    if rk in over:
+        ob, oe = over[rk]; log.setdefault(ob, NEWLOG())['own'].append(e['id'])
         e = {**oe, 'b': n}
-    sn = int(e['id'][1]); fx = FX['fix'].get(e['id'], {})
-    q = {'id': f'ARB{n:02d}-{e["id"]}', 'src': e['id'], 't': e['t'], 'a': e['a'], 'o': e['o'], 'e': EXP.get(e['id'], ''), 'h': '', 'd': LEVEL[sn], 'ty': 'اختيار من متعدد', 'topic': e['topic']}
+    sn = int(e['id'][1]); rk = K(e); fx = FX['fix'].get(rk, {})
+    q = {'id': f'ARB{n:02d}-{e["id"]}', 'src': e['id'], 't': e['t'], 'a': e['a'], 'o': e['o'], 'e': EXP.get(rk, ''), 'h': '', 'd': LEVEL[sn], 'ty': 'اختيار من متعدد', 'topic': e['topic']}
     if e['p']: q['p'] = e['p']
     if e['ty'] == 'order' or fx.get('order'):
         o = fx.get('o', e['o']); a = fx.get('a', e['a'])
@@ -109,8 +114,8 @@ for e in rows:
     if fx.get('why'): L['fix'][e['id']] = fx['why']
     elif fx.get('order'): L['fix'][e['id']] = ORDER_WHY
     if fx.get('fmt'): L['fmt'][e['id']] = fx['fmt']
-    if e['id'] in FX['skip']:
-        L['skip'][e['id']] = FX['skip'][e['id']]
+    if rk in FX['skip']:
+        L['skip'][e['id']] = FX['skip'][rk]
         seen.setdefault(key(q), q['id'])  # نسخ لاحقة من المكرر تُحذف أيضًا
         continue
     add(sn, q, L)
