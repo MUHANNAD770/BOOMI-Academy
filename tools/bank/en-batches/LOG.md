@@ -39,7 +39,23 @@
 | 33 | 35 | 6 | 14 | 15 | 0 |
 | 34 | 35 | 11 | 15 | 9 | 0 |
 | 35 | 35 | 11 | 15 | 9 | 1 |
-| **المجموع** | **1225** | **738** | **192** | **295** | **36** |
+| 36 | 35 | 20 | 7 | 8 | 1 |
+| 37 | 35 | 19 | 14 | 2 | 0 |
+| 38 | 35 | 20 | 10 | 5 | 1 |
+| 39 | 35 | 20 | 9 | 6 | 2 |
+| 40 | 35 | 6 | 22 | 7 | 0 |
+| 41 | 35 | 15 | 12 | 8 | 1 |
+| 42 | 35 | 18 | 7 | 10 | 1 |
+| 43 | 35 | 24 | 7 | 4 | 1 |
+| 44 | 35 | 13 | 12 | 10 | 0 |
+| 45 | 35 | 17 | 10 | 8 | 0 |
+| 46 | 35 | 15 | 13 | 7 | 0 |
+| 47 | 35 | 19 | 9 | 7 | 0 |
+| 48 | 35 | 17 | 8 | 10 | 0 |
+| 49 | 35 | 17 | 9 | 9 | 2 |
+| 50 | 35 | 21 | 9 | 5 | 1 |
+| 51 | 35 | 22 | 8 | 5 | 1 |
+| **المجموع** | **1785** | **1021** | **358** | **406** | **47** |
 
 ## الأخطاء المصحَّحة
 
@@ -79,6 +95,17 @@
 - الدفعة 30 · `en_s2_e150`: «/ph/» ليس صوتًا: الحرفان ph ينطقان /f/. صار السؤال «أي حرفين ينطقان صوت /f/ في phone؟»
 - الدفعة 31 · `en_s3_e153`: «Whom does this bag belong to?» صيغة رسمية نادرة لا تناسب مرحلة ٧–٨ سنوات: صار الجواب «Who» وهو الشائع
 - الدفعة 35 · `en_s6_e175`: «facilitate» معناها «يسهّل»، لا «يجعل الشيء يحدث» (make something happen): صُحّح التعريف
+- الدفعة 36 · `en_s7_e180`: في الإنجليزية البريطانية يُقبل الفعل العادي بعد insisted (that … submitted / submits)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «submitting / to submit / has submitting» وهي خطأ نحويًا
+- الدفعة 38 · `en_s7_e189`: في الإنجليزية البريطانية يُقبل الفعل العادي بعد ordered (that … was present)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be / been» وهي خطأ نحويًا
+- الدفعة 39 · `en_s2_e193`: «/ph/» ليس صوتًا، وكان الجواب «Both Phone and Photo» مع وجود Phone وPhoto خيارين صحيحين منفردين (ثلاثة أجوبة صحيحة): صار السؤال «أي كلمة تبدأ بصوت /f/ مثل fish؟» والجواب Phone وحده
+- الدفعة 39 · `en_s7_e194`: في الإنجليزية البريطانية يُقبل الفعل العادي بعد require (that … provides)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «providing / to provide / provided» وهي خطأ نحويًا
+- الدفعة 41 · `en_s7_e204`: في الإنجليزية البريطانية يُقبل الفعل العادي بعد demanded (that … was submitted)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be / been» وهي خطأ نحويًا
+- الدفعة 42 · `en_s7_e209`: في الإنجليزية البريطانية يُقبل الفعل العادي بعد stipulate (that … is signed)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be / been» وهي خطأ نحويًا
+- الدفعة 43 · `en_s7_e214`: في الإنجليزية البريطانية يُقبل الفعل العادي بعد requires (that … is registered)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be / been» وهي خطأ نحويًا
+- الدفعة 49 · `en_s3_e243`: «Whom does this bag belong to?» صيغة رسمية نادرة لا تناسب مرحلة ٧–٨ سنوات: صار الجواب «Who» وهو الشائع (مثل en_s3_e153)
+- الدفعة 49 · `en_s6_e243`: في الإنجليزية البريطانية يُقبل الفعل العادي بعد insisted (that … is addressed)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «addressing / was addressing» وهي خطأ نحويًا
+- الدفعة 50 · `en_s5_e250`: «He should not have taken the wrong train» صحيحة أيضًا (لوم)، فكان للسؤال جوابان: صار الخيار «cannot» بدل «should not»، والجواب must (استنتاج)
+- الدفعة 51 · `en_s6_e255`: في الإنجليزية البريطانية يُقبل الفعل العادي بعد requested (that … was revised)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be» وهي خطأ نحويًا
 
 ## مكرر في المعنى (لم يُضف)
 
@@ -377,6 +404,117 @@
 - الدفعة 35 · `en_s6_e171`: مكرر مع en_s7_e041 (If she had studied medicine, she would be a doctor now)
 - الدفعة 35 · `en_s7_e172`: مكرر مع en_s7_e086 (الدفعة 18: Only after the meeting did we …)
 - الدفعة 35 · `en_s7_e175`: مكرر مع en_s7_e126 (الدفعة 26: No sooner had the performance ended than …)
+- الدفعة 36 · `en_s2_e179`: مكرر مع en_s2_e095 (long 'i' sound: Bike)
+- الدفعة 36 · `en_s3_e176`: مكرر مع en_s3_e031 (… cleans his room every Saturday)
+- الدفعة 36 · `en_s3_e178`: مكرر مع EN-0201 (saw an elephant at the zoo)
+- الدفعة 36 · `en_s3_e179`: مكرر مع en_s4_e046 (wrote a letter last night)
+- الدفعة 36 · `en_s5_e177`: مكرر مع en_s5_e032 (The classroom is cleaned every …)
+- الدفعة 36 · `en_s6_e177`: مكرر مع en_s6_e121 (If … had followed the instructions … would have avoided)
+- الدفعة 36 · `en_s6_e178`: مكرر مع en_s7_e021 (Not only did she …, but she also …)
+- الدفعة 36 · `en_s7_e176`: مكرر مع en_s7_e147 (to make an idea clearer: Elaborate)
+- الدفعة 37 · `en_s1_e182`: مكرر مع en_s1_e054 (in the sky during the day: The sun)
+- الدفعة 37 · `en_s6_e182`: مكرر مع en_s6_e111 (If … had taken the job … would be living … now)
+- الدفعة 38 · `en_s3_e189`: مكرر مع EN-0364 (This blue … belongs to me. It is mine)
+- الدفعة 38 · `en_s4_e188`: مكرر مع en_s4_e155 (see a dentist if your tooth … hurt: should)
+- الدفعة 38 · `en_s5_e188`: مكرر مع en_s5_e119 (If … knew his number … would call him)
+- الدفعة 38 · `en_s6_e188`: مكرر مع en_s7_e116 (Seldom have we seen such dedication)
+- الدفعة 38 · `en_s7_e186`: مكرر مع en_s7_e102 (strong disapproval: Condemn)
+- الدفعة 39 · `en_s3_e195`: مكرر مع en_s3_e119 (The meeting is on …)
+- الدفعة 39 · `en_s4_e194`: مكرر مع en_s4_e124 (If … misses the bus … will take a taxi)
+- الدفعة 39 · `en_s5_e191`: مكرر مع en_s5_e112 (could not enter because I had forgotten my key)
+- الدفعة 39 · `en_s6_e191`: مكرر مع en_s6_e031 (By … will have been working … for five years)
+- الدفعة 39 · `en_s7_e191`: مكرر مع en_s7_e092 (Exacerbate)
+- الدفعة 39 · `en_s7_e193`: مكرر مع en_s7_e095 (Paradox)
+- الدفعة 40 · `en_s3_e198`: مكرر مع en_s3_e069 (bought an umbrella)
+- الدفعة 40 · `en_s4_e196`: مكرر مع en_s4_e166 (have seen this film before)
+- الدفعة 40 · `en_s5_e200`: مكرر مع EN-0249 (The … who lives next door)
+- الدفعة 40 · `en_s6_e198`: مكرر مع en_s6_e032 (Rarely/Never have I seen such a beautiful …)
+- الدفعة 40 · `en_s6_e200`: مكرر مع en_s5_e094 (avoided talking about the disagreement)
+- الدفعة 40 · `en_s7_e198`: مكرر مع en_s7_e142 (Empirical)
+- الدفعة 40 · `en_s7_e200`: مكرر مع en_s7_e039 (The evidence was limited; therefore/consequently …)
+- الدفعة 41 · `en_s1_e202`: مكرر مع en_s1_e083 (body part to hear: Ears)
+- الدفعة 41 · `en_s2_e204`: مكرر مع en_s2_e160 (long 'e' sound: Green)
+- الدفعة 41 · `en_s4_e203`: مكرر مع en_s4_e095 (must not use your phone during the examination)
+- الدفعة 41 · `en_s5_e202`: مكرر مع EN-0358 (The bridge was repaired last year)
+- الدفعة 41 · `en_s5_e205`: مكرر مع en_s5_e075 (The restaurant where we had dinner)
+- الدفعة 41 · `en_s6_e203`: مكرر مع en_s7_e106 (Not until midnight did …)
+- الدفعة 41 · `en_s7_e201`: مكرر مع en_s7_e181 (Undermine)
+- الدفعة 41 · `en_s7_e202`: مكرر مع en_s7_e126 (No sooner had … than the audience …)
+- الدفعة 42 · `en_s1_e207`: مكرر مع en_s1_e116 (black and white stripes: Zebra)
+- الدفعة 42 · `en_s1_e208`: مكرر مع en_s1_e141 (open a locked door: Key)
+- الدفعة 42 · `en_s3_e208`: مكرر مع en_s3_e132 (met my friend at the … yesterday)
+- الدفعة 42 · `en_s3_e209`: مكرر مع EN-0176 (When is your birthday?)
+- الدفعة 42 · `en_s3_e210`: مكرر مع EN-0434 (The school is between the bank and …)
+- الدفعة 42 · `en_s4_e209`: مكرر مع EN-0231 (If it rains, we will stay at home)
+- الدفعة 42 · `en_s5_e207`: مكرر مع en_s6_e013 (The new … will be built next year)
+- الدفعة 42 · `en_s6_e208`: مكرر مع en_s7_e086 (Only after the meeting did … the truth)
+- الدفعة 42 · `en_s7_e206`: مكرر مع en_s7_e087 (Mitigate)
+- الدفعة 42 · `en_s7_e208`: مكرر مع en_s7_e171 (Inference)
+- الدفعة 43 · `en_s1_e212`: مكرر مع en_s1_e126 (king of the jungle: Lion)
+- الدفعة 43 · `en_s1_e214`: مكرر مع en_s1_e115 (minutes in one hour)
+- الدفعة 43 · `en_s4_e212`: مكرر مع en_s4_e093 (This is the … in the …: superlative)
+- الدفعة 43 · `en_s4_e213`: مكرر مع en_s4_e135 (must not bring food into the laboratory)
+- الدفعة 44 · `en_s1_e217`: مكرر مع en_s1_e127 (strawberry: Red)
+- الدفعة 44 · `en_s1_e219`: مكرر مع EN-0184 (body part to smell: Nose)
+- الدفعة 44 · `en_s1_e220`: مكرر مع en_s1_e141 (unlock a door: Key)
+- الدفعة 44 · `en_s3_e217`: مكرر مع en_s3_e166 (My … goes to school every …)
+- الدفعة 44 · `en_s5_e216`: مكرر مع en_s4_e141 (have read this book twice)
+- الدفعة 44 · `en_s5_e219`: مكرر مع en_s6_e039 (said, 'I am tired.')
+- الدفعة 44 · `en_s6_e217`: مكرر مع en_s6_e111 (If … had taken the job … would be living in London now)
+- الدفعة 44 · `en_s7_e217`: مكرر مع en_s7_e100 (Substantiate)
+- الدفعة 44 · `en_s7_e219`: مكرر مع en_s7_e171 (Inference)
+- الدفعة 44 · `en_s7_e220`: مكرر مع en_s7_e154 (Were the evidence stronger …)
+- الدفعة 45 · `en_s2_e225`: مكرر مع en_s2_e013 (begins with the /st/ blend: Stop)
+- الدفعة 45 · `en_s3_e225`: مكرر مع en_s3_e112 (wrote a letter to … friend last week)
+- الدفعة 45 · `en_s4_e221`: مكرر مع en_s4_e201 (have finished … homework already)
+- الدفعة 45 · `en_s5_e222`: مكرر مع en_s6_e091 (He said, 'I have finished.')
+- الدفعة 45 · `en_s5_e223`: مكرر مع en_s6_e012 (If they had left earlier … would have caught)
+- الدفعة 45 · `en_s6_e224`: مكرر مع en_s7_e086 (Only after the meeting did …)
+- الدفعة 45 · `en_s6_e225`: مكرر مع en_s6_e114 (has not replied/answered … be busy)
+- الدفعة 45 · `en_s7_e222`: مكرر مع en_s7_e087 (to make something less severe (التعريف نفسه بجواب آخر Alleviate، فيتعارض الجوابان))
+- الدفعة 46 · `en_s1_e226`: مكرر مع EN-0138 (You sleep on a bed)
+- الدفعة 46 · `en_s3_e228`: مكرر مع en_s4_e108 (A giraffe is taller than …)
+- الدفعة 46 · `en_s3_e229`: مكرر مع en_s4_e051 (went to the beach last …)
+- الدفعة 46 · `en_s4_e227`: مكرر مع en_s5_e088 (decided to buy a new computer)
+- الدفعة 46 · `en_s6_e229`: مكرر مع en_s7_e138 (The committee recommended that he revise the proposal)
+- الدفعة 46 · `en_s6_e230`: مكرر مع en_s7_e039 (The evidence was limited; therefore …)
+- الدفعة 46 · `en_s7_e227`: مكرر مع en_s7_e082 (Scrutinize)
+- الدفعة 47 · `en_s1_e233`: مكرر مع en_s1_e093 (in the sky at night: Stars)
+- الدفعة 47 · `en_s4_e232`: مكرر مع en_s6_e014 (must not park here)
+- الدفعة 47 · `en_s5_e231`: مكرر مع en_s6_e181 (By 2030, scientists will have developed)
+- الدفعة 47 · `en_s6_e231`: مكرر مع en_s7_e091 (Under no circumstances should you … confidential information)
+- الدفعة 47 · `en_s6_e232`: مكرر مع en_s7_e124 (If … had accepted the scholarship … would be studying)
+- الدفعة 47 · `en_s6_e233`: مكرر مع en_s7_e028 (The proposal, which was … yesterday, will be reviewed)
+- الدفعة 47 · `en_s7_e235`: مكرر مع en_s7_e045 (It is essential that every applicant …؛ وفيه أيضًا «submits» صحيحة في الإنجليزية البريطانية)
+- الدفعة 48 · `en_s1_e236`: مكرر مع en_s1_e073 (food made from potatoes)
+- الدفعة 48 · `en_s1_e238`: مكرر مع en_s1_e023 (gives us light during the day: Sun)
+- الدفعة 48 · `en_s3_e238`: مكرر مع en_s3_e180 (starts at nine o'clock)
+- الدفعة 48 · `en_s4_e238`: مكرر مع en_s4_e155 (see a dentist if your tooth hurts)
+- الدفعة 48 · `en_s4_e240`: مكرر مع EN-0319 (The … who won the race)
+- الدفعة 48 · `en_s5_e238`: مكرر مع en_s5_e184 (said, 'I will call you …')
+- الدفعة 48 · `en_s6_e236`: مكرر مع en_s7_e116 (Seldom … such dedication)
+- الدفعة 48 · `en_s6_e237`: مكرر مع en_s6_e031 (By next … will have been working … for … years)
+- الدفعة 48 · `en_s7_e236`: مكرر مع en_s7_e064 (plausible)
+- الدفعة 48 · `en_s7_e237`: مكرر مع en_s7_e147 (to make an idea or statement clearer (التعريف نفسه بجواب آخر Elucidate، فيتعارض الجوابان))
+- الدفعة 49 · `en_s1_e242`: مكرر مع en_s1_e067 (food made from flour: Bread)
+- الدفعة 49 · `en_s2_e245`: مكرر مع en_s2_e189 (long 'o' sound: Rose)
+- الدفعة 49 · `en_s3_e242`: مكرر مع en_s4_e098 (left … keys on the table)
+- الدفعة 49 · `en_s4_e242`: مكرر مع en_s5_e159 (If you practise/study regularly, you will improve your English)
+- الدفعة 49 · `en_s5_e241`: مكرر مع en_s5_e181 (had been waiting for … before the bus arrived)
+- الدفعة 49 · `en_s5_e242`: مكرر مع en_s5_e133 (The final decision was made by … yesterday)
+- الدفعة 49 · `en_s5_e244`: مكرر مع en_s6_e096 (If … had followed/checked the map … would not have got lost)
+- الدفعة 49 · `en_s6_e245`: مكرر مع en_s7_e048 (Despite being …)
+- الدفعة 49 · `en_s7_e242`: مكرر مع en_s7_e181 (Undermine)
+- الدفعة 50 · `en_s1_e246`: مكرر مع en_s1_e168 (colour of leaves: Green)
+- الدفعة 50 · `en_s3_e247`: مكرر مع en_s3_e182 (bought a new dress last …)
+- الدفعة 50 · `en_s4_e246`: مكرر مع en_s5_e109 (If I had a garden, I would grow vegetables)
+- الدفعة 50 · `en_s5_e247`: مكرر مع en_s5_e209 (said, 'I can solve this problem.')
+- الدفعة 50 · `en_s6_e246`: مكرر مع en_s7_e121 (Only when the results were published did …)
+- الدفعة 51 · `en_s1_e254`: مكرر مع en_s1_e128 (Ruler)
+- الدفعة 51 · `en_s3_e252`: مكرر مع en_s3_e102 (had dinner … yesterday)
+- الدفعة 51 · `en_s4_e251`: مكرر مع en_s5_e156 (She has written/sent three emails)
+- الدفعة 51 · `en_s4_e255`: مكرر مع en_s5_e205 (the restaurant where we had dinner)
+- الدفعة 51 · `en_s5_e255`: مكرر مع en_s5_e180 (The book that you … was fascinating)
 
 ## مكرر حرفيًا (لم يُضف، آليًا)
 
@@ -572,6 +710,172 @@
 - الدفعة 35 · `en_s6_e172`: = `ENB04-en_s6_e018`
 - الدفعة 35 · `en_s7_e173`: = `ENB22-en_s7_e110`
 - الدفعة 35 · `en_s7_e174`: = `ENB20-en_s7_e098`
+- الدفعة 36 · `en_s1_e177`: = `ENB22-en_s1_e106`
+- الدفعة 36 · `en_s1_e178`: = `ENB06-en_s1_e028`
+- الدفعة 36 · `en_s1_e179`: = `ENB28-en_s1_e140`
+- الدفعة 36 · `en_s2_e176`: = `ENB24-en_s2_e116`
+- الدفعة 36 · `en_s2_e177`: = `ENB14-en_s2_e067`
+- الدفعة 36 · `en_s2_e180`: = `ENB02-en_s2_e008`
+- الدفعة 36 · `en_s4_e177`: = `ENB05-en_s4_e023`
+- الدفعة 37 · `en_s1_e181`: = `ENB06-en_s1_e026`
+- الدفعة 37 · `en_s1_e184`: = `EN-0101`
+- الدفعة 37 · `en_s2_e182`: = `ENB13-en_s2_e062`
+- الدفعة 37 · `en_s2_e183`: = `ENB19-en_s2_e093`
+- الدفعة 37 · `en_s2_e184`: = `ENB03-en_s2_e012`
+- الدفعة 37 · `en_s2_e185`: = `ENB27-en_s2_e134`
+- الدفعة 37 · `en_s3_e185`: = `ENB18-en_s4_e088`
+- الدفعة 37 · `en_s4_e183`: = `ENB24-en_s5_e120`
+- الدفعة 37 · `en_s4_e184`: = `ENB22-en_s5_e109`
+- الدفعة 37 · `en_s4_e185`: = `ENB03-en_s5_e013`
+- الدفعة 37 · `en_s5_e182`: = `ENB12-en_s6_e058`
+- الدفعة 37 · `en_s5_e185`: = `ENB07-en_s5_e034`
+- الدفعة 37 · `en_s7_e182`: = `ENB19-en_s7_e091`
+- الدفعة 37 · `en_s7_e184`: = `ENB07-en_s7_e031`
+- الدفعة 38 · `en_s1_e186`: = `ENB27-en_s1_e134`
+- الدفعة 38 · `en_s1_e187`: = `ENB09-en_s1_e042`
+- الدفعة 38 · `en_s1_e188`: = `EN-0110`
+- الدفعة 38 · `en_s1_e189`: = `ENB11-en_s1_e052`
+- الدفعة 38 · `en_s2_e187`: = `ENB27-en_s2_e132`
+- الدفعة 38 · `en_s2_e188`: = `ENB26-en_s2_e128`
+- الدفعة 38 · `en_s3_e188`: = `EN-0178`
+- الدفعة 38 · `en_s3_e190`: = `ENB31-en_s3_e154`
+- الدفعة 38 · `en_s4_e190`: = `ENB29-en_s4_e145`
+- الدفعة 38 · `en_s7_e187`: = `ENB23-en_s7_e111`
+- الدفعة 39 · `en_s1_e191`: = `EN-0080`
+- الدفعة 39 · `en_s1_e192`: = `ENB21-en_s1_e102`
+- الدفعة 39 · `en_s2_e191`: = `ENB14-en_s2_e066`
+- الدفعة 39 · `en_s2_e192`: = `ENB22-en_s2_e107`
+- الدفعة 39 · `en_s3_e191`: = `ENB14-en_s3_e066`
+- الدفعة 39 · `en_s3_e193`: = `ENB19-en_s3_e092`
+- الدفعة 39 · `en_s3_e194`: = `ENB27-en_s3_e133`
+- الدفعة 39 · `en_s4_e192`: = `ENB27-en_s4_e133`
+- الدفعة 39 · `en_s4_e193`: = `ENB15-en_s4_e075`
+- الدفعة 40 · `en_s1_e196`: = `ENB11-en_s1_e053`
+- الدفعة 40 · `en_s1_e197`: = `ENB14-en_s1_e067`
+- الدفعة 40 · `en_s1_e198`: = `ENB28-en_s1_e136`
+- الدفعة 40 · `en_s1_e199`: = `ENB25-en_s1_e123`
+- الدفعة 40 · `en_s2_e196`: = `ENB18-en_s2_e086`
+- الدفعة 40 · `en_s2_e197`: = `ENB23-en_s2_e112`
+- الدفعة 40 · `en_s2_e199`: = `ENB10-en_s2_e047`
+- الدفعة 40 · `en_s2_e200`: = `ENB11-en_s2_e055`
+- الدفعة 40 · `en_s3_e196`: = `ENB15-en_s3_e071`
+- الدفعة 40 · `en_s3_e197`: = `ENB35-en_s3_e171`
+- الدفعة 40 · `en_s3_e199`: = `ENB24-en_s3_e117`
+- الدفعة 40 · `en_s3_e200`: = `EN-0086`
+- الدفعة 40 · `en_s4_e198`: = `EN-0190`
+- الدفعة 40 · `en_s4_e199`: = `ENB11-en_s5_e052`
+- الدفعة 40 · `en_s4_e200`: = `ENB33-en_s4_e165`
+- الدفعة 40 · `en_s5_e197`: = `EN-0226`
+- الدفعة 40 · `en_s5_e198`: = `ENB15-en_s5_e072`
+- الدفعة 40 · `en_s5_e199`: = `EN-0330`
+- الدفعة 40 · `en_s6_e197`: = `ENB34-en_s6_e167`
+- الدفعة 40 · `en_s7_e196`: = `ENB17-en_s7_e082`
+- الدفعة 40 · `en_s7_e197`: = `ENB34-en_s7_e168`
+- الدفعة 40 · `en_s7_e199`: = `ENB20-en_s7_e098`
+- الدفعة 41 · `en_s1_e201`: = `ENB35-en_s1_e173`
+- الدفعة 41 · `en_s1_e203`: = `ENB24-en_s1_e119`
+- الدفعة 41 · `en_s2_e201`: = `ENB26-en_s2_e126`
+- الدفعة 41 · `en_s2_e202`: = `ENB25-en_s2_e122`
+- الدفعة 41 · `en_s2_e203`: = `ENB32-en_s2_e158`
+- الدفعة 41 · `en_s2_e205`: = `ENB25-en_s2_e124`
+- الدفعة 41 · `en_s3_e201`: = `ENB22-en_s3_e106`
+- الدفعة 41 · `en_s3_e205`: = `ENB17-en_s3_e081`
+- الدفعة 41 · `en_s4_e202`: = `EN-0115`
+- الدفعة 41 · `en_s5_e201`: = `ENB15-en_s6_e071`
+- الدفعة 41 · `en_s5_e203`: = `ENB25-en_s5_e124`
+- الدفعة 41 · `en_s6_e202`: = `ENB09-en_s7_e041`
+- الدفعة 42 · `en_s1_e206`: = `ENB21-en_s1_e104`
+- الدفعة 42 · `en_s2_e206`: = `ENB16-en_s2_e076`
+- الدفعة 42 · `en_s2_e210`: = `ENB20-en_s2_e099`
+- الدفعة 42 · `en_s4_e207`: = `ENB33-en_s4_e162`
+- الدفعة 42 · `en_s4_e210`: = `EN-0261`
+- الدفعة 42 · `en_s5_e208`: = `ENB10-en_s6_e047`
+- الدفعة 42 · `en_s5_e210`: = `ENB23-en_s5_e114`
+- الدفعة 43 · `en_s1_e211`: = `ENB21-en_s1_e101`
+- الدفعة 43 · `en_s1_e213`: = `ENB23-en_s1_e112`
+- الدفعة 43 · `en_s2_e211`: = `ENB29-en_s2_e141`
+- الدفعة 43 · `en_s2_e213`: = `ENB07-en_s2_e032`
+- الدفعة 43 · `en_s2_e215`: = `ENB19-en_s2_e094`
+- الدفعة 43 · `en_s4_e215`: = `ENB30-en_s4_e150`
+- الدفعة 43 · `en_s5_e211`: = `ENB20-en_s5_e097`
+- الدفعة 44 · `en_s1_e216`: = `ENB08-en_s1_e037`
+- الدفعة 44 · `en_s1_e218`: = `ENB06-en_s1_e028`
+- الدفعة 44 · `en_s2_e218`: = `ENB03-en_s2_e015`
+- الدفعة 44 · `en_s2_e219`: = `ENB15-en_s2_e072`
+- الدفعة 44 · `en_s3_e218`: = `EN-0085`
+- الدفعة 44 · `en_s3_e219`: = `ENB16-en_s3_e080`
+- الدفعة 44 · `en_s3_e220`: = `ENB08-en_s4_e037`
+- الدفعة 44 · `en_s4_e217`: = `EN-0190`
+- الدفعة 44 · `en_s4_e218`: = `ENB01-en_s5_e004`
+- الدفعة 44 · `en_s4_e220`: = `ENB01-en_s6_e004`
+- الدفعة 44 · `en_s5_e220`: = `ENB09-en_s6_e042`
+- الدفعة 44 · `en_s6_e219`: = `ENB36-en_s6_e178`
+- الدفعة 45 · `en_s1_e221`: = `ENB28-en_s1_e136`
+- الدفعة 45 · `en_s1_e222`: = `ENB03-en_s1_e013`
+- الدفعة 45 · `en_s1_e224`: = `EN-0101`
+- الدفعة 45 · `en_s2_e222`: = `ENB12-en_s2_e057`
+- الدفعة 45 · `en_s3_e221`: = `EN-0176`
+- الدفعة 45 · `en_s3_e222`: = `EN-0478`
+- الدفعة 45 · `en_s4_e222`: = `EN-0311`
+- الدفعة 45 · `en_s5_e221`: = `ENB19-en_s5_e093`
+- الدفعة 45 · `en_s5_e225`: = `ENB15-en_s6_e071`
+- الدفعة 45 · `en_s7_e221`: = `ENB10-en_s7_e046`
+- الدفعة 46 · `en_s1_e227`: = `EN-0110`
+- الدفعة 46 · `en_s1_e230`: = `ENB28-en_s1_e140`
+- الدفعة 46 · `en_s2_e226`: = `ENB04-en_s2_e017`
+- الدفعة 46 · `en_s2_e227`: = `ENB33-en_s2_e163`
+- الدفعة 46 · `en_s2_e228`: = `ENB38-en_s2_e190`
+- الدفعة 46 · `en_s2_e229`: = `ENB18-en_s2_e088`
+- الدفعة 46 · `en_s3_e227`: = `EN-0086`
+- الدفعة 46 · `en_s3_e230`: = `EN-0078`
+- الدفعة 46 · `en_s4_e228`: = `ENB13-en_s5_e062`
+- الدفعة 46 · `en_s5_e227`: = `ENB12-en_s6_e058`
+- الدفعة 46 · `en_s5_e228`: = `ENB35-en_s5_e174`
+- الدفعة 46 · `en_s6_e226`: = `ENB27-en_s7_e131`
+- الدفعة 46 · `en_s7_e226`: = `ENB07-en_s7_e032`
+- الدفعة 47 · `en_s1_e231`: = `ENB32-en_s1_e156`
+- الدفعة 47 · `en_s1_e235`: = `ENB10-en_s1_e048`
+- الدفعة 47 · `en_s2_e234`: = `ENB02-en_s2_e007`
+- الدفعة 47 · `en_s2_e235`: = `ENB19-en_s2_e095`
+- الدفعة 47 · `en_s3_e231`: = `ENB19-en_s3_e092`
+- الدفعة 47 · `en_s4_e231`: = `ENB23-en_s4_e111`
+- الدفعة 47 · `en_s4_e233`: = `ENB20-en_s5_e099`
+- الدفعة 47 · `en_s5_e232`: = `ENB22-en_s6_e107`
+- الدفعة 47 · `en_s6_e235`: = `ENB37-en_s7_e185`
+- الدفعة 48 · `en_s1_e240`: = `EN-0080`
+- الدفعة 48 · `en_s2_e237`: = `ENB13-en_s2_e062`
+- الدفعة 48 · `en_s2_e238`: = `ENB03-en_s2_e011`
+- الدفعة 48 · `en_s2_e240`: = `ENB32-en_s2_e160`
+- الدفعة 48 · `en_s3_e236`: = `EN-0093`
+- الدفعة 48 · `en_s3_e237`: = `ENB26-en_s3_e127`
+- الدفعة 48 · `en_s3_e239`: = `ENB12-en_s4_e057`
+- الدفعة 48 · `en_s5_e237`: = `EN-0226`
+- الدفعة 49 · `en_s1_e241`: = `ENB21-en_s1_e102`
+- الدفعة 49 · `en_s1_e243`: = `ENB07-en_s1_e032`
+- الدفعة 49 · `en_s1_e244`: = `ENB29-en_s1_e143`
+- الدفعة 49 · `en_s1_e245`: = `ENB27-en_s1_e134`
+- الدفعة 49 · `en_s2_e241`: = `ENB11-en_s2_e051`
+- الدفعة 49 · `en_s2_e242`: = `ENB24-en_s2_e117`
+- الدفعة 49 · `en_s2_e243`: = `ENB36-en_s2_e178`
+- الدفعة 49 · `en_s3_e241`: = `ENB38-en_s3_e186`
+- الدفعة 49 · `en_s3_e245`: = `EN-0115`
+- الدفعة 50 · `en_s1_e247`: = `ENB12-en_s1_e059`
+- الدفعة 50 · `en_s1_e248`: = `ENB22-en_s1_e106`
+- الدفعة 50 · `en_s1_e249`: = `ENB13-en_s1_e061`
+- الدفعة 50 · `en_s1_e250`: = `ENB27-en_s1_e133`
+- الدفعة 50 · `en_s2_e246`: = `ENB23-en_s2_e111`
+- الدفعة 50 · `en_s2_e248`: = `ENB11-en_s2_e053`
+- الدفعة 50 · `en_s3_e246`: = `ENB05-en_s4_e021`
+- الدفعة 50 · `en_s4_e248`: = `ENB15-en_s4_e075`
+- الدفعة 50 · `en_s5_e248`: = `ENB26-en_s6_e126`
+- الدفعة 51 · `en_s1_e251`: = `ENB23-en_s1_e112`
+- الدفعة 51 · `en_s2_e252`: = `ENB22-en_s2_e107`
+- الدفعة 51 · `en_s2_e253`: = `ENB11-en_s2_e053`
+- الدفعة 51 · `en_s2_e254`: = `ENB24-en_s2_e118`
+- الدفعة 51 · `en_s2_e255`: = `ENB26-en_s2_e130`
+- الدفعة 51 · `en_s4_e253`: = `ENB05-en_s5_e023`
+- الدفعة 51 · `en_s5_e253`: = `ENB39-en_s6_e192`
+- الدفعة 51 · `en_s7_e252`: = `ENB39-en_s7_e191`
 
 ## تحويل صيغة (ليس خطأ)
 
