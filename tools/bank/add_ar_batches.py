@@ -96,6 +96,7 @@ for e in rows:
         ob, oe = over[rk]; log.setdefault(ob, NEWLOG())['own'].append(e['id'])
         e = {**oe, 'b': n}
     sn = int(e['id'][1]); rk = K(e); fx = FX['fix'].get(rk, {})
+    if fx.get('stage'): sn = fx['stage']  # نقل السؤال إلى مرحلة أنسب لعمره (قرار صاحب المشروع)؛ المعرّف لا يتغيّر
     q = {'id': f'ARB{n:02d}-{e["id"]}', 'src': e['id'], 't': e['t'], 'a': e['a'], 'o': e['o'], 'e': EXP.get(rk, ''), 'h': '', 'd': LEVEL[sn], 'ty': 'اختيار من متعدد', 'topic': e['topic']}
     if e['p']: q['p'] = e['p']
     if e['ty'] == 'order' or fx.get('order'):
