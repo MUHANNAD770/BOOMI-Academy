@@ -245,5 +245,5 @@
   }
 
   window.letterLesson = lessonPage;
-  window.ArLetters = { L, id, rows, forms, syl, count: () => L.length, doneCount: () => L.filter((_, i) => done(i)).length, ids: () => L.map((_, i) => id(i)), build, _q: () => Q };
+  window.ArLetters = { L, id, rows, forms, syl, count: () => L.length, doneCount: () => L.filter((_, i) => done(i)).length, ids: () => L.map((_, i) => id(i)), build, _q: () => Q, tracer };
 })();
