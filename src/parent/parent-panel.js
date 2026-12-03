@@ -120,7 +120,7 @@
       if (!host || !window.MathAcademy) return;
       MathAcademy.load().then(() => { const e = document.getElementById('math-report-host'); if (e) e.innerHTML = mathHTML(MathAcademy.summary()); }).catch(() => {});
     }, 0);
-    return '<div id=math-report-host></div>' + tvHTML();
+    return '<div id=math-report-host></div>' + tvHTML() + gramHTML();
   }
   /* دروس الفيديو التفاعلية: ما شاهده الطالب ونتيجة أسئلة كل درس (P.tv) */
   function tvHTML() {
@@ -131,6 +131,11 @@
     return `<div class=pdash id=tv-progress><h3>🎬 الدروس المرئية</h3><p>شاهد ${D(ids.length)} درسًا · فهم ${D(ok)} منها (٨٥٪ فأكثر)</p>
       <div class=list>${ids.sort((a, b) => (tv[b].d || 0) - (tv[a].d || 0)).slice(0, 12).map(id => `<div class=row><span>${(tv[id].best || 0) >= 85 ? '✅' : '🔁'}</span><b>${esc(name(id))}</b><small>${D(tv[id].best || 0)}٪ · ${D(tv[id].n || 1)} مرة</small></div>`).join('')}</div>
       <button class=alt onclick="videos()">🎬 فتح الدروس المرئية</button></div>`;
+  }
+  /* موسوعة قواعد اللغة العربية: القواعد التي درسها الطالب وأتقنها (P.gram) */
+  function gramHTML() {
+    const g = (window.P && P.gram) || {}, ids = Object.keys(g), ok = ids.filter(id => (g[id].b || 0) >= 80).length;
+    return `<div class=pdash id=gram-progress data-raw><h3>📚 موسوعة قواعد اللغة العربية</h3>${ids.length ? `<p>درس ${D(ids.length)} قاعدة · أتقن ${D(ok)} منها (٨٠٪ فأكثر في التمارين)</p>` : '<p class=mut>لم يبدأ الطالب دروس الموسوعة بعد.</p>'}<button class=alt onclick="grammar()">📚 فتح الموسوعة</button></div>`;
   }
   window.mathParentHTML = () => window.MathAcademy ? mathHTML(MathAcademy.summary()) : '';
 

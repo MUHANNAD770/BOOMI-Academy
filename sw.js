@@ -1,7 +1,7 @@
 /* sw.js — ذاكرة العمل دون اتصال (Offline Cache) لمنصة حروفي */
 'use strict';
 
-const CACHE = 'hurufi-app-v316';
+const CACHE = 'hurufi-app-v317';
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap';
 const FONTS = 'hurufi-fonts-v1';
 
@@ -75,6 +75,7 @@ const PRECACHE = [
 const OFFLINE = ["./",
 "./index.html",
 "./manifest.webmanifest",
+"./src/academies/arabic/grammar.js",
 "./src/academies/arabic/quiz-ar.js",
 "./src/academies/arabic/teacher-ar.js",
 "./src/academies/english/pron-en.js",
@@ -141,6 +142,9 @@ const OFFLINE = ["./",
 "./src/voice/tm-map.json",
 "./data/ar-bank.json",
 "./data/en-bank.json",
+"./data/grammar/arabic_01.json",
+"./data/grammar/arabic_02.json",
+"./data/grammar/index.json",
 "./data/math/batch-00.json",
 "./data/math/batch-01.json",
 "./data/math/batch-02.json",
