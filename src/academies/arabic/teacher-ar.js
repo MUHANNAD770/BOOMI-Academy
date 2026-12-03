@@ -166,7 +166,7 @@ window.ArCoach = (() => {
   function done() {
     stopMic();
     const n = T.L.length, g = T.good;
-    try { P.star = (+P.star || 0) + g; save(); } catch {}
+    try { giveStars('teach-ar', g); save(); } catch {}
     const st = stats();
     const m = GT('أَحْسَنْتَ!') + (g >= n ? ' انْتَهَى دَرْسُ الْكَلِمَاتِ.' : ' سَنُرَاجِعُ الْكَلِمَاتِ الصَّعْبَةَ مَعًا لَاحِقًا.');
     h(`<section class="sec enteach arteach"><h2>🌟</h2>${card(`<p>${esc(m)}</p><p class=mut>⭐ +${g} · ${st.K} كلمة فهمتها · ${st.Pn} كلمة تنطقها</p>`)}<button class=big onclick="arTeach('new')">👩‍🏫 كلمات جديدة</button><button class=alt onclick="arTeach('review')">🔁 مراجعة ذكية</button><button class=alt onclick="sec('ar')">📖 أكاديمية العربية</button></section>`);

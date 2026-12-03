@@ -58,7 +58,7 @@
       window.V = 'lesson';
       if (i >= rounds) {
         const gain = score * 2;
-        if (window.P) { P.star = (+P.star || 0) + gain; save(); }
+        if (window.P) { giveStars('puzzle', gain); save(); }
         sfx(score >= Math.ceil(rounds * 0.6) ? 'finish' : 'wrong');
         return h(`<section class=sec><h1>${score >= Math.ceil(rounds * 0.6) ? '🏆' : '💪'}</h1><h2>${esc(title)}</h2><p class=mut>${D(score)} مِنْ ${D(rounds)} · +${D(gain)} ⭐</p><button class=big onclick="${fnName}()">جَوْلَةٌ جَدِيدَةٌ</button><button class=alt onclick="puzzles()">← جَزِيرَةُ الْأَلْغَازِ</button></section>`);
       }
@@ -117,7 +117,7 @@
     const render = () => {
       window.V = 'lesson';
       if (round >= 5) {
-        if (window.P) { P.star = (+P.star || 0) + score; save(); }
+        if (window.P) { giveStars('puzzle', score); save(); }
         sfx(score >= 3 ? 'finish' : 'wrong');
         return h(`<section class=sec><h1>${score >= 3 ? '🌟' : '💪'}</h1><h2>تَرْكِيبُ الْكَلِمَاتِ</h2><p class=mut>${D(score)} مِنْ ٥ · +${D(score)} ⭐</p><button class=big onclick="dragBuild('${lang}')">جَوْلَةٌ جَدِيدَةٌ</button><button class=alt onclick="puzzles()">← جَزِيرَةُ الْأَلْغَازِ</button></section>`);
       }
@@ -193,7 +193,7 @@
           done++;
           sel = null;
           if (done >= pool.length) {
-            if (window.P) { P.star = (+P.star || 0) + 3; save(); }
+            if (window.P) { giveStars('puzzle', 3); save(); }
             sfx('finish');
             setTimeout(() => h(`<section class=sec><h1>🌟</h1><h2>طَابَقْتَ كُلَّ الصُّوَرِ!</h2><p>+٣ ⭐</p><button class=big onclick="matchPics('${lang}')">جَوْلَةٌ جَدِيدَةٌ</button><button class=alt onclick="puzzles()">← رُجُوعٌ</button></section>`), 650);
           }
@@ -235,7 +235,7 @@
     const render = () => {
       window.V = 'lesson';
       if (i >= items.length) {
-        if (window.P) { P.star = (+P.star || 0) + score * 2; save(); }
+        if (window.P) { giveStars('puzzle', score * 2); save(); }
         sfx(score >= 3 ? 'finish' : 'wrong');
         return h(`<section class=sec><h1>${score >= 3 ? '✍️' : '💪'}</h1><h2>الإِمْلَاءُ الصَّوْتِيُّ</h2><p class=mut>${D(score)} مِنْ ${D(items.length)} · +${D(score * 2)} ⭐</p><button class=big onclick="dictation()">جَوْلَةٌ جَدِيدَةٌ</button><button class=alt onclick="puzzles()">← جَزِيرَةُ الْأَلْغَازِ</button></section>`);
       }
@@ -270,7 +270,7 @@
     const render = () => {
       window.V = 'lesson';
       if (i >= items.length) {
-        if (window.P) { P.star = (+P.star || 0) + score * 2; save(); }
+        if (window.P) { giveStars('puzzle', score * 2); save(); }
         sfx(score >= 3 ? 'finish' : 'wrong');
         return h(`<section class=sec><h1>🏆</h1><h2>تَصْوِيبُ الإِمْلَاءِ الْمُتَقَدِّمُ</h2><p class=mut>${D(score)} مِنْ ${D(items.length)} · +${D(score * 2)} ⭐</p><button class=big onclick="dictationAdv()">جَوْلَةٌ جَدِيدَةٌ</button><button class=alt onclick="puzzles()">← رُجُوعٌ</button></section>`);
       }
@@ -353,7 +353,7 @@
         clearInterval(timer);
         alive = false;
         const gain = Math.min(8, Math.max(1, Math.floor(score / 2)));
-        if (window.P) { P.star = (+P.star || 0) + gain; save(); }
+        if (window.P) { giveStars('puzzle', gain); save(); }
         sfx('finish');
         h(`<section class=sec><h1>⚡</h1><h2>أَجَبْتَ عَنْ ${D(score)} كَلِمَةٍ!</h2><p>+${D(gain)} ⭐</p><button class=big onclick="speedGame()">جَوْلَةٌ جَدِيدَةٌ</button><button class=alt onclick="puzzles()">← جَزِيرَةُ الْأَلْغَازِ</button></section>`);
       }

@@ -34,10 +34,10 @@
   };
 
   const fin2 = (n, fn) => {
-    if (window.P) { P.star = (+P.star || 0) + (g.s || 0); save(); }
+    g.got = window.giveStars ? giveStars('mini', g.s || 0) : 0; try { save(); } catch (_) {}
     try { window.HurufiSound && HurufiSound.play(g.s >= n * 0.6 ? 'finish' : 'wrong'); } catch (_) {}
     try { window.MC && MC.mood(g.s >= n * 0.6 ? 'happy' : 'oops', 2000); } catch (_) {}
-    h(`<section class=sec><h1>${g.s >= n * 0.6 ? '🌟' : '💪'}</h1><h2>${D(g.s)} مِنْ ${D(n)}</h2><p>+${D(g.s)} ⭐ · مَجْمُوعُ نُجُومِكَ ${D((window.P && P.star) || 0)}</p><button class=big onclick="${fn}()">جَوْلَةٌ جَدِيدَةٌ</button><button class=alt onclick="games2d()">← رُجُوعٌ لِلْأَلْعَابِ</button></section>`);
+    h(`<section class=sec><h1>${g.s >= n * 0.6 ? '🌟' : '💪'}</h1><h2>${D(g.s)} مِنْ ${D(n)}</h2><p>+${D(g.got || 0)} ⭐ · مَجْمُوعُ نُجُومِكَ ${D((window.P && P.star) || 0)}</p><button class=big onclick="${fn}()">جَوْلَةٌ جَدِيدَةٌ</button><button class=alt onclick="games2d()">← رُجُوعٌ لِلْأَلْعَابِ</button></section>`);
   };
 
   const top = (t, i, n) => `<button class=link onclick="try{say.stop()}catch(_){};goBack()">← رُجُوعٌ</button><h2>${t}</h2><p class=mut>${i ? `${D(i)} مِنْ ${D(n)} · ` : ''}⭐ ${D(g.s || 0)}</p>`;

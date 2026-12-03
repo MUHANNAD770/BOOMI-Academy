@@ -94,5 +94,18 @@
   window.normAr = normAr;
   window.isAr = isAr;
   window.day = day;
+  /* نجوم الأنشطة المتجددة (ألعاب، ألغاز، قصص، نطق، مراجعة): حدّ يومي لكل نشاط، فلا تتضخم النجوم بالتكرار.
+     نجوم الدروس لا تمرّ من هنا: تُعطى عند الإتقان الأول أو تحسّن النتيجة فقط. */
+  window.giveStars = (key, n, cap = 10) => {
+    n = Math.max(0, Math.round(+n || 0));
+    if (!n || !window.P) return 0;
+    const t = day();
+    if (!P.sday || P.sday.d !== t) P.sday = { d: t };
+    const g = Math.min(n, Math.max(0, cap - (P.sday[key] || 0)));
+    P.sday[key] = (P.sday[key] || 0) + g;
+    P.star = (+P.star || 0) + g;
+    if (g < n) try { const e = document.createElement('div'); e.className = 'mv-toast'; e.setAttribute('role', 'status'); e.textContent = '⭐ جمعتَ نجوم هذا النشاط لليوم. تعلّم درسًا جديدًا لتربح نجومًا أكثر!'; document.body.appendChild(e); setTimeout(() => e.remove(), 4200); } catch (_) {}
+    return g;
+  };
   window.uniqueOpts = uniqueOpts;
 })();

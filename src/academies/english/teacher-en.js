@@ -499,7 +499,7 @@ window.EnCoach = (() => {
     let m = GT(g >= n ? 'رَائِعٌ! أَنْهَيْتَ الدَّرْسَ وَفَهِمْتَ الْكَلِمَاتِ جَيِّدًا.' : 'أَحْسَنْتَ! سَنُرَاجِعُ الْكَلِمَاتِ الصَّعْبَةَ مَعًا فِي الْمَرَّةِ الْقَادِمَةِ.');
     if (lvMsg === 'up') { m += GT(` وَصَلْتَ إِلَى الْمُسْتَوَى ${lv}: ${NAMES[lv]}. سَأَسْتَخْدِمُ الْإِنْجِلِيزِيَّةَ أَكْثَرَ قَلِيلًا.`); lvMsg = null; }
     else if (lvMsg === 'down') { m += GT(' سَنَعُودُ خُطْوَةً لِلْوَرَاءِ وَنَتَعَلَّمُ بِهُدُوءٍ.'); lvMsg = null; }
-    try { P.star = (P.star || 0) + g; save(); } catch {}
+    try { giveStars('teach-en', g); save(); } catch {}
     h(`<section class="sec enteach"><h2>🌟</h2>${lvBadge()}${card(`<p>${esc(m)}</p><p class=mut>⭐ +${g}</p>`)}<button class=big onclick="enTeach('new')">👩‍🏫 كلمات جديدة</button><button class=alt onclick="enTeach('review')">🔁 مراجعة ذكية</button><button class=alt onclick="sec('en')">📖 دروس الإنجليزية</button></section>`);
     speak(m, 'ar');
     try { window.MC && MC.mood(g >= n ? 'proud' : 'happy', 1800); } catch {}

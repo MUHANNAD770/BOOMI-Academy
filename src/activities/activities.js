@@ -50,7 +50,7 @@
   const fin = (s, n, me) => {
     try {
       if (window.P) {
-        P.star = (+P.star || 0) + s;
+        giveStars('activity', s);
         save();
       }
       window.HurufiSound && HurufiSound.play(s >= n * 0.6 ? 'finish' : 'wrong');

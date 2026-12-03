@@ -739,7 +739,7 @@
   function runEx(L, i, s, topic) {
     if (!document.getElementById('bl')) return;
     if (i >= L.length) {
-      P.star = (P.star || 0) + s;
+      giveStars('tutor', s);
       save();
       const m = s === L.length
         ? 'مُمْتَازٌ! أَجَبْتَ عَنِ الْكُلِّ بِشَكْلٍ صَحِيحٍ 🌟'

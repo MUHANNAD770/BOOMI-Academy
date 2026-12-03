@@ -82,7 +82,7 @@
     const nx = () => {
       if (!alive) return;
       if (r >= 5) {
-        P.star = (+P.star || 0) + s;
+        giveStars('story', s);
         try { save(); } catch (_) {}
         sfx(s >= 3 ? 'finish' : 'wrong');
         return h(`<section class=sec style="text-align:center"><h1>${s >= 3 ? '🌟' : '💪'}</h1><h2>${D(s)} من ${D(5)}</h2><p>+${D(s)} ⭐</p><button class=big onclick="${me}()">جَوْلَةٌ جَدِيدَةٌ</button><button class=alt onclick="stories()">رُجُوعٌ لِلْقِصَصِ</button></section>`);
@@ -164,7 +164,7 @@
         P.stories = P.stories || {};
         const st = s === Q.length ? 3 : s >= Q.length - 1 ? 2 : s ? 1 : 0;
         P.stories[x.id] = Math.max(st, P.stories[x.id] || 0);
-        P.star = (+P.star || 0) + s;
+        giveStars('story', s);
         save();
         sfx(s >= Q.length - 1 ? 'finish' : 'wrong');
         return h(`<section class=sec style="text-align:center"><h1>${s === Q.length ? '🌟' : '💪'}</h1><h2>${s} / ${Q.length}</h2><p>+${s} ⭐</p><button class=big onclick="${back}">${en ? 'Again' : 'أعد القراءة'}</button><button class=alt onclick="stories('${isTalk ? 'talk' : en ? 'en' : 'ar'}')">${en ? 'More stories' : 'قصص أخرى'}</button></section>`);

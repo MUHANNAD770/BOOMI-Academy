@@ -83,6 +83,8 @@
       .replace(/\S+@\S+\.\S+/g, ' ')
       .replace(/\b[\w-]+\.(?:js|json|css|html?|mp3|wav|ogg|m4a|png|jpe?g|webp|svg|gif|pdf|txt|md|py|ts|tsx|zip)\b/gi, ' ')
       .replace(/^#{1,6}\s+/gm, '')
+      .replace(/_{2,}/g, ' … ') /* فراغ «___» في سؤال أكمل: وقفة قصيرة بدل حذفه (I ___ happy ← I … happy) */
+      .replace(/(?<!\d)\s*\/\s*(?!\d)/g, '، ') /* «يلعب / الطفل» تُقرأ وقفة لا «شرطة مائلة»؛ الكسور 1/2 تبقى */
       .replace(/[*_~|<>^$\\{}[\]=#@&%+]/g, ' ')
       .replace(/[«»"“”„‟`´]/g, ' ')
       .replace(/[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}️‍⃣←-⇿⬀-⯿■-◿✀-➿]/gu, ' ')
@@ -111,11 +113,15 @@
 
   /* نص مختلط ← أجزاء [نص، لغة]: الحروف العربية للعربية واللاتينية للإنجليزية، والأرقام والعلامات تتبع ما قبلها */
   const AR = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/, LA = /[A-Za-z]/;
+  /* لغة الكلمة بحروفها لا بعلاماتها: «A؟» إنجليزية رغم علامة الاستفهام العربية الملتصقة بها */
+  const ARL = /[\u0621-\u064A\u0671-\u06D3\uFB50-\uFDFF\uFE70-\uFEFC]/;
   function splitParts(text, hint) {
     const out = [];
     let cur = '', lang = null;
+    /* «وHat» ← «وَ Hat»: حرف العطف بالعربي والكلمة بصوتها الإنجليزي */
+    text = String(text).replace(/(^|[\s(«])([وبفلك])[\u064B-\u0652]?(?=[A-Za-z])/g, (m, a, c) => a + c + (c === 'ب' || c === 'ل' ? '\u0650' : '\u064E') + ' ');
     for (const w of String(text).split(/(\s+)/)) {
-      const l = AR.test(w) ? 'ar' : LA.test(w) ? 'en' : null;
+      const l = ARL.test(w) ? 'ar' : LA.test(w) ? 'en' : null;
       if (l && lang && l !== lang) { out.push([cur.trim(), lang]); cur = ''; }
       if (l) lang = l;
       cur += w;
@@ -312,10 +318,14 @@
 
   /* onEnd يُستدعى أيضًا إذا لم يُنطق النص (صامت، بلا دعم، أو بلا ضغطة) كي لا يتوقف الدرس أو اللعبة */
   const later = (fn, ms, ep) => { if (typeof fn === 'function') setTimeout(() => { if (ep === navEpoch) try { fn(); } catch (_) {} }, ms); };
+  /* خيار هو صورة أو علامة ترقيم فقط (🦁، ؟، .): يُنطق اسمه بدل الصمت */
+  const SYM = { '🦁': ['أَسَدٌ', 'lion'], '🐱': ['قِطَّةٌ', 'cat'], '🐟': ['سَمَكَةٌ', 'fish'], '🐶': ['كَلْبٌ', 'dog'], '🐰': ['أَرْنَبٌ', 'rabbit'], '🐘': ['فِيلٌ', 'elephant'], '🍎': ['تُفَّاحَةٌ', 'apple'], '⚽': ['كُرَةٌ', 'ball'], '🚗': ['سَيَّارَةٌ', 'car'], '🐄': ['بَقَرَةٌ', 'cow'], '🐪': ['جَمَلٌ', 'camel'], '🦆': ['بَطَّةٌ', 'duck'], '🐦': ['عُصْفُورٌ', 'bird'], '🌳': ['شَجَرَةٌ', 'tree'], '🏠': ['بَيْتٌ', 'house'], '☀️': ['شَمْسٌ', 'sun'], '🌙': ['قَمَرٌ', 'moon'], '⭐': ['نَجْمَةٌ', 'star'],
+    '.': ['نُقْطَةٌ', 'full stop'], '؟': ['عَلَامَةُ اسْتِفْهَامٍ', 'question mark'], '?': ['عَلَامَةُ اسْتِفْهَامٍ', 'question mark'], '!': ['عَلَامَةُ تَعَجُّبٍ', 'exclamation mark'], '،': ['فَاصِلَةٌ', 'comma'], ',': ['فَاصِلَةٌ', 'comma'], ':': ['نُقْطَتَانِ', 'colon'], '؛': ['فَاصِلَةٌ مَنْقُوطَةٌ', 'semicolon'], ';': ['فَاصِلَةٌ مَنْقُوطَةٌ', 'semicolon'] };
+  const nameOf = (t, lang) => { const k = String(t == null ? '' : t).replace(/[\uFE0F\u200D\s]/g, ''); const n = SYM[k] || SYM[k + '\uFE0F']; return n ? n[lang === 'en' ? 1 : 0] : ''; };
   function say(text, lang = 'ar', onEnd) {
     stop();
     const ep = navEpoch;
-    const clean = cleanSpeechText(text);
+    const clean = cleanSpeechText(text) || nameOf(text, lang);
     if (!clean || window.muted()) { later(onEnd, 20, ep); return 0; }
     if (!allowed()) { later(onEnd, Math.min(4000, Math.max(500, clean.length * 55)), ep); return 0; }
     if (!HAS && !useGemini()) { note('🔇 لا يتوفر النطق الآن. تحقّق من الإنترنت، ويمكنك متابعة الدرس بالقراءة'); later(onEnd, 300, ep); return 0; }
@@ -329,7 +339,7 @@
     const cb = typeof done === 'function' ? done : null;
     stop();
     const ep = navEpoch;
-    const L = (Array.isArray(list) ? list : []).map(x => [cleanSpeechText(x && x[0]), (x && x[1]) || 'ar']).filter(x => x[0]);
+    const L = (Array.isArray(list) ? list : []).map(x => [cleanSpeechText(x && x[0]) || nameOf(x && x[0], x && x[1]), (x && x[1]) || 'ar']).filter(x => x[0]);
     if (!L.length || window.muted()) { later(cb, 20, ep); return 0; }
     if (!allowed()) { later(cb, Math.min(4000, Math.max(500, L.reduce((a, x) => a + x[0].length, 0) * 55)), ep); return 0; }
     if (!HAS && !useGemini()) { note('🔇 لا يتوفر النطق الآن. تحقّق من الإنترنت، ويمكنك متابعة الدرس بالقراءة'); later(cb, 300, ep); return 0; }
@@ -366,6 +376,7 @@
   say.last = () => lastJob;
   say.onState = fn => { if (typeof fn === 'function') listeners.add(fn); return () => listeners.delete(fn); };
   say.clean = cleanSpeechText;
+  say.nameOf = nameOf;
   say.spoken = spoken;
   say.parts = splitParts;
   say.supported = () => HAS;
