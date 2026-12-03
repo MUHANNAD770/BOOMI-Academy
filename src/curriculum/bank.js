@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const SUBJ = {
-    ar: { file: 'data/ar-bank.json?v=10', name: 'أكاديمية العربية', sub: 'حروف • نحو • إملاء • بلاغة', ic: 'ض', cls: 'ar', l: 'ar' },
+    ar: { file: 'data/ar-bank.json?v=11', name: 'أكاديمية العربية', sub: 'حروف • نحو • إملاء • بلاغة', ic: 'ض', cls: 'ar', l: 'ar' },
     en: { file: 'data/en-bank.json?v=12', name: 'أكاديمية الإنجليزية', sub: 'Letters • Phonics • Words • Grammar', ic: 'ABC', cls: 'en', l: 'en' }
   };
   const DATA = {}, LOAD = {}, IDX = {};
