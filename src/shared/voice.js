@@ -15,7 +15,7 @@
 
   /* بقايا نظام الصوت القديم في أجهزة المستخدمين: نحذف ذاكرة الأصوات فقط (تبقى ذاكرة الموقع كما هي) */
   try {
-    if (window.caches) caches.keys().then(ks => ks.filter(k => /^hurufi-.*(clips|myvoice|gemini-tts|model|speech-v1$)/i.test(k)).forEach(k => caches.delete(k))).catch(() => {});
+    if (window.caches) caches.keys().then(ks => ks.filter(k => /^hurufi-.*(clips|myvoice|gemini-tts|model|speech-v[12]$)/i.test(k)).forEach(k => caches.delete(k))).catch(() => {});
     ['hurufi-tts', 'hurufi-studio-tok', 'hurufi-studio-code', 'hurufi-rec-on', 'hurufi-soundcheck', 'hurufiVoiceDev', 'hurufiCollect', 'hurufiPhrases'].forEach(k => localStorage.removeItem(k));
     if (window.indexedDB && indexedDB.deleteDatabase) indexedDB.deleteDatabase('hurufi-studio');
   } catch (_) {}
@@ -222,7 +222,7 @@
   }
 
   /* ---------- Gemini: الصوت من الخادم (يُحفظ في الجهاز بعد أول مرة) ---------- */
-  const SC = 'hurufi-speech-v2' /* v2: يُسقط نطق «أزرق» الخاطئ المحفوظ في الأجهزة */, MEM = new Map();
+  const SC = 'hurufi-speech-v3' /* v3: يُسقط النطق القديم المحفوظ في الأجهزة لكلمات صُحِّح نطقها (أزرق، قرد، ظل…) */, MEM = new Map();
   let AU = null, AUend = null, unlocked = false;
   const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
   /* الجوال (خاصة iPhone) يسمح بتشغيل الصوت بعد ضغطة فقط: نفتح عنصر الصوت عند أول ضغطة ثم نستعمله دائمًا */
