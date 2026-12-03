@@ -64,7 +64,10 @@
     "happy",
     "today"
    ],
-   "why": "بطاقة «because» زائدة لا تدخل في الجملة الصحيحة: حُذفت"
+   "why": "بطاقة «because» زائدة لا تدخل في الجملة الصحيحة: حُذفت؛ وترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «Today I am happy»",
+   "alt": [
+    "Today I am happy"
+   ]
   },
   "en_s7_e031": {
    "o": [
@@ -94,7 +97,10 @@
     "was",
     "home"
    ],
-   "why": "البطاقة «It» كبيرة الحرف و«we» صغيرة، والجملة الصحيحة تبدأ بـ We: صُحّحت حالة الحرفين"
+   "why": "البطاقة «It» كبيرة الحرف و«we» صغيرة، والجملة الصحيحة تبدأ بـ We: صُحّحت حالة الحرفين؛ وترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «Because it was raining we stayed home»",
+   "alt": [
+    "Because it was raining we stayed home"
+   ]
   },
   "en_s5_e044": {
    "o": [
@@ -106,7 +112,10 @@
     "working",
     "she"
    ],
-   "why": "الجواب فيه «she» مرتين والبطاقات فيها واحدة، و«although» بحرف صغير: أُضيفت بطاقة she وصُحّح الحرف الكبير"
+   "why": "الجواب فيه «she» مرتين والبطاقات فيها واحدة، و«although» بحرف صغير: أُضيفت بطاقة she وصُحّح الحرف الكبير؛ وترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «She continued working although she was tired»",
+   "alt": [
+    "She continued working although she was tired"
+   ]
   },
   "en_s6_e045": {
    "o": [
@@ -118,7 +127,10 @@
     "task",
     "we"
    ],
-   "why": "«although» بحرف صغير والجملة تبدأ بها: صُحّح الحرف الكبير"
+   "why": "«although» بحرف صغير والجملة تبدأ بها: صُحّح الحرف الكبير؛ وترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «We continued although the task was difficult»",
+   "alt": [
+    "We continued although the task was difficult"
+   ]
   },
   "en_s5_e049": {
    "o": [
@@ -131,7 +143,10 @@
     "He",
     "he"
    ],
-   "why": "الجواب فيه «he» مرتين (He … he) والبطاقات فيها واحدة بحرف صغير: أُضيفت بطاقة «He» لبداية الجملة"
+   "why": "الجواب فيه «he» مرتين (He … he) والبطاقات فيها واحدة بحرف صغير: أُضيفت بطاقة «He» لبداية الجملة؛ وترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «Because he missed the bus he was late»",
+   "alt": [
+    "Because he missed the bus he was late"
+   ]
   },
   "en_s5_e054": {
    "o": [
@@ -143,7 +158,10 @@
     "went",
     "outside"
    ],
-   "why": "الجملة تبدأ بـ «Although» والبطاقة مكتوبة بحرف صغير: صُحّح الحرف الكبير"
+   "why": "الجملة تبدأ بـ «Although» والبطاقة مكتوبة بحرف صغير: صُحّح الحرف الكبير؛ وترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «We went outside although it was raining»",
+   "alt": [
+    "We went outside although it was raining"
+   ]
   },
   "en_s5_e059": {
    "o": [
@@ -155,7 +173,10 @@
     "outside",
     "it"
    ],
-   "why": "كلمة «it» في الجواب وليست بين البطاقات (كما لاحظتَ)، و«although» بحرف صغير: أُضيفت بطاقة it وصُحّح الحرف الكبير"
+   "why": "كلمة «it» في الجواب وليست بين البطاقات (كما لاحظتَ)، و«although» بحرف صغير: أُضيفت بطاقة it وصُحّح الحرف الكبير؛ وترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «We went outside although it was cold»",
+   "alt": [
+    "We went outside although it was cold"
+   ]
   },
   "en_s5_e064": {
    "o": [
@@ -168,7 +189,10 @@
     "late",
     "She"
    ],
-   "why": "«she» في الجواب مرتين والبطاقات فيها واحدة (كما لاحظتَ): أُضيفت بطاقة «She» لبداية الجملة"
+   "why": "«she» في الجواب مرتين والبطاقات فيها واحدة (كما لاحظتَ): أُضيفت بطاقة «She» لبداية الجملة؛ وترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «Because she missed the train she was late»",
+   "alt": [
+    "Because she missed the train she was late"
+   ]
   },
   "en_s5_e069": {
    "o": [
@@ -181,7 +205,10 @@
     "work",
     "she"
    ],
-   "why": "«she» في الجواب مرتين والبطاقات فيها واحدة، و«although» بحرف صغير: أُضيفت بطاقة she وصُحّح الحرف الكبير"
+   "why": "«she» في الجواب مرتين والبطاقات فيها واحدة، و«although» بحرف صغير: أُضيفت بطاقة she وصُحّح الحرف الكبير؛ وترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «She finished her work although she was tired»",
+   "alt": [
+    "She finished her work although she was tired"
+   ]
   },
   "en_s5_e074": {
    "o": [
@@ -192,7 +219,10 @@
     "call",
     "me"
    ],
-   "why": "لا كلمة ناقصة فيه؛ الفرق حالة الحرف فقط: البطاقة «if» والجملة تبدأ بـ «If»، فصُحّح الحرف الكبير"
+   "why": "لا كلمة ناقصة فيه؛ الفرق حالة الحرف فقط: البطاقة «if» والجملة تبدأ بـ «If»، فصُحّح الحرف الكبير؛ وترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «Call me if you need help»",
+   "alt": [
+    "Call me if you need help"
+   ]
   },
   "en_s7_e060": {
    "o": [
@@ -380,6 +410,44 @@
     "been"
    ],
    "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد requires (that … is registered)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be / been» وهي خطأ نحويًا"
+  },
+  "en_s3_e018": {
+   "alt": [
+    "Every night she reads"
+   ],
+   "why": "ترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «Every night she reads»"
+  },
+  "en_s3_e028": {
+   "alt": [
+    "After school I do my homework"
+   ],
+   "why": "ترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «After school I do my homework»"
+  },
+  "en_s3_e052": {
+   "alt": [
+    "Every day I walk to school"
+   ],
+   "why": "ترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «Every day I walk to school»"
+  },
+  "en_s3_e067": {
+   "alt": [
+    "Every night she reads a story"
+   ],
+   "why": "ترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «Every night she reads a story»"
+  },
+  "en_s7_e040": {
+   "alt": [
+    "I had never seen such a view"
+   ],
+   "why": "ترتيب آخر صحيح نحويًّا ومعناه واحد صار مقبولًا أيضًا: «I had never seen such a view»"
+  },
+  "en_s7_e133": {
+   "t": "The issue needs to be addressed, ___ it become more serious.",
+   "why": "بعد lest يأتي الفعل بصيغة المصدر (lest it become) لا «lest it may become»: صُحّحت الجملة"
+  },
+  "en_s7_e178": {
+   "t": "The results were inconsistent; _____, further investigation was required.",
+   "why": "therefore ظرف ربط لا أداة عطف، فلا يصل جملتين بفاصلة: صارت فاصلة منقوطة قبله وفاصلة بعده"
   }
  },
  "skip": {
