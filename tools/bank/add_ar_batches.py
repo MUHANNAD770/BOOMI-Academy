@@ -1,6 +1,6 @@
 # add_ar_batches.py — يضيف دفعات تمارين العربية المراجَعة إلى data/ar-bank.json.
 #  • الدفعة ١: batch-01.raw.json (كما أُرسلت) + batch-01.json (مصحَّحة ومشكولة كاملة، fix/skip لكل تمرين).
-#  • الدفعات ٢–٣٧: batches-*.raw.txt (كما أُرسلت، سطر لكل تمرين، «!» = تصحيح أرسله صاحب المشروع) + fixes.json (التصحيحات وما لم يُضف).
+#  • الدفعات ٢–٥٠: batches-*.raw.txt (كما أُرسلت، سطر لكل تمرين، «!» = تصحيح أرسله صاحب المشروع) + fixes.json (التصحيحات وما لم يُضف).
 #  • كل تشغيل يعيد بناء دروس الدفعات كلها من جديد (لا تكرار ولا فقدان)، ويحذف آليًا المكرر حرفيًا (السؤال والجواب نفسهما بعد حذف التشكيل)
 #    مع البنك الأصلي أو أي تمرين سابق، ويرفض: جوابًا ليس ضمن الخيارات، خيارات مكررة، ترتيبًا لا يطابق الجواب، معرّفًا مكررًا.
 #  • المعرّف في البنك: ARB<رقم الدفعة>-<المعرّف الأصلي> (مثل ARB07-s3_e30)؛ المعرّف الأصلي محفوظ في الحقل src.
@@ -68,8 +68,9 @@ for e in B['exercises']:
     if e.get('fix'): L['fix'][e['id']] = e['fix']
     add(e['stage'], q, L)
 
-# ---------- الدفعات ٢–٣٧ (ملفات خام + تصحيحات) ----------
+# ---------- الدفعات ٢–٥٠ (ملفات خام + تصحيحات) ----------
 FX = json.load(open(os.path.join(BD, 'fixes.json'), encoding='utf8'))
+EXP = json.load(open(os.path.join(BD, 'explain.json'), encoding='utf8'))['e']  # شرح «لماذا» لأسئلة البلاغة
 rows, over, b = [], {}, 0
 for f in sorted(glob.glob(os.path.join(BD, 'batches-*.raw.txt'))):
     for ln in open(f, encoding='utf8'):
@@ -81,7 +82,7 @@ for f in sorted(glob.glob(os.path.join(BD, 'batches-*.raw.txt'))):
         if own: over[e['id']] = (b, e)
         else: rows.append(e)
 known = {e['id'] for e in rows}
-for i in list(FX['fix']) + list(FX['skip']) + list(over):
+for i in list(FX['fix']) + list(FX['skip']) + list(over) + list(EXP):
     if i not in known: errs.append(f'تصحيح لمعرّف غير موجود: {i}')
 for e in rows:
     n = e['b']; L = log.setdefault(n, NEWLOG()); L['recv'] += 1
@@ -89,7 +90,7 @@ for e in rows:
         ob, oe = over[e['id']]; log.setdefault(ob, NEWLOG())['own'].append(e['id'])
         e = {**oe, 'b': n}
     sn = int(e['id'][1]); fx = FX['fix'].get(e['id'], {})
-    q = {'id': f'ARB{n:02d}-{e["id"]}', 'src': e['id'], 't': e['t'], 'a': e['a'], 'o': e['o'], 'e': '', 'h': '', 'd': LEVEL[sn], 'ty': 'اختيار من متعدد', 'topic': e['topic']}
+    q = {'id': f'ARB{n:02d}-{e["id"]}', 'src': e['id'], 't': e['t'], 'a': e['a'], 'o': e['o'], 'e': EXP.get(e['id'], ''), 'h': '', 'd': LEVEL[sn], 'ty': 'اختيار من متعدد', 'topic': e['topic']}
     if e['p']: q['p'] = e['p']
     if e['ty'] == 'order' or fx.get('order'):
         o = fx.get('o', e['o']); a = fx.get('a', e['a'])
