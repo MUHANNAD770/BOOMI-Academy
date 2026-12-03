@@ -444,3 +444,4 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 .ltr-opt.no{border-color:#e5484d;background:#fde8e8;color:#7a1518}
 .ltr-hint{font-size:1.6rem;margin-inline-start:6px}
 .ltr-end{text-align:center}
+.ltr-form.on{border-color:#ff9a6b;background:#fff3ea}

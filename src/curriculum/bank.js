@@ -133,7 +133,7 @@
           { idx: 6, title: 'المرحلة الثانوية والبلاغة', meta: '١٦–١٨ سنة · الصف العاشر إلى الثاني عشر', core: [], bank: bankSlice(5, 0), courses: [] }
         ]
       : [
-          { idx: 0, title: 'ما قبل التأسيس · Pre-Foundation', meta: '٣–٤ سنوات · قبل المدرسة', core: coreOf(0, window.G && G.g2 ? [G.g2] : []), bank: [...bankSlice(0, 0, 6), ...bankSlice(3, 0)], courses: courseEntries(['en-print', 'bi-colors-shapes', 'en-visual-1']) },
+          { idx: 0, title: 'ما قبل التأسيس · Pre-Foundation', meta: '٣–٤ سنوات · قبل المدرسة', lt: window.EnLetters ? EnLetters.ids() : [], core: coreOf(0, window.G && G.g2 ? [G.g2] : []), bank: [...bankSlice(0, 0, 6), ...bankSlice(3, 0)], courses: courseEntries(['en-print', 'bi-colors-shapes', 'en-visual-1']) },
           { idx: 1, title: 'تعلّم الحروف والصوتيات · Letters & Phonics', meta: '٥–٦ سنوات', core: coreOf(1), bank: [...bankSlice(0, 6), ...bankSlice(4, 0)], courses: [] },
           { idx: 2, title: 'بداية القراءة والكتابة · Elementary', meta: '٧–٨ سنوات · مبتدئ إلى ابتدائي', core: coreOf(2), bank: [...bankSlice(1, 0, 9), ...bankSlice(5, 0)], courses: [] },
           { idx: 3, title: 'تطوير المهارات · Building Skills', meta: '٩–١٠ سنوات', core: coreOf(3), bank: [...bankSlice(1, 9), ...bankSlice(6, 0)], courses: courseEntries(['en-visual-3']) },
@@ -156,7 +156,7 @@
       const pctDone = total ? Math.round((done / total) * 100) : 0;
 
       const items = [
-        ...(lt.length && window.ArLetters ? ArLetters.rows() : []),
+        ...(lt.length ? (sub === 'ar' ? (window.ArLetters ? ArLetters.rows() : []) : (window.EnLetters ? EnLetters.rows() : [])) : []),
         ...sp.core.map(coreBtn),
         ...sp.bank.map((b, k) => bankBtn(sub, b.si, b.li, b.l, bk, k > 0 && !(window.P && P.unlockAll) && !((bk[key(sub, sp.bank[k - 1].si, sp.bank[k - 1].li)] || {}).b >= MB) && !((bk[key(sub, b.si, b.li)] || {}).b != null)))
       ];
