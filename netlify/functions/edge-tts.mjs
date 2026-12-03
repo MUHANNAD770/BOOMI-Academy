@@ -9,7 +9,9 @@ import {createHash,randomUUID} from 'node:crypto';
 import {getStore} from '@netlify/blobs';
 import {secMsGec,TRUSTED_CLIENT_TOKEN} from './lib/edge-gec.mjs';
 const VOICES={male:{ar:['ar-SA-HamedNeural','-8%'],en:['en-US-BrianNeural','-10%']} /* Andrew توقّف في خدمة Edge (ديسمبر ٢٠٢٦): Brian صوت ذكوري مشابه */,female:{ar:['ar-SA-ZariyahNeural','+0%'],en:['en-US-AvaMultilingualNeural','+0%']}};
-const ALONE={'ازرق':'ar-JO-TaimNeural'};
+/* كلمات يقرؤها Hamed وحدها بنطق غير واضح (القاف كافًا، الظاء ذالًا، الطاء تاءً…): فُحصت كل كلمات الدروس (٧٥٥) بالتفريغ الآلي
+   وهذه التي نطقها الصوت الذكوري Taim صحيحًا وأخطأ فيها Hamed؛ المفتاح: الكلمة بلا تشكيل (والهمزة على الألف ألفًا) */
+const ALONE=Object.fromEntries(["ابن", "اخت", "ازرق", "الرسم", "ام", "ب", "بئر", "ثمرة", "رمى", "سمكة", "شمس", "ضفدع اخضر", "طفل", "ظل", "عفوا", "غصن", "فم", "في", "قرد", "قرش", "قميص", "مئة", "نما", "هو", "يبحث عن", "يركض", "يطفئ", "يموء", "ينبح"].map(w=>[w,'ar-JO-TaimNeural']));
 const CHROME='143.0.3650.75',MAXLEN=700;
 const STOPC='(?=\\s*(?:[.!؟?،,:;؛]|$))';
 /* مطابقة gen_edge.py: التنوين بالضم/الكسر قبل الوقف ← «ـُنّْ» (المحرك يُسقط النون وإلا) */
