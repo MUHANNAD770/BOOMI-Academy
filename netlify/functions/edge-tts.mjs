@@ -9,6 +9,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {getStore} from '@netlify/blobs';
 import {secMsGec,TRUSTED_CLIENT_TOKEN} from './lib/edge-gec.mjs';
 const VOICES={male:{ar:['ar-SA-HamedNeural','-8%'],en:['en-US-BrianNeural','-10%']} /* Andrew توقّف في خدمة Edge (ديسمبر ٢٠٢٦): Brian صوت ذكوري مشابه */,female:{ar:['ar-SA-ZariyahNeural','+0%'],en:['en-US-AvaMultilingualNeural','+0%']}};
+const ALONE={'ازرق':'ar-JO-TaimNeural'};
 const CHROME='143.0.3650.75',MAXLEN=700;
 const STOPC='(?=\\s*(?:[.!؟?،,:;؛]|$))';
 /* مطابقة gen_edge.py: التنوين بالضم/الكسر قبل الوقف ← «ـُنّْ» (المحرك يُسقط النون وإلا) */
@@ -43,10 +44,12 @@ export default async req=>{
  const u=new URL(req.url),who=u.searchParams.get('w')==='female'?'female':'male',l=u.searchParams.get('l')==='en'?'en':'ar';
  let t=String(u.searchParams.get('t')||'').replace(/\s+/g,' ').trim().normalize('NFC');
  if(!t||t.length>MAXLEN||!/[\p{L}\p{N}]/u.test(t))return new Response('bad',{status:400});
- const k=createHash('sha1').update(who+'|'+l+'|'+VOICES[who][l][0]+'|'+t).digest('hex');let store=null;
+ /* كلمات يخطئ المعلّم Hamed في نطقها وحدها (أَزْرَقُ تُسمع «جَزَر»؛ فُحصت بالتفريغ الآلي): تُنطق بصوت ذكوري عربي آخر يقرؤها صحيحة */
+ const bare=t.replace(/[.!?؟،]+$/,'').replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآ]/g,'ا').trim(),alt=who==='male'&&l==='ar'?ALONE[bare]:null;
+ const k=createHash('sha1').update(who+'|'+l+'|'+(alt||VOICES[who][l][0])+'|'+t).digest('hex');let store=null;
  try{store=getStore('tts-cache');const hit=await store.get(k,{type:'arrayBuffer'});if(hit)return audio(hit,'hit')}catch(e){store=null}
  const ip=req.headers.get('x-nf-client-connection-ip')||'x';if(limited(ip))return new Response('rate',{status:429});
- let [voice,rate]=VOICES[who][l];let x=t;
+ let [voice,rate]=VOICES[who][l];if(alt)voice=alt;let x=t;
  /* كلمة مفردة (عربية منوّنة، أو إنجليزية ≤٣ كلمات): أبطأ لتكون واضحة — مثل المقاطع المسجّلة */
  const one=t.replace(/[.!?؟،]+$/,'').trim();if(l==='en'&&one.split(/\s+/).length<=3)rate=who==='male'?'-35%':'-20%';else if(l==='ar'&&!/\s/.test(one)&&/[\u064B-\u064D]\u0651?$/.test(one))rate=who==='male'?'-25%':'-15%';if(l==='ar'){x=allah(tanween(tamarbuta(x)));if(who==='female')x=natural(x)}
  try{const mp3=await synth(x,voice,rate);if(!mp3.length)return new Response('empty',{status:502});
