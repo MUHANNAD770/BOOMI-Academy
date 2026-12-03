@@ -88,9 +88,10 @@
 
   /* ---------- صفحة الدرس ---------- */
   let CUR = null;
-  const say = t => { try { const u = new SpeechSynthesisUtterance(t); u.lang = 'ar-SA'; u.rate = 0.85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (_) {} };
+  /* صوت بومي الموحّد (src/shared/voice.js): صوت الخادم أولًا ثم صوت الجهاز احتياطًا */
+  const say = t => { try { window.say ? window.say(t, 'ar') : speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(t), { lang: 'ar-SA' })); } catch (_) {} };
   window.gramSay = el => { const t = el && el.closest('[data-say]'); if (t) say(t.getAttribute('data-say')); };
-  const sp = t => (typeof speechSynthesis !== 'undefined' ? `<button type=button class=gm-say onclick="gramSay(this)" aria-label="استمع">🔊</button>` : '');
+  const sp = t => `<button type=button class=gm-say onclick="gramSay(this)" aria-label="استمع">🔊</button>`; /* صوت بومي من الخادم يعمل حتى لو لم يكن في الجهاز صوت */
   const list = (a, cls) => a && a.length ? `<ul class="gm-ul ${cls || ''}">${a.map(x => `<li>${E(x)}</li>`).join('')}</ul>` : '';
   const box = (t, body, cls) => body ? `<div class="gm-box ${cls || ''}"><h4>${t}</h4>${body}</div>` : '';
 

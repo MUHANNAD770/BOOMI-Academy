@@ -154,7 +154,7 @@
         w[0]++; cc[0]++;
         if (j.ok) {
           w[1]++; cc[1]++;
-          P.star++;
+          giveStars('mic', 1);
           window.MC && MC.mood('happy', 1500);
           speakMsg(pk(OKS[sp1[2]] || OKS.ar) + (j.tip ? ' ' + j.tip : ''), sp1[2]);
         } else {

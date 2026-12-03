@@ -205,7 +205,7 @@
         <label><input type=radio name=gender value=female> أُنْثَى</label>
       </fieldset>
       <label for=ag>عُمْرُ الطَّالِبِ</label>
-      <select id=ag>${[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => `<option value=${n} ${n === 6 ? 'selected' : ''}>${D(n)} سَنَوَاتٍ</option>`).join('')}</select>
+      <select id=ag>${[3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map(n => `<option value=${n} ${n === 6 ? 'selected' : ''}>${D(n)} سَنَوَاتٍ</option>`).join('')}</select>
       <label for=lg>مَسَارُ التَّعَلُّمِ</label>
       <select id=lg>
         <option value=both>الْعَرَبِيَّةُ وَالْإِنْجِلِيزِيَّةُ مَعًا</option>
@@ -237,6 +237,8 @@
       exams: {},
       mistakes: {}
     };
+    /* ١٣–١٨ سنة: مراحل الأكاديميات ٦ (المتوسطة) و٧ (الثانوية)؛ دروس المنهج الأساسي تبقى حتى مرحلتها الخامسة */
+    if (a >= 13) { const L = a >= 16 ? 6 : 5; P.lvl = { ar: L, en: L }; }
     DB.kids.push(P);
     DB.cur = DB.kids.length - 1;
     ens();
@@ -545,7 +547,9 @@
 
     if (ok) {
       if (!x.rd) sc++;
-      P.star = (P.star || 0) + 1;
+      /* نجمة لكل إجابة صحيحة في الدرس أول مرة فقط؛ الإعادة بعد الإتقان لا تزيد النجوم، والتحدي والمراجعة بحدّ يومي */
+      if (cur && /^(dy|rv)$/.test(cur.id)) window.giveStars && giveStars('q-' + cur.id, 1);
+      else if (!(cur && P.done && P.done[cur.id])) P.star = (P.star || 0) + 1;
       s.m = Math.max(0, s.m - 1);
     } else {
       if (!x.rd) hr--;
@@ -752,7 +756,7 @@
       if (ok) {
         w[1]++;
         c[1]++;
-        P.star = (P.star || 0) + 1;
+        giveStars('mic', 1);
         setBub(pk(OKS[sp1[2]] || OKS.ar), sp1[2]);
       } else {
         const h0 = normSpeech(a[0] || '');
@@ -779,7 +783,7 @@
     m.textContent = r.ok ? (r.tip || pk(OKS.ar) + ' 🌟') : r.tip;
     if (r.ok && c.__ink && !c.__ink.done) {
       c.__ink.done = true;
-      P.star = (P.star || 0) + 1;
+      giveStars('ink', 1);
       save();
       try { window.HurufiSound && HurufiSound.play('correct'); window.MC && MC.mood('happy', 1400); } catch {}
     } else if (!r.ok) {

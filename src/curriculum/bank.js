@@ -124,7 +124,7 @@
 
     const specs = sub === 'ar'
       ? [
-          { idx: 0, title: (STAGES[0] && STAGES[0].n) || 'التأسيس المبكر', meta: '٣–٤ سنوات · مبتدئ', core: coreOf(0, window.G && G.g1 ? [G.g1] : []), bank: bankSlice(0, 0), courses: courseEntries(['bi-colors-shapes']) },
+          { idx: 0, title: 'ما قبل التأسيس', meta: '٣–٤ سنوات · قبل المدرسة', core: coreOf(0, window.G && G.g1 ? [G.g1] : []), bank: bankSlice(0, 0), courses: courseEntries(['bi-colors-shapes']) },
           { idx: 1, title: (STAGES[1] && STAGES[1].n) || 'تعلم الحروف', meta: '٥–٦ سنوات · الصف الأول والثاني', core: coreOf(1), bank: bankSlice(1, 0), courses: courseEntries(['ar-letters', 'ar-worksheets']) },
           { idx: 2, title: (STAGES[2] && STAGES[2].n) || 'بداية القراءة والكتابة', meta: '٧–٨ سنوات · الصف الثالث والرابع', core: coreOf(2), bank: bankSlice(2, 0), courses: courseEntries(['ar-sounds', 'ar-reading']) },
           { idx: 3, title: (STAGES[3] && STAGES[3].n) || 'تطوير المهارات', meta: '٩–١٠ سنوات · الصف الخامس والسادس', core: coreOf(3), bank: bankSlice(3, 0), courses: courseEntries(['ar-grammar']) },
@@ -133,7 +133,7 @@
           { idx: 6, title: 'المرحلة الثانوية والبلاغة', meta: '١٦–١٨ سنة · الصف العاشر إلى الثاني عشر', core: [], bank: bankSlice(5, 0), courses: [] }
         ]
       : [
-          { idx: 0, title: 'التأسيس المبكر · Early Foundation', meta: '٣–٤ سنوات · مبتدئ', core: coreOf(0, window.G && G.g2 ? [G.g2] : []), bank: [...bankSlice(0, 0, 6), ...bankSlice(3, 0)], courses: courseEntries(['en-print', 'bi-colors-shapes', 'en-visual-1']) },
+          { idx: 0, title: 'ما قبل التأسيس · Pre-Foundation', meta: '٣–٤ سنوات · قبل المدرسة', core: coreOf(0, window.G && G.g2 ? [G.g2] : []), bank: [...bankSlice(0, 0, 6), ...bankSlice(3, 0)], courses: courseEntries(['en-print', 'bi-colors-shapes', 'en-visual-1']) },
           { idx: 1, title: 'تعلّم الحروف والصوتيات · Letters & Phonics', meta: '٥–٦ سنوات', core: coreOf(1), bank: [...bankSlice(0, 6), ...bankSlice(4, 0)], courses: [] },
           { idx: 2, title: 'بداية القراءة والكتابة · Elementary', meta: '٧–٨ سنوات · مبتدئ إلى ابتدائي', core: coreOf(2), bank: [...bankSlice(1, 0, 9), ...bankSlice(5, 0)], courses: [] },
           { idx: 3, title: 'تطوير المهارات · Building Skills', meta: '٩–١٠ سنوات', core: coreOf(3), bank: [...bankSlice(1, 9), ...bankSlice(6, 0)], courses: courseEntries(['en-visual-3']) },
@@ -171,7 +171,7 @@
         bodyHtml = `<div class=qx-lockbox><b>🔒 ${window.P && P.gender === 'female' ? 'هَذِهِ الْمَرْحَلَةُ مُقْفَلَةٌ' : 'هَذِهِ الْمَرْحَلَةُ مُقْفَلَةٌ'}</b><small>تُفْتَحُ بَعْدَ إِتْقَانِ الْمَرْحَلَةِ السَّابِقَةِ، أَوْ بِاجْتِيَازِ اخْتِبَارِ تَحْدِيدِ الْمُسْتَوَى.</small><button class=alt onclick="examHub('${sub}')">🎯 اِخْتِبَارُ تَحْدِيدِ الْمُسْتَوَى</button></div>`
           + bodyHtml.replace(/<button class="row([^"]*)" onclick="([^"]*)"/g, (m, c, go) => `<button class="row locked${c.replace(' locked', '')}" disabled aria-disabled="true" data-go="${go}"`);
       return { ...sp, total, done, pctDone, bodyHtml, open };
-    }).filter(sp => sp.total > 0);
+    }).filter(sp => sp.total > 0).map((sp, k, A) => ({ ...sp, here: sp === (A.find(x => x.open && x.idx >= level && x.done < x.total) || A.find(x => x.open && x.done < x.total)) })); /* «ابدأ من هنا»: مرحلة الطالب حسب مستواه، أو أول مرحلة مفتوحة لم تُتقن */
   }
 
   function renderAcademyDash(sub, d) {
@@ -211,9 +211,9 @@
         /* تصميم «رحلة بومي» (src/shared/quest.js): بطاقة ملوّنة لكل مرحلة؛ عنوانها العربي، وسطر إنجليزي إن وُجد */
         if (window.Quest) {
           const [ta, te] = String(sp.title).split(' · ');
-          return `<details class="qx-st qx-c${sp.idx}" data-stage-idx="${sp.idx}"${isOpen ? ' open' : ''}>${Quest.card({ tag: 'summary', c: sp.idx, ic: (Quest.STAGE[sub] || Quest.STAGE.ar)[sp.idx] || '', t: esc(ta), en: te ? esc(te) : '', s: `${sp.open ? '' : '🔒 '}${esc(sp.meta)} · ${lessonsTxt(sp.total)}`, n: sp.done, locked: !sp.open })}${content}</details>`;
+          return `<details class="qx-st qx-c${sp.idx}" data-stage-idx="${sp.idx}"${isOpen ? ' open' : ''}>${Quest.card({ tag: 'summary', c: sp.idx, ic: (Quest.STAGE[sub] || Quest.STAGE.ar)[sp.idx] || '', t: esc(ta), en: te ? esc(te) : '', s: `${sp.here ? '👈 ابدأ من هنا · ' : sp.open ? '' : '🔒 '}${esc(sp.meta)} · ${lessonsTxt(sp.total)}`, n: sp.done, locked: !sp.open })}${content}</details>`;
         }
-        return `<details class="lesson-menu bank-st" data-stage-idx="${sp.idx}"${isOpen ? ' open' : ''}><summary><span><b>${ICON[sp.idx] || '📘'} ${esc(sp.title)}</b><small>${esc(sp.meta)} · ${lessonsTxt(sp.total)}${sp.done ? ` · أُتقن ${D(sp.done)}` : ''}</small><i class=bank-pbar><b style="width:${sp.pctDone}%"></b></i></span><i>⌄</i></summary>${content}</details>`;
+        return `<details class="lesson-menu bank-st" data-stage-idx="${sp.idx}"${isOpen ? ' open' : ''}><summary><span><b>${ICON[sp.idx] || '📘'} ${esc(sp.title)}</b><small>${sp.here ? '👈 ابدأ من هنا · ' : ''}${esc(sp.meta)} · ${lessonsTxt(sp.total)}${sp.done ? ` · أُتقن ${D(sp.done)}` : ''}</small><i class=bank-pbar><b style="width:${sp.pctDone}%"></b></i></span><i>⌄</i></summary>${content}</details>`;
       }).join('');
     };
     if (DATA[sub]) { renderWithData(DATA[sub]); return Promise.resolve(); }
@@ -558,7 +558,8 @@
 
     try {
       if (!window.muted || !muted()) {
-        const spoken = wrote ? (ok ? '' : (q.sm || []).join(' ')) : showA && q.m !== 'match' ? q.a : '';
+        let spoken = wrote ? (ok ? '' : (q.sm || []).join(' ')) : showA && q.m !== 'match' ? q.a : '';
+        if (spoken && say.nameOf && !say.clean(spoken)) spoken = say.nameOf(spoken, L) || spoken; /* جواب صورة أو علامة: يُنطق اسمه */
         if (L === 'en') (window.sayList || (() => {}))([[lead, 'ar'], ...(spoken ? [[spoken, 'en']] : []), ...(why ? [[why, 'ar']] : []), ...(q.e ? [[q.e, 'ar']] : [])]);
         else say(lead + (spoken ? ' ' + spoken : '') + (why ? ' ' + why : '') + (q.e ? ' ' + q.e : ''), 'ar');
       }
@@ -596,6 +597,7 @@
     const d = DATA[sub];
     if (S.si != null) {
       const k = key(sub, si, li), bk = B(), r = bk[k] = bk[k] || {};
+      S.oldBest = r.b || 0;
       r.b = Math.max(r.b || 0, +sc.toFixed(2));
       r.n = (r.n || 0) + 1;
       r.t = Math.round(Date.now() / 1000);
@@ -604,8 +606,10 @@
       const seq = buildUnifiedStages(sub, d).flatMap(sp => sp.bank.map(x => [x.si, x.li])), at = seq.findIndex(x => x[0] === si && x[1] === li);
       nx = at >= 0 ? seq[at + 1] || null : d.stages[si].lessons[li + 1] ? [si, li + 1] : d.stages[si + 1] ? [si + 1, 0] : null;
     }
-    const gain = Math.round(sc * 5) + (S.best >= 5 ? 1 : 0);
-    P.star = (+P.star || 0) + gain;
+    /* نجوم الدرس = تحسّن مستوى النجوم (١–٣ نجوم، كل مستوى بنجمتين): الإتقان الأول يعطي حتى ٦، والإعادة بالنتيجة نفسها لا تعطي شيئًا. التدريب والمراجعة بحدّ يومي */
+    const lvl = x => x >= 0.9 ? 3 : x >= 0.7 ? 2 : x > 0 ? 1 : 0;
+    let gain = S.si != null ? Math.max(0, lvl(sc) - lvl(S.oldBest || 0)) * 2 : Math.round(sc * 5);
+    if (S.si != null) P.star = (+P.star || 0) + gain; else gain = window.giveStars ? giveStars('bank-practice', gain) : 0;
     try { save(); } catch (_) {}
     const tp = Object.entries(S.tops).map(([t, v]) => ({ t, p: v[0] / v[1] })), good = tp.filter(x => x.p >= 0.8), bad = tp.filter(x => x.p < 0.6), X = S.L === 'en' ? ' dir=ltr' : '';
     window.V = 'fin';

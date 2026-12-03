@@ -300,7 +300,7 @@
       P.mistakes = P.mistakes || {};
       const mKey = item.mistakeKey || `${item.l || session.lang}:${item.k}`;
       if (ok) {
-        P.star = (P.star || 0) + 1;
+        giveStars('review', 1);
         if (P.mistakes[mKey]) {
           P.mistakes[mKey].fixed = (P.mistakes[mKey].fixed || 0) + 1;
           P.mistakes[mKey].at = Date.now();

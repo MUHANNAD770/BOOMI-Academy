@@ -204,7 +204,7 @@
     const { s, ok, n } = Q, st = ok === n ? 3 : ok >= n - 1 ? 2 : ok ? 1 : 0;
     P.stories = P.stories || {};
     P.stories[s.id] = Math.max(st, P.stories[s.id] || 0);
-    P.star = (+P.star || 0) + ok;
+    giveStars('story', ok);
     try { save(); } catch (_) {}
     const L = all(), nx = L[L.indexOf(s) + 1];
     try { HurufiSound.play(st >= 2 ? 'finish' : 'wrong'); MC.mood(st >= 2 ? 'proud' : 'happy', 1600); } catch (_) {}
@@ -221,7 +221,7 @@
     P.stories['T:' + s.id] = Math.max(pc, P.stories['T:' + s.id] || 0);
     const st = pc >= 90 ? 3 : pc >= 75 ? 2 : pc >= 50 ? 1 : 0;
     P.stories[s.id] = Math.max(st, P.stories[s.id] || 0);
-    P.star = (+P.star || 0) + Math.round(ok / 2);
+    giveStars('story', Math.round(ok / 2));
     try { save(); } catch (_) {}
     const weak = Object.entries(secs).filter(([, v]) => v[0] < v[1]).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0];
     const lv = s.lv, R = pc >= 90 ? ['🏆', 'مُمْتَازٌ', `مُتَمَكِّنٌ مِنْ قِصَصِ الْمُسْتَوَى ${lv}. الِانْتِقَالُ إِلَى الْقِصَّةِ التَّالِيَةِ.`]
