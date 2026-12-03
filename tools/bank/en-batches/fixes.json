@@ -282,6 +282,104 @@
   "en_s6_e175": {
    "t": "Which word means 'to make a process or action easier'?",
    "why": "«facilitate» معناها «يسهّل»، لا «يجعل الشيء يحدث» (make something happen): صُحّح التعريف"
+  },
+  "en_s2_e193": {
+   "t": "Which word begins with the /f/ sound, like 'fish'?",
+   "o": [
+    "Phone",
+    "Chair",
+    "Ship",
+    "Thumb"
+   ],
+   "a": "Phone",
+   "why": "«/ph/» ليس صوتًا، وكان الجواب «Both Phone and Photo» مع وجود Phone وPhoto خيارين صحيحين منفردين (ثلاثة أجوبة صحيحة): صار السؤال «أي كلمة تبدأ بصوت /f/ مثل fish؟» والجواب Phone وحده"
+  },
+  "en_s3_e243": {
+   "o": [
+    "Who",
+    "Where",
+    "When"
+   ],
+   "a": "Who",
+   "why": "«Whom does this bag belong to?» صيغة رسمية نادرة لا تناسب مرحلة ٧–٨ سنوات: صار الجواب «Who» وهو الشائع (مثل en_s3_e153)"
+  },
+  "en_s5_e250": {
+   "o": [
+    "must",
+    "cannot",
+    "ought"
+   ],
+   "why": "«He should not have taken the wrong train» صحيحة أيضًا (لوم)، فكان للسؤال جوابان: صار الخيار «cannot» بدل «should not»، والجواب must (استنتاج)"
+  },
+  "en_s6_e243": {
+   "o": [
+    "be addressed",
+    "addressing",
+    "was addressing"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد insisted (that … is addressed)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «addressing / was addressing» وهي خطأ نحويًا"
+  },
+  "en_s6_e255": {
+   "o": [
+    "be",
+    "being",
+    "to be"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد requested (that … was revised)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be» وهي خطأ نحويًا"
+  },
+  "en_s7_e180": {
+   "o": [
+    "submit",
+    "submitting",
+    "to submit",
+    "has submitting"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد insisted (that … submitted / submits)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «submitting / to submit / has submitting» وهي خطأ نحويًا"
+  },
+  "en_s7_e189": {
+   "o": [
+    "be",
+    "being",
+    "to be",
+    "been"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد ordered (that … was present)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be / been» وهي خطأ نحويًا"
+  },
+  "en_s7_e194": {
+   "o": [
+    "provide",
+    "providing",
+    "to provide",
+    "provided"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد require (that … provides)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «providing / to provide / provided» وهي خطأ نحويًا"
+  },
+  "en_s7_e204": {
+   "o": [
+    "be",
+    "being",
+    "to be",
+    "been"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد demanded (that … was submitted)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be / been» وهي خطأ نحويًا"
+  },
+  "en_s7_e209": {
+   "o": [
+    "be",
+    "being",
+    "to be",
+    "been"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد stipulate (that … is signed)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be / been» وهي خطأ نحويًا"
+  },
+  "en_s7_e214": {
+   "o": [
+    "be",
+    "being",
+    "to be",
+    "been"
+   ],
+   "why": "في الإنجليزية البريطانية يُقبل الفعل العادي بعد requires (that … is registered)، فكان في السؤال جوابان صحيحان: صار الخياران الخاطئان «being / to be / been» وهي خطأ نحويًا"
   }
  },
  "skip": {
@@ -579,6 +677,117 @@
   "en_s7_e168": "مكرر مع en_s7_e119 (الدفعة 24: Had I known about the delay, …)",
   "en_s7_e144": "مكرر مع تمرين سابق في البنك (I would rather you told me the truth)",
   "en_s7_e156": "مكرر مع en_s7_e096 (الدفعة 20: Never before had I faced …)",
-  "en_s1_e137": "مكرر مع en_s1_e013 (What do you use when it rains? Umbrella)"
+  "en_s1_e137": "مكرر مع en_s1_e013 (What do you use when it rains? Umbrella)",
+  "en_s2_e179": "مكرر مع en_s2_e095 (long 'i' sound: Bike)",
+  "en_s3_e178": "مكرر مع EN-0201 (saw an elephant at the zoo)",
+  "en_s5_e177": "مكرر مع en_s5_e032 (The classroom is cleaned every …)",
+  "en_s6_e177": "مكرر مع en_s6_e121 (If … had followed the instructions … would have avoided)",
+  "en_s7_e176": "مكرر مع en_s7_e147 (to make an idea clearer: Elaborate)",
+  "en_s6_e182": "مكرر مع en_s6_e111 (If … had taken the job … would be living … now)",
+  "en_s3_e189": "مكرر مع EN-0364 (This blue … belongs to me. It is mine)",
+  "en_s4_e188": "مكرر مع en_s4_e155 (see a dentist if your tooth … hurt: should)",
+  "en_s5_e188": "مكرر مع en_s5_e119 (If … knew his number … would call him)",
+  "en_s6_e188": "مكرر مع en_s7_e116 (Seldom have we seen such dedication)",
+  "en_s7_e186": "مكرر مع en_s7_e102 (strong disapproval: Condemn)",
+  "en_s3_e195": "مكرر مع en_s3_e119 (The meeting is on …)",
+  "en_s4_e194": "مكرر مع en_s4_e124 (If … misses the bus … will take a taxi)",
+  "en_s5_e191": "مكرر مع en_s5_e112 (could not enter because I had forgotten my key)",
+  "en_s6_e191": "مكرر مع en_s6_e031 (By … will have been working … for five years)",
+  "en_s7_e191": "مكرر مع en_s7_e092 (Exacerbate)",
+  "en_s7_e193": "مكرر مع en_s7_e095 (Paradox)",
+  "en_s3_e198": "مكرر مع en_s3_e069 (bought an umbrella)",
+  "en_s4_e196": "مكرر مع en_s4_e166 (have seen this film before)",
+  "en_s5_e200": "مكرر مع EN-0249 (The … who lives next door)",
+  "en_s6_e198": "مكرر مع en_s6_e032 (Rarely/Never have I seen such a beautiful …)",
+  "en_s6_e200": "مكرر مع en_s5_e094 (avoided talking about the disagreement)",
+  "en_s7_e198": "مكرر مع en_s7_e142 (Empirical)",
+  "en_s1_e202": "مكرر مع en_s1_e083 (body part to hear: Ears)",
+  "en_s2_e204": "مكرر مع en_s2_e160 (long 'e' sound: Green)",
+  "en_s4_e203": "مكرر مع en_s4_e095 (must not use your phone during the examination)",
+  "en_s5_e202": "مكرر مع EN-0358 (The bridge was repaired last year)",
+  "en_s5_e205": "مكرر مع en_s5_e075 (The restaurant where we had dinner)",
+  "en_s1_e207": "مكرر مع en_s1_e116 (black and white stripes: Zebra)",
+  "en_s1_e208": "مكرر مع en_s1_e141 (open a locked door: Key)",
+  "en_s3_e208": "مكرر مع en_s3_e132 (met my friend at the … yesterday)",
+  "en_s3_e209": "مكرر مع EN-0176 (When is your birthday?)",
+  "en_s3_e210": "مكرر مع EN-0434 (The school is between the bank and …)",
+  "en_s4_e209": "مكرر مع EN-0231 (If it rains, we will stay at home)",
+  "en_s5_e207": "مكرر مع en_s6_e013 (The new … will be built next year)",
+  "en_s7_e206": "مكرر مع en_s7_e087 (Mitigate)",
+  "en_s7_e208": "مكرر مع en_s7_e171 (Inference)",
+  "en_s1_e212": "مكرر مع en_s1_e126 (king of the jungle: Lion)",
+  "en_s4_e212": "مكرر مع en_s4_e093 (This is the … in the …: superlative)",
+  "en_s4_e213": "مكرر مع en_s4_e135 (must not bring food into the laboratory)",
+  "en_s1_e217": "مكرر مع en_s1_e127 (strawberry: Red)",
+  "en_s1_e219": "مكرر مع EN-0184 (body part to smell: Nose)",
+  "en_s1_e220": "مكرر مع en_s1_e141 (unlock a door: Key)",
+  "en_s3_e217": "مكرر مع en_s3_e166 (My … goes to school every …)",
+  "en_s5_e216": "مكرر مع en_s4_e141 (have read this book twice)",
+  "en_s6_e217": "مكرر مع en_s6_e111 (If … had taken the job … would be living in London now)",
+  "en_s7_e217": "مكرر مع en_s7_e100 (Substantiate)",
+  "en_s2_e225": "مكرر مع en_s2_e013 (begins with the /st/ blend: Stop)",
+  "en_s3_e225": "مكرر مع en_s3_e112 (wrote a letter to … friend last week)",
+  "en_s4_e221": "مكرر مع en_s4_e201 (have finished … homework already)",
+  "en_s5_e222": "مكرر مع en_s6_e091 (He said, 'I have finished.')",
+  "en_s5_e223": "مكرر مع en_s6_e012 (If they had left earlier … would have caught)",
+  "en_s6_e225": "مكرر مع en_s6_e114 (has not replied/answered … be busy)",
+  "en_s1_e226": "مكرر مع EN-0138 (You sleep on a bed)",
+  "en_s3_e228": "مكرر مع en_s4_e108 (A giraffe is taller than …)",
+  "en_s3_e229": "مكرر مع en_s4_e051 (went to the beach last …)",
+  "en_s4_e227": "مكرر مع en_s5_e088 (decided to buy a new computer)",
+  "en_s6_e229": "مكرر مع en_s7_e138 (The committee recommended that he revise the proposal)",
+  "en_s6_e230": "مكرر مع en_s7_e039 (The evidence was limited; therefore …)",
+  "en_s7_e200": "مكرر مع en_s7_e039 (The evidence was limited; therefore/consequently …)",
+  "en_s7_e227": "مكرر مع en_s7_e082 (Scrutinize)",
+  "en_s1_e233": "مكرر مع en_s1_e093 (in the sky at night: Stars)",
+  "en_s4_e232": "مكرر مع en_s6_e014 (must not park here)",
+  "en_s5_e231": "مكرر مع en_s6_e181 (By 2030, scientists will have developed)",
+  "en_s6_e232": "مكرر مع en_s7_e124 (If … had accepted the scholarship … would be studying)",
+  "en_s6_e233": "مكرر مع en_s7_e028 (The proposal, which was … yesterday, will be reviewed)",
+  "en_s1_e236": "مكرر مع en_s1_e073 (food made from potatoes)",
+  "en_s3_e238": "مكرر مع en_s3_e180 (starts at nine o'clock)",
+  "en_s4_e238": "مكرر مع en_s4_e155 (see a dentist if your tooth hurts)",
+  "en_s4_e240": "مكرر مع EN-0319 (The … who won the race)",
+  "en_s6_e237": "مكرر مع en_s6_e031 (By next … will have been working … for … years)",
+  "en_s1_e242": "مكرر مع en_s1_e067 (food made from flour: Bread)",
+  "en_s2_e245": "مكرر مع en_s2_e189 (long 'o' sound: Rose)",
+  "en_s3_e242": "مكرر مع en_s4_e098 (left … keys on the table)",
+  "en_s4_e242": "مكرر مع en_s5_e159 (If you practise/study regularly, you will improve your English)",
+  "en_s5_e241": "مكرر مع en_s5_e181 (had been waiting for … before the bus arrived)",
+  "en_s5_e242": "مكرر مع en_s5_e133 (The final decision was made by … yesterday)",
+  "en_s5_e244": "مكرر مع en_s6_e096 (If … had followed/checked the map … would not have got lost)",
+  "en_s6_e245": "مكرر مع en_s7_e048 (Despite being …)",
+  "en_s7_e201": "مكرر مع en_s7_e181 (Undermine)",
+  "en_s7_e242": "مكرر مع en_s7_e181 (Undermine)",
+  "en_s1_e246": "مكرر مع en_s1_e168 (colour of leaves: Green)",
+  "en_s3_e247": "مكرر مع en_s3_e182 (bought a new dress last …)",
+  "en_s4_e246": "مكرر مع en_s5_e109 (If I had a garden, I would grow vegetables)",
+  "en_s1_e254": "مكرر مع en_s1_e128 (Ruler)",
+  "en_s3_e252": "مكرر مع en_s3_e102 (had dinner … yesterday)",
+  "en_s4_e251": "مكرر مع en_s5_e156 (She has written/sent three emails)",
+  "en_s4_e255": "مكرر مع en_s5_e205 (the restaurant where we had dinner)",
+  "en_s5_e255": "مكرر مع en_s5_e180 (The book that you … was fascinating)",
+  "en_s3_e176": "مكرر مع en_s3_e031 (… cleans his room every Saturday)",
+  "en_s3_e179": "مكرر مع en_s4_e046 (wrote a letter last night)",
+  "en_s5_e247": "مكرر مع en_s5_e209 (said, 'I can solve this problem.')",
+  "en_s5_e219": "مكرر مع en_s6_e039 (said, 'I am tired.')",
+  "en_s5_e238": "مكرر مع en_s5_e184 (said, 'I will call you …')",
+  "en_s6_e208": "مكرر مع en_s7_e086 (Only after the meeting did … the truth)",
+  "en_s6_e224": "مكرر مع en_s7_e086 (Only after the meeting did …)",
+  "en_s6_e236": "مكرر مع en_s7_e116 (Seldom … such dedication)",
+  "en_s7_e237": "مكرر مع en_s7_e147 (to make an idea or statement clearer (التعريف نفسه بجواب آخر Elucidate، فيتعارض الجوابان))",
+  "en_s7_e236": "مكرر مع en_s7_e064 (plausible)",
+  "en_s1_e182": "مكرر مع en_s1_e054 (in the sky during the day: The sun)",
+  "en_s1_e238": "مكرر مع en_s1_e023 (gives us light during the day: Sun)",
+  "en_s6_e231": "مكرر مع en_s7_e091 (Under no circumstances should you … confidential information)",
+  "en_s6_e178": "مكرر مع en_s7_e021 (Not only did she …, but she also …)",
+  "en_s6_e246": "مكرر مع en_s7_e121 (Only when the results were published did …)",
+  "en_s6_e203": "مكرر مع en_s7_e106 (Not until midnight did …)",
+  "en_s7_e202": "مكرر مع en_s7_e126 (No sooner had … than the audience …)",
+  "en_s7_e220": "مكرر مع en_s7_e154 (Were the evidence stronger …)",
+  "en_s1_e214": "مكرر مع en_s1_e115 (minutes in one hour)",
+  "en_s7_e222": "مكرر مع en_s7_e087 (to make something less severe (التعريف نفسه بجواب آخر Alleviate، فيتعارض الجوابان))",
+  "en_s7_e219": "مكرر مع en_s7_e171 (Inference)",
+  "en_s7_e235": "مكرر مع en_s7_e045 (It is essential that every applicant …؛ وفيه أيضًا «submits» صحيحة في الإنجليزية البريطانية)"
  }
 }
