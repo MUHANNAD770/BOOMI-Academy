@@ -89,6 +89,7 @@ for e in rows:
         if punct: fmt.append('علامة الاستفهام في آخر الجملة لا بطاقة مستقلة')
     else:
         q.update({'m': 'mc', 'o': fx.get('o', e['o']), 'a': fx.get('a', e['a'])})
+    if fx.get('alt'): q['alt'] = fx['alt']
     if fx.get('why'): L['fix'][e['id']] = fx['why']
     if fmt: L['fmt'][e['id']] = '، '.join(fmt)
     if e['id'] in FX['skip']:

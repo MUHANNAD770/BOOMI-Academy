@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   const SUBJ = {
-    ar: { file: 'data/ar-bank.json?v=9', name: 'أكاديمية العربية', sub: 'حروف • نحو • إملاء • بلاغة', ic: 'ض', cls: 'ar', l: 'ar' },
-    en: { file: 'data/en-bank.json?v=11', name: 'أكاديمية الإنجليزية', sub: 'Letters • Phonics • Words • Grammar', ic: 'ABC', cls: 'en', l: 'en' }
+    ar: { file: 'data/ar-bank.json?v=10', name: 'أكاديمية العربية', sub: 'حروف • نحو • إملاء • بلاغة', ic: 'ض', cls: 'ar', l: 'ar' },
+    en: { file: 'data/en-bank.json?v=12', name: 'أكاديمية الإنجليزية', sub: 'Letters • Phonics • Words • Grammar', ic: 'ABC', cls: 'en', l: 'en' }
   };
   const DATA = {}, LOAD = {}, IDX = {};
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -501,7 +501,7 @@
     }
     if (q.m === 'order') {
       const got = [...document.querySelectorAll('#bq-line .bq-tile')].map(b => q.o0[+b.dataset.k].toLowerCase()), want = q.seq.map(k => q.o0[k].toLowerCase());
-      const ok = got.join('|') === want.join('|');
+      const ok = got.join('|') === want.join('|') || (q.alt || []).some(a => canon(a) === canon(got.join(' ')));
       document.getElementById('bq-line').classList.add(ok ? 'ok' : 'no');
       document.querySelectorAll('.bq-tile,#bq-chk').forEach(x => { x.disabled = true; });
       return result(ok, '', 0, got.join(' '));
