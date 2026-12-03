@@ -1,0 +1,1122 @@
+{
+ "title": "خريطة الصفوف ١–١٢ — Boomi Academy",
+ "version": 1,
+ "status": "draft: لم تُربط بالواجهة بعد",
+ "cycles": {
+  "c1": "التعليم الأساسي — الحلقة الأولى (١–٤)",
+  "c2": "التعليم الأساسي — الحلقة الثانية (٥–١٠)",
+  "post": "التعليم ما بعد الأساسي (١١–١٢)"
+ },
+ "rules": [
+  "لا تُحذف معرّفات الدروس الحالية ولا تقدّم الطالب المخزّن بها",
+  "الفيزياء والكيمياء والأحياء مواد مستقلة في ١١–١٢ فقط ما لم يُثبت المنهج غير ذلك",
+  "محتوى كل صف يُبنى من كتبه بالترتيب الأصلي ولا يُخلط بغيره",
+  "قائمة المواد لكل صف مبدئية وتُؤكَّد من كتب الوزارة"
+ ],
+ "pre_grade1": {
+  "note": "محتوى ما قبل التأسيس (٣–٤ سنوات) الحالي لا يُحذف: يبقى «تهيئة» اختيارية قبل الصف الأول بعد موافقة المالك",
+  "status": "awaiting_owner"
+ },
+ "grades": [
+  {
+   "id": "g01",
+   "n": 1,
+   "name": "الصف الأول",
+   "cycle": "c1",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [
+      {
+       "file": "ict-g01-cls1-4-guide-arabic-for-parent.pdf",
+       "type": "دليل ولي الأمر (1–4)",
+       "grades": "1-4"
+      }
+     ],
+     "existing": [
+      {
+       "ref": "ar-bank stage 1",
+       "note": "الصف الأول والثاني",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [
+      {
+       "file": "ict-g01-cls1-activity-book-a1.pdf",
+       "type": "Activity Book 1A",
+       "grades": "1"
+      },
+      {
+       "file": "ict-g01-cls1-activitybook-1b.pdf",
+       "type": "Activity Book 1B",
+       "grades": "1"
+      },
+      {
+       "file": "ict-g01-cls1-1b-ss.pdf",
+       "type": "Sound & Spell 1B",
+       "grades": "1"
+      }
+     ],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [
+      {
+       "file": "ict-g01-cls1-4-guide-math-for-parent.pdf",
+       "type": "دليل ولي الأمر (1–4)",
+       "grades": "1-4"
+      }
+     ],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "name": "العلوم",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g02",
+   "n": 2,
+   "name": "الصف الثاني",
+   "cycle": "c1",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 1",
+       "note": "الصف الأول والثاني",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "name": "العلوم",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g03",
+   "n": 3,
+   "name": "الصف الثالث",
+   "cycle": "c1",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 2",
+       "note": "الصف الثالث والرابع",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "name": "العلوم",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g04",
+   "n": 4,
+   "name": "الصف الرابع",
+   "cycle": "c1",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 2",
+       "note": "الصف الثالث والرابع",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "name": "العلوم",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g05",
+   "n": 5,
+   "name": "الصف الخامس",
+   "cycle": "c2",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 3",
+       "note": "الصف الخامس والسادس",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "name": "العلوم",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g06",
+   "n": 6,
+   "name": "الصف السادس",
+   "cycle": "c2",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 3",
+       "note": "الصف الخامس والسادس",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "name": "العلوم",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g07",
+   "n": 7,
+   "name": "الصف السابع",
+   "cycle": "c2",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 4",
+       "note": "الصف السابع إلى التاسع",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "name": "العلوم",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g08",
+   "n": 8,
+   "name": "الصف الثامن",
+   "cycle": "c2",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 4",
+       "note": "الصف السابع إلى التاسع",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "name": "العلوم",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g09",
+   "n": 9,
+   "name": "الصف التاسع",
+   "cycle": "c2",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 4",
+       "note": "الصف السابع إلى التاسع",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "name": "العلوم",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g10",
+   "n": 10,
+   "name": "الصف العاشر",
+   "cycle": "c2",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 5",
+       "note": "الصف العاشر إلى الثاني عشر",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "science",
+     "name": "العلوم",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g11",
+   "n": 11,
+   "name": "الصف الحادي عشر",
+   "cycle": "post",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 5",
+       "note": "الصف العاشر إلى الثاني عشر",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "physics",
+     "name": "الفيزياء",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "chemistry",
+     "name": "الكيمياء",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "biology",
+     "name": "الأحياء",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  },
+  {
+   "id": "g12",
+   "n": 12,
+   "name": "الصف الثاني عشر",
+   "cycle": "post",
+   "subjects": [
+    {
+     "id": "islamic",
+     "name": "التربية الإسلامية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "arabic",
+     "name": "اللغة العربية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "ar-bank stage 5",
+       "note": "الصف العاشر إلى الثاني عشر",
+       "review": "pending"
+      },
+      {
+       "ref": "grammar encyclopedia",
+       "note": "حسب حقل grades لكل درس",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "english",
+     "name": "اللغة الإنجليزية",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "math",
+     "name": "الرياضيات",
+     "status": "partial",
+     "sources": [],
+     "existing": [
+      {
+       "ref": "age-based stages",
+       "note": "يُربط درسًا درسًا بعد المراجعة",
+       "review": "pending"
+      }
+     ]
+    },
+    {
+     "id": "physics",
+     "name": "الفيزياء",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "chemistry",
+     "name": "الكيمياء",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "biology",
+     "name": "الأحياء",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "social",
+     "name": "الدراسات الاجتماعية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "life_skills",
+     "name": "المهارات الحياتية",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    },
+    {
+     "id": "ict",
+     "name": "تقنية المعلومات",
+     "status": "empty",
+     "sources": [],
+     "existing": []
+    }
+   ]
+  }
+ ]
+}
