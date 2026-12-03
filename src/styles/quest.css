@@ -445,3 +445,60 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 .ltr-hint{font-size:1.6rem;margin-inline-start:6px}
 .ltr-end{text-align:center}
 .ltr-form.on{border-color:#ff9a6b;background:#fff3ea}
+/* الصفوف الدراسية (src/grades/grades.js) */
+.gr .gr-cyc{margin:22px 4px 8px;font-size:1.1rem;color:var(--ink)}
+.gr .gr-num{display:grid;place-items:center;width:100%;height:100%;font:900 2.4rem/1 Arial,sans-serif;color:#5b3a12;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.gr .gr-emo{font-size:2.2rem;line-height:1;display:inline-block}
+.gr .gr-bar,.gr .gr-qbar{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.gr .gr-bar i,.gr .gr-qbar i{display:block;height:100%;background:linear-gradient(90deg,#2fb36b,#7bd88f);border-radius:9px}
+.gr .gr-unit{background:var(--card);border:2px solid var(--line);border-radius:20px;margin:10px 0;padding:8px 10px}
+.gr .gr-unit summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none}
+.gr .gr-unit summary img,.gr .gr-lhead img,.gr .gr-box h3 img,.gr .gr-act img{width:44px;height:44px}
+.gr .gr-unit summary span{display:flex;flex-direction:column}
+.gr .gr-unit summary small{color:var(--mut,#777)}
+.gr .gr-ask{margin:8px 4px;font-weight:700}.gr .gr-ask img{width:24px;height:24px;vertical-align:middle}
+.gr .gr-src{font-size:.85rem;opacity:.75;text-align:center;margin:14px 0}
+.gr .gr-lhead{display:flex;gap:12px;align-items:center;margin:8px 0}
+.gr .gr-lhead img{width:64px;height:64px}.gr .gr-lhead h2{margin:2px 0}
+.gr .gr-box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px;margin:12px 0}
+.gr .gr-box h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1.1rem}
+.gr .gr-read{background:#fffaf0}.gr .gr-learn{background:#f3fbff}.gr .gr-unitbox{background:#f6fff4}
+.gr .gr-par{font-size:1.25rem;line-height:2;cursor:pointer;margin:6px 0}
+.gr .gr-spk{font-size:.9rem;opacity:.6}
+.gr .gr-learn li{font-size:1.15rem;line-height:1.9;cursor:pointer}
+.gr .gr-tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.gr .gr-tri>div{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;background:#fff;border-radius:14px;padding:8px}
+.gr .gr-tri b{width:100%}.gr .gr-tri span{background:#eef6ff;border-radius:10px;padding:3px 8px;font-size:.92rem}
+.gr .gr-actlist{display:grid;gap:8px}
+.gr .gr-act{display:flex;gap:10px;align-items:center;text-align:start;padding:10px 12px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font:inherit}
+.gr .gr-act span{display:flex;flex-direction:column;flex:1}.gr .gr-act small{opacity:.7}
+.gr .gr-act i{font-style:normal;color:#2fb36b;font-weight:900;font-size:1.3rem}
+.gr .gr-go{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;margin:16px 0}.gr .gr-go img{width:32px;height:32px}
+.gr .gr-at{margin:4px 0 10px}
+.gr .gr-q{font-size:1.35rem;line-height:1.9;cursor:pointer}
+.gr .gr-opts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.gr .gr-opts .ltr-opt{font:700 1.2rem/1.6 inherit;padding:12px 10px}
+.gr .gr-opts.gr-col{grid-template-columns:1fr}
+.gr .gr-why{font-size:1.1rem;line-height:1.8;min-height:1.5em}
+.gr .gr-idcard label{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-weight:700}
+.gr .gr-idcard input{font:inherit;padding:10px 12px;border-radius:12px;border:2px solid var(--line)}
+.gr .gr-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin:12px 0}
+.gr .gr-pk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:18px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;font:inherit}
+.gr .gr-pk span{font-size:2.4rem}.gr .gr-pk.on{border-color:#2fb36b;background:#e6f8ee}
+.gr .gr-pal{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.gr .gr-pal button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--line);cursor:pointer}
+.gr .gr-pal .gr-er{background:#fff;font-size:1.2rem}
+.gr #gr-cv{width:100%;max-width:600px;aspect-ratio:600/420;border-radius:18px;border:3px dashed var(--line);background:#fff;display:block;margin:0 auto}
+.gr .gr-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.gr .gr-breath{text-align:center;margin:18px 0}
+.gr .gr-ball{width:140px;height:140px;margin:10px auto;border-radius:50%;display:grid;place-items:center;font:900 3rem/1 Arial,sans-serif;color:#fff;background:radial-gradient(circle at 35% 35%,#8fd3ff,#2f8be0);transition:transform 1.6s ease}
+.gr .gr-ball.b1{transform:scale(1.25)}
+.gr .gr-breath p{font-size:1.25rem}
+.gr .gr-slot{min-height:60px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;border:2px dashed var(--line);border-radius:16px;padding:8px;margin:10px 0;font-size:1.8rem;font-weight:800}
+.gr .gr-slot em{font-size:.95rem;font-weight:400;opacity:.6}
+.gr .gr-slot span{background:#fff3ea;border-radius:10px;padding:2px 10px}
+.gr .gr-tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.gr .gr-tiles button{min-width:56px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font:800 1.7rem/1.2 inherit;cursor:pointer}
+.gr .gr-tiles.w button,.gr .gr-slot.w{font-size:1.3rem}
+.gr .gr-tiles button:disabled{opacity:.3}
+:root[data-theme="dark"] .gr .gr-read,:root[data-theme="dark"] .gr .gr-learn,:root[data-theme="dark"] .gr .gr-unitbox,:root[data-theme="dark"] .gr .gr-tri>div,:root[data-theme="dark"] .gr .gr-act,:root[data-theme="dark"] .gr .gr-pk,:root[data-theme="dark"] .gr .gr-tiles button{background:var(--card)}
