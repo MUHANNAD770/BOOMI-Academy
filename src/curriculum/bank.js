@@ -124,7 +124,7 @@
 
     const specs = sub === 'ar'
       ? [
-          { idx: 0, title: 'ما قبل التأسيس', meta: '٣–٤ سنوات · قبل المدرسة', core: coreOf(0, window.G && G.g1 ? [G.g1] : []), bank: bankSlice(0, 0), courses: courseEntries(['bi-colors-shapes']) },
+          { idx: 0, title: 'ما قبل التأسيس', meta: '٣–٤ سنوات · قبل المدرسة', lt: window.ArLetters ? ArLetters.ids() : [], core: coreOf(0, window.G && G.g1 ? [G.g1] : []), bank: bankSlice(0, 0), courses: courseEntries(['bi-colors-shapes']) },
           { idx: 1, title: (STAGES[1] && STAGES[1].n) || 'تعلم الحروف', meta: '٥–٦ سنوات · الصف الأول والثاني', core: coreOf(1), bank: bankSlice(1, 0), courses: courseEntries(['ar-letters', 'ar-worksheets']) },
           { idx: 2, title: (STAGES[2] && STAGES[2].n) || 'بداية القراءة والكتابة', meta: '٧–٨ سنوات · الصف الثالث والرابع', core: coreOf(2), bank: bankSlice(2, 0), courses: courseEntries(['ar-sounds', 'ar-reading']) },
           { idx: 3, title: (STAGES[3] && STAGES[3].n) || 'تطوير المهارات', meta: '٩–١٠ سنوات · الصف الخامس والسادس', core: coreOf(3), bank: bankSlice(3, 0), courses: courseEntries(['ar-grammar']) },
@@ -148,13 +148,15 @@
     let prevDone = true;
     return specs.map(sp => {
       const courseResCount = sp.courses.reduce((n, g) => n + g.rs.length, 0);
-      const total = sp.core.length + sp.bank.length + courseResCount;
-      const done = sp.core.filter(u => P.done && P.done[u.id]).length
+      const lt = sp.lt || []; /* منهج الحروف (letters.js): درس لكل حرف، يُحسب في المرحلة */
+      const total = lt.length + sp.core.length + sp.bank.length + courseResCount;
+      const done = lt.filter(k => P.done && P.done[k]).length + sp.core.filter(u => P.done && P.done[u.id]).length
         + sp.bank.filter(b => (bk[key(sub, b.si, b.li)] || {}).b >= MB).length
         + sp.courses.reduce((n, g) => n + g.rs.filter(r => cd[`${g.m.id}:${r.id}`]).length, 0);
       const pctDone = total ? Math.round((done / total) * 100) : 0;
 
       const items = [
+        ...(lt.length && window.ArLetters ? ArLetters.rows() : []),
         ...sp.core.map(coreBtn),
         ...sp.bank.map((b, k) => bankBtn(sub, b.si, b.li, b.l, bk, k > 0 && !(window.P && P.unlockAll) && !((bk[key(sub, sp.bank[k - 1].si, sp.bank[k - 1].li)] || {}).b >= MB) && !((bk[key(sub, b.si, b.li)] || {}).b != null)))
       ];
@@ -165,7 +167,8 @@
         else groupCourses.push(courseGroupBlock(g.m, g.rs, sub));
       });
       const open = !!(window.P && P.unlockAll) || sp.idx <= level || prevDone;
-      prevDone = total > 0 ? done >= total : prevDone;
+      const ltDone = lt.filter(k => P.done && P.done[k]).length; /* دروس الحروف إضافة: لا تُقفل المرحلة التالية على من أتقن المرحلة قبل إضافتها */
+      prevDone = total > 0 ? (done - ltDone) >= (total - lt.length) : prevDone;
       let bodyHtml = `<div class=list>${items.join('')}${inlineCourses.join('')}</div>${groupCourses.join('')}`;
       if (!open) /* مرحلة مقفلة: دروسها ظاهرة ومقفلة، وزر لاختبار المستوى */
         bodyHtml = `<div class=qx-lockbox><b>🔒 ${window.P && P.gender === 'female' ? 'هَذِهِ الْمَرْحَلَةُ مُقْفَلَةٌ' : 'هَذِهِ الْمَرْحَلَةُ مُقْفَلَةٌ'}</b><small>تُفْتَحُ بَعْدَ إِتْقَانِ الْمَرْحَلَةِ السَّابِقَةِ، أَوْ بِاجْتِيَازِ اخْتِبَارِ تَحْدِيدِ الْمُسْتَوَى.</small><button class=alt onclick="examHub('${sub}')">🎯 اِخْتِبَارُ تَحْدِيدِ الْمُسْتَوَى</button></div>`
