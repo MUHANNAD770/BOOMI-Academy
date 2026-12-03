@@ -99,6 +99,21 @@
        "type": "كتاب النشاط ١ – الفصل الدراسي الثاني",
        "grades": "1",
        "toc": "tools/grades/g01/math/activity-s2-toc.json"
+      },
+      {
+       "file": "ict-g01-cls1-math-tahia-p1.pdf",
+       "type": "كتاب التهيئة ١ – الفصل الدراسي الأول (ط١ ١٤٤٨هـ/٢٠٢٦م، ٩٢ صفحة)",
+       "grades": "1"
+      },
+      {
+       "file": "ict-g01-math-nashat-class1-p1.pdf",
+       "type": "كتاب النشاط ١ – الفصل الدراسي الأول (ط١ ١٤٤٨هـ/٢٠٢٦م، ٧٨ صفحة)",
+       "grades": "1"
+      },
+      {
+       "file": "ict-g01-cls1-mathstudent-s2.pdf",
+       "type": "كتاب التلميذ ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٦٧ صفحة)",
+       "grades": "1"
       }
      ],
      "existing": [
@@ -107,19 +122,37 @@
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
+     ],
+     "missing": [
+      "كتاب التلميذ – الفصل الدراسي الأول"
      ]
     },
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "sources-received",
+     "sources": [
+      {
+       "file": "ict-g01-cls1-scistudent-p2.pdf",
+       "type": "كتاب التلميذ ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٥١ صفحة)",
+       "grades": "1"
+      },
+      {
+       "file": "ict-g01-cls1-sciactiv-p2.pdf",
+       "type": "كتاب النشاط ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٧٧ صفحة)",
+       "grades": "1"
+      }
+     ],
+     "existing": [],
+     "missing": [
+      "كتاب التلميذ – الفصل الدراسي الأول",
+      "كتاب النشاط – الفصل الدراسي الأول"
+     ]
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "sources-received",
+     "status": "built",
      "sources": [
       {
        "file": "ict-g01-cls1-identity-citizenship-p1.pdf",
@@ -135,7 +168,8 @@
       }
      ],
      "existing": [],
-     "official_name_g01": "الهوية والمواطنة"
+     "official_name_g01": "الهوية والمواطنة",
+     "app": "src/grades/g01-identity.js"
     },
     {
      "id": "life_skills",
