@@ -6,7 +6,7 @@
    الصوت: صوت الجهاز فقط (speechSynthesis) عند ضغط الطالب زر الاستماع؛ لا ملفات صوتية خارجية. */
 (() => {
   'use strict';
-  const VER = 2, BASE = 'data/grammar/', PASS = 80;
+  const VER = 3, BASE = 'data/grammar/', PASS = 80;
   const $ = id => document.getElementById(id);
   const E = s => (window.esc ? esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
   const N = n => (window.D ? D(n) : String(n));
