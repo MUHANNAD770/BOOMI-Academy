@@ -119,9 +119,23 @@
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "sources-received",
+     "sources": [
+      {
+       "file": "ict-g01-cls1-identity-citizenship-p1.pdf",
+       "type": "الهوية والمواطنة – الفصل الدراسي الأول",
+       "grades": "1",
+       "toc": "tools/grades/g01/identity/toc.json"
+      },
+      {
+       "file": "ict-g01-cls1-hm-p2.pdf",
+       "type": "الهوية والمواطنة – الفصل الدراسي الثاني",
+       "grades": "1",
+       "toc": "tools/grades/g01/identity/toc.json"
+      }
+     ],
+     "existing": [],
+     "official_name_g01": "الهوية والمواطنة"
     },
     {
      "id": "life_skills",
