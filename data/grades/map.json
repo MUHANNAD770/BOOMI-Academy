@@ -93,6 +93,12 @@
        "file": "ict-g01-cls1-4-guide-math-for-parent.pdf",
        "type": "دليل ولي الأمر (1–4)",
        "grades": "1-4"
+      },
+      {
+       "file": "ict-g01-cls1-math-nashat-p2.pdf",
+       "type": "كتاب النشاط ١ – الفصل الدراسي الثاني",
+       "grades": "1",
+       "toc": "tools/grades/g01/math/activity-s2-toc.json"
       }
      ],
      "existing": [
@@ -128,7 +134,14 @@
      "id": "ict",
      "name": "تقنية المعلومات",
      "status": "empty",
-     "sources": [],
+     "sources": [
+      {
+       "file": "ict-g01-cls1-it-p1.pdf",
+       "type": "تقنية المعلومات – الجزء الأول",
+       "grades": "1",
+       "problem": "الملف المستلم صفحة واحدة فارغة؛ يلزم إعادة إرساله"
+      }
+     ],
      "existing": []
     }
    ]
