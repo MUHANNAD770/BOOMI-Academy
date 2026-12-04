@@ -208,24 +208,31 @@
     {
      "id": "science",
      "name": "العلوم",
-     "status": "sources-received",
+     "status": "built",
      "sources": [
       {
        "file": "ict-g01-cls1-scistudent-p2.pdf",
-       "type": "كتاب التلميذ ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٥١ صفحة)",
-       "grades": "1"
+       "type": "كتاب التلميذ ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٥١ صفحة) — معرّفات g01-sc-b-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/science/notes-s1-s2.md"
       },
       {
        "file": "ict-g01-cls1-sciactiv-p2.pdf",
-       "type": "كتاب النشاط ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٧٧ صفحة)",
+       "type": "كتاب النشاط ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٧٧ صفحة) — غير مستخدم (تمارين ورقية)",
        "grades": "1"
+      },
+      {
+       "file": "ict-g01-science-nashat-class1-p1.pdf",
+       "type": "كتاب النشاط ١ – الفصل الدراسي الأول (98 صفحة PDF؛ داخل ict-g01-cls1-activitybook-1b.zip) — معرّفات g01-sc-a-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/science/notes-s1-s2.md"
       }
      ],
      "existing": [],
      "missing": [
-      "كتاب التلميذ – الفصل الدراسي الأول",
-      "كتاب النشاط – الفصل الدراسي الأول"
-     ]
+      "كتاب التلميذ – الفصل الدراسي الأول (دروس الفصل الأول مبنية من كتاب النشاط)"
+     ],
+     "app": "src/grades/g01-science.js"
     },
     {
      "id": "social",
