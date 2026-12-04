@@ -725,9 +725,43 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "صف 4/5/ict-g04-cls4-s1p1-dinihyati.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الأول ج١: الوحدتان ١–٢"
+      },
+      {
+       "file": "صف 4/5/ict-g04-cls4-s1p2-dinihyati.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الأول ج٢: الوحدتان ٣–٤"
+      },
+      {
+       "file": "صف 4/5/ict-g04-cls4-islamic-s2p1.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الثاني ج١: الوحدتان ٥–٦"
+      },
+      {
+       "file": "صف 4/5/ict-g04-cls4-islamic-s2p2.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الثاني ج٢: الوحدتان ٧–٨"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g04-islamic.js"
     },
     {
      "id": "arabic",
