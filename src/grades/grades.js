@@ -31,11 +31,11 @@
     social: ['الدِّرَاسَاتُ الِاجْتِمَاعِيَّةُ', '1f30d'], life_skills: ['الْمَهَارَاتُ الْحَيَاتِيَّةُ', '1f9e9'], ict: ['تَقْنِيَةُ الْمَعْلُومَاتِ', '1f4bb'],
     physics: ['الْفِيزِيَاءُ', '1f9f2'], chemistry: ['الْكِيمْيَاءُ', '2697'], biology: ['الْأَحْيَاءُ', '1f9ec']
   };
-  /* مواد كل صف: «الهوية والمواطنة» هو اسم مادة الدراسات الاجتماعية في كتب الصفين الأول والثاني */
+  /* مواد كل صف: «الهوية والمواطنة» هو اسم مادة الدراسات الاجتماعية في كتب الصفوف الأول إلى الثالث */
   const subjectsOf = g => {
     const base = ['islamic', 'arabic', 'english', 'math'];
     const mid = g >= 11 ? ['physics', 'chemistry', 'biology'] : ['science'];
-    return [...base, ...mid, g <= 2 ? 'identity' : 'social', 'life_skills', 'ict'];
+    return [...base, ...mid, g <= 3 ? 'identity' : 'social', 'life_skills', 'ict'];
   };
   const key = (g, s) => 'g' + String(g).padStart(2, '0') + '/' + s;
   const data = k => (window.GradeData || {})[k];
