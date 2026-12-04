@@ -844,9 +844,23 @@
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "صف 4/3/ict-g04-science-talmith-class-4-p1.pdf",
+       "type": "كتاب التلميذ – العلوم، الفصل الأول (الوحدات ١–٣)",
+       "grades": "4",
+       "notes": "tools/grades/g04/science/notes.md"
+      },
+      {
+       "file": "صف 4/1/ict-g04-cls4-scistudent-p2.pdf",
+       "type": "كتاب التلميذ – العلوم، الفصل الثاني (الوحدتان ٤–٥)",
+       "grades": "4",
+       "notes": "tools/grades/g04/science/notes.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g04-science.js"
     },
     {
      "id": "social",
