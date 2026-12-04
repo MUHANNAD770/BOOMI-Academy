@@ -766,8 +766,41 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      {
+       "file": "صف 4/4/ict-g04-cls4-arabic-s1p1.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الأول ج١ (a): المحور الأول «في ربوع وطني»"
+      },
+      {
+       "file": "صف 4/4/ict-g04-cls4-arabic-s1p2.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الأول ج٢ (b): المحور الثاني «قصص وعبر»"
+      },
+      {
+       "file": "صف 4/4/ict-g04-cls4-arabic-s2p1.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الثاني ج١ (c): المحور الثالث «آفاق علمية»"
+      },
+      {
+       "file": "صف 4/4/ict-g04-cls4-arabic-s2p2.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الثاني ج٢ (d): المحور الرابع «لعب وترفيه»"
+      }
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 2",
@@ -779,7 +812,8 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g04-arabic.js"
     },
     {
      "id": "english",
