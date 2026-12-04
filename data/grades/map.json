@@ -160,7 +160,7 @@
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
+     "status": "built",
      "sources": [
       {
        "file": "ict-g01-cls1-4-guide-math-for-parent.pdf",
@@ -185,8 +185,15 @@
       },
       {
        "file": "ict-g01-cls1-mathstudent-s2.pdf",
-       "type": "كتاب التلميذ ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٦٧ صفحة)",
-       "grades": "1"
+       "type": "كتاب التلميذ ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٦٧ صفحة) — معرّفات g01-ma-b-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/math/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g01-math-telmith-class1-p1.pdf",
+       "type": "كتاب التلميذ ١ – الفصل الدراسي الأول (62 صفحة PDF؛ داخل ict-g01-cls1-activitybook-1b.zip) — معرّفات g01-ma-a-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/math/notes-s1-s2.md"
       }
      ],
      "existing": [
@@ -196,9 +203,7 @@
        "review": "pending"
       }
      ],
-     "missing": [
-      "كتاب التلميذ – الفصل الدراسي الأول"
-     ]
+     "app": "src/grades/g01-math.js"
     },
     {
      "id": "science",
