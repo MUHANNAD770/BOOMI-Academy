@@ -449,8 +449,32 @@
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
+     "status": "built",
+     "app": "src/grades/g02-science.js",
+     "sources": [
+      {
+       "file": "ict-g02-science-talmith-class2-p1.pdf",
+       "type": "كتاب التلميذ – الفصل الأول (الوحدات 1–3)",
+       "grades": "2",
+       "notes": "tools/grades/g02/science/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g02-cls2-scistudent-p2.pdf",
+       "type": "كتاب التلميذ – الفصل الثاني (الوحدات 4–6)",
+       "grades": "2",
+       "notes": "tools/grades/g02/science/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g02-science-nashat-class2-p1.pdf",
+       "type": "كتاب النشاط – الفصل الأول",
+       "grades": "2"
+      },
+      {
+       "file": "ict-g02-cls2-sciactiv-p2.pdf",
+       "type": "كتاب النشاط – الفصل الثاني",
+       "grades": "2"
+      }
+     ],
      "existing": []
     },
     {
