@@ -288,9 +288,35 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g02-dini-hiati-cls2-p1-f1.pdf",
+       "type": "ديني حياتي ٢ – الفصل الأول، الجزء الأول (الوحدتان ١–٢)",
+       "grades": "2",
+       "notes": "tools/grades/g02/islamic/notes-s1-f1.md"
+      },
+      {
+       "file": "ict-g02-dini-hiati-cls2-p1-f2.pdf",
+       "type": "ديني حياتي ٢ – الفصل الأول، الجزء الثاني (الوحدتان ٣–٤)",
+       "grades": "2",
+       "notes": "tools/grades/g02/islamic/notes-s1-f2.md"
+      },
+      {
+       "file": "ict-g02-cls2-p2-islamic-dinihiatif1.pdf",
+       "type": "ديني حياتي ٢ – الفصل الثاني، الجزء الأول (الوحدتان ٥–٦ في التطبيق)",
+       "grades": "2",
+       "notes": "tools/grades/g02/islamic/notes-s2-f1.md"
+      },
+      {
+       "file": "ict-g02-cls2-islamic-s2p2.pdf",
+       "type": "ديني حياتي ٢ – الفصل الثاني، الجزء الثاني (الوحدتان ٧–٨ في التطبيق)",
+       "grades": "2",
+       "notes": "tools/grades/g02/islamic/notes-s2-f2.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g02-islamic.js"
     },
     {
      "id": "arabic",
