@@ -660,9 +660,23 @@
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g03-science-talmith-class3-p1.pdf",
+       "type": "كتاب التلميذ – العلوم، الفصل الأول (الوحدات ١–٣)",
+       "grades": "3",
+       "notes": "tools/grades/g03/science/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g03-cls3-scistudent-p2.pdf",
+       "type": "كتاب التلميذ – العلوم، الفصل الثاني (الوحدات ٤–٦)",
+       "grades": "3",
+       "notes": "tools/grades/g03/science/notes-s1-s2.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g03-science.js"
     },
     {
      "id": "social",
