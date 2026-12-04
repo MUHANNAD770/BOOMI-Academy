@@ -61,14 +61,40 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
+     "status": "built-partial",
+     "official_name_g01": "أحب لغتي",
      "sources": [
+      {
+       "file": "ict-g01-cls1-arabic-f1p1.pdf",
+       "type": "أحب لغتي ١ – الفصل الأول، الجزء الأول (التهيئة + ب ل م ر + د س ك ن) — معرّفات g01-ar-a-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/arabic/notes-s1-p1.md"
+      },
+      {
+       "file": "ict-g01-cls1-arabic-f2p1.pdf",
+       "type": "أحب لغتي ١ – الفصل الثاني، الجزء الأول (خ ث ذ ص + هـ غ ض ي) — معرّفات g01-ar-c-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/arabic/notes-s2-p1.md"
+      },
+      {
+       "file": "ict-g01-cls1-arabic-f2p2.pdf",
+       "type": "أحب لغتي ١ – الفصل الثاني، الجزء الثاني (هواياتي + حكاياتي العجيبة) — معرّفات g01-ar-d-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/arabic/notes-s2-p2.md"
+      },
       {
        "file": "ict-g01-cls1-4-guide-arabic-for-parent.pdf",
        "type": "دليل ولي الأمر (1–4)",
        "grades": "1-4"
       }
      ],
+     "missing": [
+      {
+       "file": "ict-g01-cls1-arabic-f1p2.pdf (متوقع)",
+       "type": "أحب لغتي ١ – الفصل الأول، الجزء الثاني — غير موجود في مجلد المناهج؛ الرمز b محجوز لمعرّفاته (g01-ar-b-*)"
+      }
+     ],
+     "app": "src/grades/g01-arabic.js",
      "existing": [
       {
        "ref": "ar-bank stage 1",
