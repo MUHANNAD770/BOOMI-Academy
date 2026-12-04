@@ -111,8 +111,26 @@
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
+     "status": "built",
+     "official_name_g01": "Team Together Oman 1",
      "sources": [
+      {
+       "file": "ict-g01-cls1-class-book-1a.pdf",
+       "type": "Class Book 1A (Welcome + Units 1–4 + Learning Clubs 1–2) — معرّفات g01-en-a-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/english/notes-1a-1b.md"
+      },
+      {
+       "file": "ict-g01-cls1-classbook-1b.pdf",
+       "type": "Class Book 1B (Units 5–8 + Learning Clubs 3–4) — معرّفات g01-en-b-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/english/notes-1a-1b.md"
+      },
+      {
+       "file": "ict-g01-cls1-sounds-and-spelling-book-a1.pdf",
+       "type": "Sounds and Spelling 1A (s a t p n · i m h c r · o g b · d l v)",
+       "grades": "1"
+      },
       {
        "file": "ict-g01-cls1-activity-book-a1.pdf",
        "type": "Activity Book 1A",
@@ -120,15 +138,17 @@
       },
       {
        "file": "ict-g01-cls1-activitybook-1b.pdf",
-       "type": "Activity Book 1B",
-       "grades": "1"
-      },
-      {
-       "file": "ict-g01-cls1-1b-ss.pdf",
-       "type": "Sound & Spell 1B",
+       "type": "Activity Book 1B (في ملف zip، لم يُستخدم)",
        "grades": "1"
       }
      ],
+     "missing": [
+      {
+       "file": "ict-g01-cls1-1b-ss.pdf",
+       "type": "Sound & Spell 1B — غير موجود في مجلد المناهج؛ لذلك لا دروس أصوات للوحدات ٥–٨"
+      }
+     ],
+     "app": "src/grades/g01-english.js",
      "existing": [
       {
        "ref": "age-based stages",
