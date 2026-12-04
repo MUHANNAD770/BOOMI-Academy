@@ -851,9 +851,24 @@
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "صف 4/1/ict-g04-cls4-identity-citizenship-p1.pdf",
+       "type": "الهوية والمواطنة – الفصل الدراسي الأول (الوحدات 1–3)",
+       "grades": "4",
+       "notes": "tools/grades/g04/identity/notes.md"
+      },
+      {
+       "file": "صف 4/1/ict-g04-cls4-hm-p2.pdf",
+       "type": "الهوية والمواطنة – الفصل الدراسي الثاني (الوحدات 4–5)",
+       "grades": "4",
+       "notes": "tools/grades/g04/identity/notes.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g04-identity.js",
+     "official_name_g04": "الهوية والمواطنة"
     },
     {
      "id": "life_skills",
