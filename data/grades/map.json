@@ -552,8 +552,33 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g03-cls3-arabic-s1p1.pdf",
+       "type": "أحب لغتي ٣ – الفصل الأول، الجزء الأول (محور: الحياة من حولي)",
+       "grades": "3",
+       "notes": "tools/grades/g03/arabic/notes-s1-p1.md"
+      },
+      {
+       "file": "ict-g03-cls3-arabic-s1p2.pdf",
+       "type": "أحب لغتي ٣ – الفصل الأول، الجزء الثاني (محور: علوم واكتشافات)",
+       "grades": "3",
+       "notes": "tools/grades/g03/arabic/notes-s1-p2.md"
+      },
+      {
+       "file": "ict-g03-cls3-arabic-s2p1.pdf",
+       "type": "أحب لغتي ٣ – الفصل الثاني، الجزء الأول (محور: ألوان من بيئتي)",
+       "grades": "3",
+       "notes": "tools/grades/g03/arabic/notes-s2-p1.md"
+      },
+      {
+       "file": "ict-g03-cls3-arabic-s2p2.pdf",
+       "type": "أحب لغتي ٣ – الفصل الثاني، الجزء الثاني (محور: طرائف ولطائف)",
+       "grades": "3",
+       "notes": "tools/grades/g03/arabic/notes-s2-p2.md"
+      }
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 2",
@@ -565,7 +590,8 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g03-arabic.js"
     },
     {
      "id": "english",
