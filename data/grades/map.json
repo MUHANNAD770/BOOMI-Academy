@@ -524,9 +524,30 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g03-cls3-dinihiati-p1-f1.pdf",
+       "type": "ديني حياتي ٣ – الفصل الأول، الجزء الأول (الوحدتان ١–٢)",
+       "grades": "3",
+       "notes": "tools/grades/g03/islamic/notes-s1-f1.md"
+      },
+      {
+       "file": "ict-g03-cls3-dinihiati-p1-f2.pdf",
+       "type": "ديني حياتي ٣ – الفصل الأول، الجزء الثاني (الوحدتان ٣–٤)",
+       "grades": "3",
+       "notes": "tools/grades/g03/islamic/notes-s1-f2.md"
+      },
+      {
+       "file": "ict-g03-cls3-s2-p2-islamic.pdf",
+       "type": "ديني حياتي ٣ – الفصل الثاني، الجزء الثاني (الوحدتان ٧–٨ في التطبيق)",
+       "grades": "3",
+       "notes": "tools/grades/g03/islamic/notes-s2-f2.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g03-islamic.js",
+     "missing": "ديني حياتي ٣ – الفصل الثاني، الجزء الأول غير موجود في مجلد المناهج؛ الوحدتان ٥–٦ والمعرّفات g03-is-25…36 محجوزة له"
     },
     {
      "id": "arabic",
