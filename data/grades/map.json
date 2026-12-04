@@ -321,8 +321,34 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "app": "src/grades/g02-arabic.js",
+     "sources": [
+      {
+       "file": "ict-g02-cls2-uhboolughati-p1-f1.pdf",
+       "type": "أحب لغتي ٢ – الفصل الأول، الجزء الأول (محور حياتي)",
+       "grades": "2",
+       "notes": "tools/grades/g02/arabic/notes-s1-p1.md"
+      },
+      {
+       "file": "ict-g02-cls2-uhboolughati-p1-f2.pdf",
+       "type": "أحب لغتي ٢ – الفصل الأول، الجزء الثاني (محور وطني)",
+       "grades": "2",
+       "notes": "tools/grades/g02/arabic/notes-s1-p2.md"
+      },
+      {
+       "file": "ict-g02-cls2-s2-p1-arabic.pdf",
+       "type": "أحب لغتي ٢ – الفصل الثاني، الجزء الأول (محور سلامتي)",
+       "grades": "2",
+       "notes": "tools/grades/g02/arabic/notes-s2-p1.md"
+      },
+      {
+       "file": "ict-g02-cls2-s2-p2-arabic.pdf",
+       "type": "أحب لغتي ٢ – الفصل الثاني، الجزء الثاني (محور أحلامي)",
+       "grades": "2",
+       "notes": "tools/grades/g02/arabic/notes-s2-p2.md"
+      }
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 1",
