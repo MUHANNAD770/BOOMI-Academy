@@ -412,8 +412,32 @@
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "app": "src/grades/g02-math.js",
+     "sources": [
+      {
+       "file": "ict-g02-math-telmith-class2-p1.pdf",
+       "type": "كتاب التلميذ – الفصل الأول (1أ، 1ب، 1ج، 2أ)",
+       "grades": "2",
+       "notes": "tools/grades/g02/math/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g02-cls2-mathstudent-p2.pdf",
+       "type": "كتاب التلميذ – الفصل الثاني (2ب، 2ج، 3أ، 3ب، 3ج)",
+       "grades": "2",
+       "notes": "tools/grades/g02/math/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g02-cls2-math-nashat-p1.pdf",
+       "type": "كتاب النشاط – الفصل الأول",
+       "grades": "2"
+      },
+      {
+       "file": "ict-g02-cls2-mathactiv-p2.pdf",
+       "type": "كتاب النشاط – الفصل الثاني",
+       "grades": "2"
+      }
+     ],
      "existing": [
       {
        "ref": "age-based stages",
