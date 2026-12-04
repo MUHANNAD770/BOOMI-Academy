@@ -596,15 +596,39 @@
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g03-cls3-3a-cb.pdf",
+       "type": "Class Book 3A (Welcome + الوحدات ١–٤ + Learning Club 1–2)",
+       "grades": "3",
+       "notes": "tools/grades/g03/english/notes-3a-3b.md"
+      },
+      {
+       "file": "ict-g03-cls3-3b-cb.pdf",
+       "type": "Class Book 3B (الوحدات ٥–٨ + Learning Club 3–4)",
+       "grades": "3",
+       "notes": "tools/grades/g03/english/notes-3a-3b.md"
+      },
+      {
+       "file": "ict-g03-cls3-3a-ab.pdf",
+       "type": "Activity Book 3A",
+       "grades": "3"
+      },
+      {
+       "file": "ict-g03-cls3-3b-ab.pdf",
+       "type": "Activity Book 3B",
+       "grades": "3"
+      }
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g03-english.js"
     },
     {
      "id": "math",
