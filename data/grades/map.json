@@ -365,8 +365,42 @@
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "app": "src/grades/g02-english.js",
+     "sources": [
+      {
+       "file": "ict-g02-cls2-class-book-2a.pdf",
+       "type": "Class Book 2A (الوحدات ١–٤ + Language boosters 1–2)",
+       "grades": "2",
+       "notes": "tools/grades/g02/english/notes-2a-2b.md"
+      },
+      {
+       "file": "ict-g02-cls2-class-book-2b.pdf",
+       "type": "Class Book 2B (الوحدات ٥–٨ + Language boosters 3–4) — صور بلا طبقة نص",
+       "grades": "2",
+       "notes": "tools/grades/g02/english/notes-2a-2b.md"
+      },
+      {
+       "file": "ict-g02-cls2-activity-book-2a.pdf",
+       "type": "Activity Book 2A",
+       "grades": "2"
+      },
+      {
+       "file": "ict-g02-cls2-activitybook-2b.pdf",
+       "type": "Activity Book 2B",
+       "grades": "2"
+      },
+      {
+       "file": "ict-g02-cls2-sounds-and-spelling-book-2a.pdf",
+       "type": "Sounds and Spelling 2A (ai oa ie a-e · or ng oo · ou oi ue i-e · ee er ar o-e)",
+       "grades": "2"
+      },
+      {
+       "file": "ict-g02-cls2-sounds-and-spelling-book-2b.pdf",
+       "type": "Sounds and Spelling 2B (ir ea · air igh · a-e ai ay oi oy · ou ow)",
+       "grades": "2"
+      }
+     ],
      "existing": [
       {
        "ref": "age-based stages",
