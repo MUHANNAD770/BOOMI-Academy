@@ -1,7 +1,7 @@
 /* sw.js — ذاكرة العمل دون اتصال (Offline Cache) لمنصة حروفي */
 'use strict';
 
-const CACHE = 'hurufi-app-v369';
+const CACHE = 'hurufi-app-v370';
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap';
 const FONTS = 'hurufi-fonts-v1';
 
@@ -152,6 +152,7 @@ const OFFLINE = ["./",
 "./src/grades/g08-arabic.js",
 "./src/grades/g08-english.js",
 "./src/grades/g08-islamic.js",
+"./src/grades/g08-math.js",
 "./src/grades/grades.js",
 "./src/parent/parent-panel.js",
 "./src/shared/anim.js",
