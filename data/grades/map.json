@@ -1082,15 +1082,21 @@
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 6/4/ict-g06-cls6-cb-6a.pdf",
+      "صف 6/3/ict-g06-cls6-activity-book-6a.pdf",
+      "صف 6/3/ict-g06-cls2b-cb.pdf",
+      "صف 6/3/ict-g06-cls6b-wb.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g06-english.js"
     },
     {
      "id": "math",
