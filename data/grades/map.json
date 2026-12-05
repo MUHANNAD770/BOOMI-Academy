@@ -1246,9 +1246,13 @@
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 7/3/ict-g07-cls7-social-studies-p1.pdf",
+      "صف 7/3/ict-g07-cls7-social-studies-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g07-social.js"
     },
     {
      "id": "life_skills",
