@@ -1233,9 +1233,15 @@
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 7/2/ict-g07-cls7-science-talib-p1.pdf",
+      "صف 7/3/ict-g07-cls7-science-nashat-p1.pdf",
+      "صف 7/1/ict-g07-cls7-p2-sciencestudent.pdf",
+      "صف 7/2/ict-g07-cls7-p2-scienceskills.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g07-science.js"
     },
     {
      "id": "social",
