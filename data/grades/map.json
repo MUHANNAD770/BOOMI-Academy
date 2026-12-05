@@ -1120,9 +1120,15 @@
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 6/2/ict-g06-cls6-scistudent-p1.pdf",
+      "صف 6/1/ict-g06-science-nashat-cls6-p1.pdf",
+      "صف 6/1/ict-g06-cls6-f2-science-studentbook.pdf",
+      "صف 6/1/ict-g06-cls6-f2-science-exbook.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g06-science.js"
     },
     {
      "id": "social",
