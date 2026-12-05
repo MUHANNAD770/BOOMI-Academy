@@ -1290,8 +1290,11 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 8/3/ict-g08-cls8-arabic-p1.pdf",
+      "صف 8/4/ict-g08-cls8-arabic-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 4",
@@ -1303,7 +1306,8 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g08-arabic.js"
     },
     {
      "id": "english",
