@@ -1199,15 +1199,19 @@
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 7/3/ict-g07-cls7-cb-7a.pdf",
+      "صف 7/4/ict-g07-cls7-sb-7a.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g07-english.js"
     },
     {
      "id": "math",
