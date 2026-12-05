@@ -920,9 +920,13 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 5/4/ict-g05-cls5-islamic-p1.pdf",
+      "صف 5/4/ict-g05-cls5-islamic-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g05-islamic.js"
     },
     {
      "id": "arabic",
