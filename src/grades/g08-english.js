@@ -92,7 +92,7 @@
       read: { t: 'Animals in danger', p: ['Climate change makes life hard for many animals. Hotter seas damage coral reefs, ice melts where polar bears hunt, and droughts make it difficult for desert animals to find food and water. Some animals become endangered.', 'In Oman, people protect the Arabian oryx, the Arabian tahr and green turtles. Students can help too: they can make an action plan, raise money, tell others and keep habitats clean. When we give advice, we say: I think you should…, Perhaps you ought to…, You could….'] },
       learn: ['endangered = there are very few left and they could disappear.', 'Giving advice: I think you should… · Perhaps you ought to… · You could… · Why don’t you…?', 'Silent letters: we don’t say some letters: climb, know, write, island, listen, hour.'],
       acts: [
-        { k: 'pick', t: 'Endangered animals of Oman and Arabia', items: [['🐢', 'green turtle'], ['🐐', 'Arabian tahr'], ['🦌', 'Arabian oryx'], ['🐆', 'Arabian leopard']] },
+        { k: 'pick', t: 'Endangered animals of Oman and Arabia', items: [['🐢', 'green turtle'], ['🐐', 'Arabian tahr'], ['🐐', 'Arabian oryx'], ['🐯', 'Arabian leopard']] },
         { k: 'match', t: 'Word → silent letter', pairs: [['climb', 'b'], ['know', 'k'], ['write', 'w'], ['island', 's'], ['listen', 't'], ['hour', 'h']] }
       ],
       quiz: [
@@ -140,7 +140,7 @@
       learn: ['Land: rock climbing · horse riding · go-karting · motor racing · mountain biking · sandboarding · caving · abseiling.', 'Water: diving · surfboarding · water skiing. Air: paragliding.', 'Use go + -ing for most sports: go caving, go diving, go paragliding.'],
       acts: [
         { k: 'match', t: 'Sport → where?', fixed: ['on land', 'in water', 'in the air'], pairs: [['caving', 'on land'], ['diving', 'in water'], ['paragliding', 'in the air'], ['sandboarding', 'on land'], ['water skiing', 'in water'], ['abseiling', 'on land']] },
-        { k: 'pick', t: 'Safety equipment for extreme sports', items: [['⛑️', 'a helmet'], ['🥽', 'goggles'], ['🦺', 'a life jacket'], ['🧤', 'gloves']] }
+        { k: 'pick', t: 'Safety equipment for extreme sports', items: [['👷', 'a helmet'], ['👀', 'goggles'], ['👷', 'a life jacket'], ['✋', 'gloves']] }
       ],
       quiz: [
         ['You go down a cliff on a rope. This is ___.', ['abseiling', 'diving', 'horse riding'], 'Vocabulary.'],
@@ -185,7 +185,7 @@
       learn: ['Would you rather + base verb + or + base verb? → I’d rather + base verb.', 'Suggestions: I think we should… · Let’s… · How about…?', 'Sentence stress in the past perfect: we stress the main verb: They’d already LEFT.'],
       acts: [
         { k: 'order', t: 'Make the question', items: [['رَتِّبْ', 'Would|you|rather|go|caving|or|diving?', 'Would you rather go caving or diving?']] },
-        { k: 'pick', t: 'Unusual sports for a PE poster', items: [['🏂', 'sandboarding'], ['🧗', 'climbing wall'], ['🤿', 'underwater hockey'], ['🏹', 'archery']] }
+        { k: 'pick', t: 'Unusual sports for a PE poster', items: [['⛄', 'sandboarding'], ['🏔️', 'climbing wall'], ['🏊', 'underwater hockey'], ['🎯', 'archery']] }
       ],
       quiz: [
         ['Would you rather go diving ___ surfing?', ['or', 'and', 'but'], 'Choice.'],
@@ -277,7 +277,7 @@
       learn: ['Making a complaint: I’m afraid I have a complaint about… · It doesn’t work / It’s broken / It’s the wrong size. · Could I have a refund? · Could I exchange it?', 'Be polite: use please, could, I’m afraid.', 'Strong and weak forms: in fast speech would becomes ’d and could /kəd/.'],
       acts: [
         { k: 'order', words: 1, t: 'Put the complaint in order', items: [['رَتِّبْ', 'Good morning|I’m afraid I have a complaint|This jacket is torn|Could I have a refund, please?|Thank you very much', 'Good morning I’m afraid I have a complaint This jacket is torn Could I have a refund, please? Thank you very much']] },
-        { k: 'pick', t: 'Things you can buy in Muttrah Souq', items: [['🪔', 'incense burners'], ['💍', 'silver jewellery'], ['🧣', 'fabrics'], ['🌿', 'frankincense']] }
+        { k: 'pick', t: 'Things you can buy in Muttrah Souq', items: [['🕯️', 'incense burners'], ['👑', 'silver jewellery'], ['🧥', 'fabrics'], ['🌿', 'frankincense']] }
       ],
       quiz: [
         ['Which is a polite complaint?', ['I’m afraid I have a complaint about this.', 'Give me my money now!', 'This shop is terrible.'], 'English in action.'],
