@@ -200,7 +200,7 @@
       ],
       acts: [
         { k: 'match', t: 'Sweet or savoury?', fixed: ['sweet', 'savoury'], pairs: [['cupcakes', 'sweet'], ['crisps', 'savoury'], ['milkshake', 'sweet'], ['noodles', 'savoury'], ['cheese sandwich', 'savoury']] },
-        { k: 'pick', t: 'What do you want for your picnic? · مَاذَا أَحْمِلُ لِلنُّزْهَةِ؟', items: [['🥪', 'sandwiches'], ['🍎', 'fruit'], ['🥗', 'salad'], ['🧁', 'cupcakes'], ['🍋', 'lemonade'], ['🥛', 'milkshake']] },
+        { k: 'pick', t: 'What do you want for your picnic? · مَاذَا أَحْمِلُ لِلنُّزْهَةِ؟', items: [['🍞', 'sandwiches'], ['🍎', 'fruit'], ['🥦', 'salad'], ['🧁', 'cupcakes'], ['🍋', 'lemonade'], ['🥛', 'milkshake']] },
         { k: 'order', t: 'ABC order · التَّرْتِيبُ الْأَبْجَدِيُّ', items: [['رَتِّبْ', 'cereal|crisps|noodles|salad|tea', 'cereal crisps noodles salad tea']] }
       ],
       quiz: [
@@ -425,7 +425,7 @@
       ],
       acts: [
         { k: 'match', t: 'Who does this? · مَنْ يَفْعَلُ ذَلِكَ؟', pairs: [['works with animals', 'vet'], ['helps you with your teeth', 'dentist'], ['cooks in a restaurant', 'chef'], ['fixes cars', 'mechanic'], ['puts out fires', 'firefighter']] },
-        { k: 'pick', t: 'What do you want to be? · مَاذَا أُرِيدُ أَنْ أَكُونَ؟', items: [['👩‍🔬', 'scientist'], ['👨‍⚕️', 'dentist'], ['👷', 'engineer'], ['👮', 'police officer'], ['🧑‍🍳', 'chef'], ['🧑‍🌾', 'farmer']] }
+        { k: 'pick', t: 'What do you want to be? · مَاذَا أُرِيدُ أَنْ أَكُونَ؟', items: [['🧑‍🔬', 'scientist'], ['🧑‍⚕️', 'dentist'], ['👷', 'engineer'], ['👮', 'police officer'], ['🧑‍🍳', 'chef'], ['🧑‍🌾', 'farmer']] }
       ],
       quiz: [
         ['Where is Lottie’s family?', ['visiting friends', 'at school', 'at home'], 'They’re visiting friends today.'],
@@ -548,7 +548,7 @@
       ],
       acts: [
         { k: 'match', t: 'Hobbies · أَصِلُ الْهِوَايَةَ بِمَعْنَاهَا', pairs: [['go fishing', 'صَيْدُ السَّمَكِ'], ['go sailing', 'الْإِبْحَارُ'], ['knit', 'الْحِيَاكَةُ'], ['sew', 'الْخِيَاطَةُ'], ['skip', 'نَطُّ الْحَبْلِ']] },
-        { k: 'pick', t: 'What are your hobbies? · هِوَايَاتِي', items: [['♟️', 'play chess'], ['🤖', 'build a robot'], ['🎣', 'go fishing'], ['⛵', 'go sailing'], ['🎮', 'play computer games'], ['🎲', 'play board games']] }
+        { k: 'pick', t: 'What are your hobbies? · هِوَايَاتِي', items: [['🧩', 'play chess'], ['🤖', 'build a robot'], ['🐟', 'go fishing'], ['⛵', 'go sailing'], ['🎮', 'play computer games'], ['🎲', 'play board games']] }
       ],
       quiz: [
         ['What does Lottie want to do first?', ['go windsurfing', 'play chess', 'sew'], 'I’d rather go windsurfing.'],
@@ -572,7 +572,7 @@
       ],
       acts: [
         { k: 'order', t: 'Make a sentence · أُرَتِّبُ الْجُمْلَةَ', items: [['رَتِّبْ', 'I|can|go|sailing.', 'I can go sailing.'], ['رَتِّبْ', 'Can|you|play|chess?', 'Can you play chess?'], ['رَتِّبْ', 'She|can’t|knit.', 'She can’t knit.']] },
-        { k: 'pick', t: 'What can you do? · مَاذَا أَسْتَطِيعُ؟', items: [['🏊', 'I can swim.'], ['🚲', 'I can ride a bike.'], ['🪡', 'I can sew.'], ['♟️', 'I can play chess.'], ['⛵', 'I can go sailing.']] }
+        { k: 'pick', t: 'What can you do? · مَاذَا أَسْتَطِيعُ؟', items: [['🏊', 'I can swim.'], ['🚲', 'I can ride a bike.'], ['🪡', 'I can sew.'], ['🧩', 'I can play chess.'], ['⛵', 'I can go sailing.']] }
       ],
       quiz: [
         ['Can you sew? — Yes, I ____.', ['can', 'do', 'am'], 'Short answer: Yes, I can.'],
@@ -935,7 +935,7 @@
       ],
       acts: [
         { k: 'match', t: 'Holiday activities · أَنْشِطَةُ الْعُطْلَةِ', pairs: [['go camping', 'التَّخْيِيمُ'], ['go hiking', 'الْمَشْيُ فِي الْجِبَالِ'], ['go snorkelling', 'الْغَوْصُ السَّطْحِيُّ'], ['go sightseeing', 'زِيَارَةُ الْمَعَالِمِ'], ['build a sandcastle', 'بِنَاءُ قَلْعَةٍ رَمْلِيَّةٍ']] },
-        { k: 'pick', t: 'What are you going to do next summer? · خُطَّتِي لِلصَّيْفِ', items: [['🏕️', 'go camping'], ['🥾', 'go hiking'], ['🤿', 'go snorkelling'], ['🏰', 'build a sandcastle'], ['🍦', 'buy an ice cream'], ['🎢', 'visit a theme park']] }
+        { k: 'pick', t: 'What are you going to do next summer? · خُطَّتِي لِلصَّيْفِ', items: [['⛺', 'go camping'], ['👟', 'go hiking'], ['🏊', 'go snorkelling'], ['🏰', 'build a sandcastle'], ['🍦', 'buy an ice cream'], ['🎈', 'visit a theme park']] }
       ],
       quiz: [
         ['I’m ____ to visit Salalah.', ['going', 'go', 'went'], 'be + going to + verb.'],

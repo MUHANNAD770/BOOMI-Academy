@@ -79,7 +79,7 @@
       learn: ['shy ↔ confident · lazy ↔ hard-working · friendly ↔ unfriendly · kind ↔ mean · polite ↔ rude · tidy ↔ untidy.', 'Hobbies: count, spell, do experiments, bake a cake, throw a ball, fix toys, juggle, make a pizza.', 'be good at + verb-ing: I’m good at baking cakes. He’s good at fixing toys.'],
       acts: [
         { k: 'match', t: 'Opposites · الْأَضْدَادُ', pairs: [['shy', 'confident'], ['lazy', 'hard-working'], ['kind', 'mean'], ['polite', 'rude'], ['tidy', 'untidy']] },
-        { k: 'pick', t: 'What are you good at? · مَاذَا تُجِيدُ؟', items: [['🎂', 'baking cakes'], ['🧪', 'doing experiments'], ['🤹', 'juggling'], ['🔧', 'fixing toys'], ['🔤', 'spelling']] }
+        { k: 'pick', t: 'What are you good at? · مَاذَا تُجِيدُ؟', items: [['🎂', 'baking cakes'], ['🔬', 'doing experiments'], ['🤸', 'juggling'], ['🔧', 'fixing toys'], ['🔤', 'spelling']] }
       ],
       quiz: [
         ['Sami is shy, but he is very ___.', ['hard-working', 'lazy', 'rude'], 'He practised every day.'],
@@ -125,7 +125,7 @@
       learn: ['Technology: computer · keyboard · mouse · tablet · email · letter · telephone · mobile phone · CD player.', 'Verbs: carry · call · study.', 'Past simple: had · wrote · posted · listened. Negative: didn’t have.'],
       acts: [
         { k: 'match', t: 'Then → now · قَدِيمًا ← حَدِيثًا', pairs: [['letter', 'email'], ['telephone', 'mobile phone'], ['CD player', 'music app'], ['notebook', 'tablet']] },
-        { k: 'pick', t: 'What do you use every day?', items: [['💻', 'computer'], ['📱', 'tablet'], ['⌨️', 'keyboard'], ['🖱️', 'mouse'], ['📧', 'email']] }
+        { k: 'pick', t: 'What do you use every day?', items: [['💻', 'computer'], ['📱', 'tablet'], ['💻', 'keyboard'], ['🖥️', 'mouse'], ['📧', 'email']] }
       ],
       quiz: [
         ['Grandpa ___ a mobile phone fifty years ago.', ['didn’t have', 'has', 'doesn’t has'], 'past simple negative.'],
@@ -170,7 +170,7 @@
       learn: ['Asking for information: I’d like some information about…, please. What time does it open?', 'Pronunciation -ed: /ɪd/ visited · /t/ looked · /d/ cried.', 'Writing a report: title, when, where, what we saw, what we learned.'],
       acts: [
         { k: 'match', t: '-ed sound · نُطْقُ -ed', fixed: ['/ɪd/', '/t/', '/d/'], pairs: [['visited', '/ɪd/'], ['looked', '/t/'], ['cried', '/d/'], ['wanted', '/ɪd/'], ['walked', '/t/']] },
-        { k: 'pick', t: 'Things in a museum', items: [['⛵', 'old ships'], ['🪙', 'coins'], ['💍', 'jewellery'], ['🏺', 'pottery']] }
+        { k: 'pick', t: 'Things in a museum', items: [['⛵', 'old ships'], ['🪙', 'coins'], ['👑', 'jewellery'], ['🫙', 'pottery']] }
       ],
       quiz: [
         ['We ___ the National Museum last week.', ['visited', 'visit', 'visits'], 'past simple.'],
@@ -231,7 +231,7 @@
       learn: ['Frankincense comes from trees in Dhofar.', 'Pronunciation -s: /s/ astronauts, likes · /z/ others, beds · /ɪz/ races, places.', 'Writing a blog post: title, date, what I did, what I saw, how I felt.'],
       acts: [
         { k: 'match', t: '-s sound · نُطْقُ -s', fixed: ['/s/', '/z/', '/ɪz/'], pairs: [['likes', '/s/'], ['beds', '/z/'], ['places', '/ɪz/'], ['astronauts', '/s/'], ['races', '/ɪz/']] },
-        { k: 'pick', t: 'Frankincense Land · أَرْضُ اللُّبَانِ', items: [['🌳', 'frankincense trees'], ['🐪', 'camels'], ['⛵', 'ships'], ['🏛️', 'Al Baleed'], ['🏺', 'museum']] }
+        { k: 'pick', t: 'Frankincense Land · أَرْضُ اللُّبَانِ', items: [['🌳', 'frankincense trees'], ['🐪', 'camels'], ['⛵', 'ships'], ['🏛️', 'Al Baleed'], ['🫙', 'museum']] }
       ],
       quiz: [
         ['Frankincense trees grow in:', ['Dhofar', 'Musandam', 'Muscat'], 'south of Oman.'],
@@ -308,7 +308,7 @@
       read: { t: 'In the Sea of Oman', p: ['The sea near Oman is full of life. Whales and dolphins swim in the deep water, and turtles lay their eggs on the beaches at Ras al Jinz.', 'Divers can see rays, seahorses, octopuses and jellyfish. Some sharks live there too.', 'Fishermen catch lobsters and squid. Oysters live on the rocks.'] },
       learn: ['Sea animals: whale · dolphin · shark · seal · jellyfish · octopus · squid · lobster · oyster · seahorse · turtle · ray.', 'Turtles lay eggs on the beach at Ras al Jinz.', 'A whale is bigger than a dolphin. The whale is the biggest sea animal.'],
       acts: [
-        { k: 'pick', t: 'Sea animals · حَيَوَانَاتُ الْبَحْرِ', items: [['🐋', 'whale'], ['🐬', 'dolphin'], ['🦈', 'shark'], ['🐙', 'octopus'], ['🐢', 'turtle'], ['🦞', 'lobster']] },
+        { k: 'pick', t: 'Sea animals · حَيَوَانَاتُ الْبَحْرِ', items: [['🐋', 'whale'], ['🐬', 'dolphin'], ['🦈', 'shark'], ['🐙', 'octopus'], ['🐢', 'turtle'], ['🦀', 'lobster']] },
         { k: 'match', t: 'Animal → fact', pairs: [['turtle', 'lays eggs on the beach'], ['octopus', 'has eight arms'], ['whale', 'the biggest sea animal'], ['seahorse', 'a small fish with a horse’s head']] }
       ],
       quiz: [
@@ -370,7 +370,7 @@
       learn: ['Illnesses: a cold · a headache · a sore throat · a stomachache · a high temperature · a toothache · a runny nose · an earache · a cough · a rash.', 'I feel dizzy. I feel sick.', 'What’s the matter? — I’ve got a headache.'],
       acts: [
         { k: 'match', t: 'Where does it hurt?', pairs: [['headache', 'head'], ['toothache', 'tooth'], ['earache', 'ear'], ['stomachache', 'stomach'], ['sore throat', 'throat']] },
-        { k: 'pick', t: 'I’ve got… · أَشْعُرُ بِـ', items: [['🤧', 'a cold'], ['🤒', 'a high temperature'], ['😷', 'a cough'], ['🤕', 'a headache'], ['😵', 'dizzy']] }
+        { k: 'pick', t: 'I’ve got… · أَشْعُرُ بِـ', items: [['🤒', 'a cold'], ['🤒', 'a high temperature'], ['🤒', 'a cough'], ['🤕', 'a headache'], ['🤕', 'dizzy']] }
       ],
       quiz: [
         ['What’s the ___? — I’ve got a cough.', ['matter', 'time', 'name'], 'at the doctor’s.'],
@@ -414,7 +414,7 @@
       read: { t: 'School lunches around the world', p: ['In Japan, children often eat rice, fish and soup at school. They help to serve the food.', 'In Oman, many families eat a big lunch at home: rice, meat or fish, salad and fruit.', 'A healthy lunch has vegetables, protein and water. It gives you energy to learn and play.'] },
       learn: ['How to stay healthy: eat well · sleep well · do exercise · wash your hands · drink water.', 'Pronunciation: /ɜː/ bird, nurse, early · /e/ bed, head, healthy.', 'Writing: To stay healthy, you should … You shouldn’t …'],
       acts: [
-        { k: 'pick', t: 'My healthy lunch · غَدَائِي الصِّحِّيُّ', items: [['🍚', 'rice'], ['🐟', 'fish'], ['🥗', 'salad'], ['🍎', 'fruit'], ['💧', 'water']] },
+        { k: 'pick', t: 'My healthy lunch · غَدَائِي الصِّحِّيُّ', items: [['🍚', 'rice'], ['🐟', 'fish'], ['🥦', 'salad'], ['🍎', 'fruit'], ['💧', 'water']] },
         { k: 'match', t: 'Sound · الصَّوْتُ', fixed: ['/ɜː/', '/e/'], pairs: [['bird', '/ɜː/'], ['bed', '/e/'], ['nurse', '/ɜː/'], ['head', '/e/']] }
       ],
       quiz: [
@@ -431,7 +431,7 @@
       learn: ['Machines: cooker · oven · microwave · fridge · freezer · kettle · washing machine · blender · toaster · coffee machine · vacuum cleaner · sewing machine.', 'We use a kettle to boil water.', 'The fridge keeps food cold.'],
       acts: [
         { k: 'match', t: 'Machine → job', pairs: [['kettle', 'boils water'], ['fridge', 'keeps food cold'], ['toaster', 'makes toast'], ['washing machine', 'washes clothes'], ['vacuum cleaner', 'cleans the floor']] },
-        { k: 'pick', t: 'Machines in my house', items: [['🧊', 'freezer'], ['🍞', 'toaster'], ['🫖', 'kettle'], ['🧵', 'sewing machine'], ['🔥', 'cooker']] }
+        { k: 'pick', t: 'Machines in my house', items: [['🧊', 'freezer'], ['🍞', 'toaster'], ['🫖', 'kettle'], ['🪡', 'sewing machine'], ['🔥', 'cooker']] }
       ],
       quiz: [
         ['We boil water in a:', ['kettle', 'fridge', 'toaster'], 'machines.'],
@@ -536,7 +536,7 @@
       read: { t: 'My trip to Jebel Akhdar', p: ['Last weekend, my family went to Jebel Akhdar. We walked along an old path between the villages.', 'We saw rose gardens and terraces of pomegranate trees. The air was cool and fresh.', 'Have you ever walked in the mountains? You should take water, a hat and good shoes!'] },
       learn: ['Writing a blog post about a trip: where, when, who with, what you saw, how you felt.', 'Pronunciation: /ɑː/ car, path, garden · /ʌ/ sun, cup, jungle.', 'Plants can keep us healthy: mint, ginger and lemons are used in drinks; aloe helps the skin.'],
       acts: [
-        { k: 'pick', t: 'What do you take on a walk?', items: [['💧', 'water'], ['🧢', 'a hat'], ['🥾', 'good shoes'], ['🗺️', 'a map'], ['🔦', 'a torch']] },
+        { k: 'pick', t: 'What do you take on a walk?', items: [['💧', 'water'], ['🧢', 'a hat'], ['👟', 'good shoes'], ['🗺️', 'a map'], ['💡', 'a torch']] },
         { k: 'draw', t: 'أَكْتُبُ تَدْوِينَةً عَنْ رِحْلَةٍ: Last weekend I went to … I saw … I felt …' }
       ],
       quiz: [

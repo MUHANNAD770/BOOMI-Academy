@@ -100,7 +100,7 @@
       acts: [
         { k: 'match', t: 'Daily routines · أَصِلُ الْعِبَارَةَ بِمَعْنَاهَا', pairs: [['get up', 'أَسْتَيْقِظُ'], ['have breakfast', 'أَتَنَاوَلُ الْفَطُورَ'], ['do homework', 'أُؤَدِّي الْوَاجِبَ'], ['pray', 'أُصَلِّي'], ['go to bed', 'أَذْهَبُ إِلَى النَّوْمِ']] },
         { k: 'match', t: 'Put in order · أُرَتِّبُ يَوْمِي', pairs: [['1st', 'get up'], ['2nd', 'have breakfast'], ['3rd', 'go to school'], ['4th', 'have lunch'], ['5th', 'go to bed']] },
-        { k: 'pick', t: 'What do you do every day? · مَاذَا أَفْعَلُ كُلَّ يَوْمٍ؟', items: [['🛏️', 'I get up.'], ['🍳', 'I have breakfast.'], ['🏫', 'I go to school.'], ['🤲', 'I pray.'], ['📚', 'I do homework.'], ['⚽', 'I play.']] }
+        { k: 'pick', t: 'What do you do every day? · مَاذَا أَفْعَلُ كُلَّ يَوْمٍ؟', items: [['🛏️', 'I get up.'], ['🍳', 'I have breakfast.'], ['🏫', 'I go to school.'], ['🙏', 'I pray.'], ['📚', 'I do homework.'], ['⚽', 'I play.']] }
       ],
       quiz: [
         ['🍳 In the morning I ____ breakfast.', ['have', 'go', 'do'], 'have breakfast.'],
@@ -174,7 +174,7 @@
       acts: [
         { k: 'match', t: 'Breakfasts around the world · أَصِلُ الْبَلَدَ بِفَطُورِهِ', pairs: [['Oman', 'Khubz Rahal with eggs and beans'], ['the UK', 'toast and tea'], ['Japan', 'fish, rice and soup'], ['South Africa', 'corn porridge']] },
         { k: 'match', t: 'What’s the time? · أَصِلُ الْوَقْتَ', pairs: [['4:00', 'It’s four o’clock.'], ['7:45', 'It’s quarter to eight.'], ['7:30', 'It’s half past seven.'], ['9:15', 'It’s quarter past nine.']] },
-        { k: 'pick', t: 'Make a breakfast menu · أَخْتَارُ لِقَائِمَةِ الْفَطُورِ', items: [['🫓', 'khubz'], ['🥚', 'eggs'], ['🫘', 'beans'], ['🍵', 'tea'], ['🥛', 'milk'], ['🧃', 'juice']] }
+        { k: 'pick', t: 'Make a breakfast menu · أَخْتَارُ لِقَائِمَةِ الْفَطُورِ', items: [['🍞', 'khubz'], ['🥚', 'eggs'], ['🥜', 'beans'], ['🍵', 'tea'], ['🥛', 'milk'], ['🧃', 'juice']] }
       ],
       quiz: [
         ['Khubz Rahal is a popular breakfast in:', ['Oman', 'Japan', 'the UK'], 'We have it with eggs and beans.'],
@@ -221,7 +221,7 @@
       acts: [
         { k: 'match', t: 'Clothes · أَصِلُ الْكَلِمَةَ بِمَعْنَاهَا', pairs: [['jumper', 'كَنْزَةٌ صُوفِيَّةٌ'], ['coat', 'مِعْطَفٌ'], ['trainers', 'حِذَاءٌ رِيَاضِيٌّ'], ['slippers', 'خُفٌّ مَنْزِلِيٌّ'], ['pyjamas', 'مَلَابِسُ النَّوْمِ']] },
         { k: 'match', t: 'Ready for … · مُسْتَعِدٌّ لِـ', pairs: [['tracksuit and trainers', 'ready to do sport'], ['pyjamas and slippers', 'ready for bed'], ['jeans, shirts and coats', 'ready to play']] },
-        { k: 'pick', t: 'What are you wearing today? · مَاذَا أَلْبَسُ الْيَوْمَ؟', items: [['👕', 'shirt'], ['👖', 'jeans'], ['🧥', 'coat'], ['🧢', 'baseball cap'], ['👟', 'trainers'], ['🧕', 'hijab']] }
+        { k: 'pick', t: 'What are you wearing today? · مَاذَا أَلْبَسُ الْيَوْمَ؟', items: [['👕', 'shirt'], ['👖', 'jeans'], ['🧥', 'coat'], ['🧢', 'baseball cap'], ['👟', 'trainers'], ['👩', 'hijab']] }
       ],
       quiz: [
         ['They’re = ', ['They are', 'They have', 'Their'], 'They’re wearing pyjamas.'],
@@ -245,7 +245,7 @@
       ],
       acts: [
         { k: 'match', t: 'Who is wearing …? · مَنْ يَلْبَسُ؟', pairs: [['Lily and Fatma', 'hats, dresses and red trainers'], ['Jack and Sami', 'pyjamas, baseball caps and slippers'], ['Atomic and Polly', 'coats and jumpers']] },
-        { k: 'pick', t: 'Don’t be wasteful · كَيْفَ لَا أُسْرِفُ فِي الْمَلَابِسِ؟', items: [['♻️', 'I recycle old clothes.'], ['🎁', 'I give small clothes to others.'], ['🧵', 'I fix my clothes.'], ['👕', 'I take care of my clothes.']] },
+        { k: 'pick', t: 'Don’t be wasteful · كَيْفَ لَا أُسْرِفُ فِي الْمَلَابِسِ؟', items: [['♻️', 'I recycle old clothes.'], ['🎁', 'I give small clothes to others.'], ['🪡', 'I fix my clothes.'], ['👕', 'I take care of my clothes.']] },
         { k: 'draw', t: 'Design clothes for your school show · أُصَمِّمُ مَلَابِسَ لِعَرْضِ الْمَدْرَسَةِ' }
       ],
       quiz: [
@@ -366,7 +366,7 @@
       acts: [
         { k: 'match', t: 'Activities · أَصِلُ النَّشَاطَ بِمَعْنَاهُ', pairs: [['ride a bike', 'يَرْكَبُ دَرَّاجَةً'], ['read books', 'يَقْرَأُ كُتُبًا'], ['listen to music', 'يَسْتَمِعُ إِلَى الْمُوسِيقَى'], ['do karate', 'يُمَارِسُ الْكَارَاتِيهْ'], ['roller-skate', 'يَتَزَلَّجُ بِالْعَجَلَاتِ']] },
         { k: 'match', t: 'Noora or Rashid?', fixed: ['Noora', 'Rashid'], pairs: [['plays video games', 'Noora'], ['listens to music', 'Rashid'], ['roller-skates', 'Noora'], ['plays tennis', 'Rashid'], ['doesn’t ride a bike', 'Noora'], ['doesn’t watch TV', 'Rashid']] },
-        { k: 'pick', t: 'My hobbies · هِوَايَاتِي', items: [['🚲', 'ride a bike'], ['📚', 'read books'], ['🎾', 'play tennis'], ['🏀', 'play basketball'], ['🥋', 'do karate'], ['🛹', 'skateboard']] }
+        { k: 'pick', t: 'My hobbies · هِوَايَاتِي', items: [['🚲', 'ride a bike'], ['📚', 'read books'], ['🎾', 'play tennis'], ['🏀', 'play basketball'], ['🥊', 'do karate'], ['🚲', 'skateboard']] }
       ],
       quiz: [
         ['She ____ video games.', ['plays', 'play', 'playing'], 'she → plays.'],
@@ -485,7 +485,7 @@
       acts: [
         { k: 'match', t: 'Jobs · أَصِلُ الْمِهْنَةَ بِمَعْنَاهَا', pairs: [['chef', 'طَبَّاخٌ'], ['builder', 'بَنَّاءٌ'], ['firefighter', 'رَجُلُ إِطْفَاءٍ'], ['astronaut', 'رَائِدُ فَضَاءٍ'], ['nurse', 'مُمَرِّضٌ']] },
         { k: 'match', t: 'a or an?', fixed: ['a', 'an'], pairs: [['____ doctor', 'a'], ['____ artist', 'an'], ['____ pilot', 'a'], ['____ astronaut', 'an'], ['____ teacher', 'a']] },
-        { k: 'pick', t: 'What do you want to be? · مَاذَا أُرِيدُ أَنْ أَكُونَ؟', items: [['👩‍⚕️', 'a doctor'], ['🧑‍✈️', 'a pilot'], ['🧑‍🚀', 'an astronaut'], ['🧑‍🏫', 'a teacher'], ['🧑‍🍳', 'a chef'], ['🧑‍🚒', 'a firefighter']] }
+        { k: 'pick', t: 'What do you want to be? · مَاذَا أُرِيدُ أَنْ أَكُونَ؟', items: [['🧑‍⚕️', 'a doctor'], ['🧑‍✈️', 'a pilot'], ['🧑‍🚀', 'an astronaut'], ['🧑‍🏫', 'a teacher'], ['🧑‍🍳', 'a chef'], ['🧑‍🚒', 'a firefighter']] }
       ],
       quiz: [
         ['I want to be ____ artist.', ['an', 'a', 'the'], 'artist تَبْدَأُ بِصَوْتٍ مُتَحَرِّكٍ.'],
@@ -703,7 +703,7 @@
       ],
       acts: [
         { k: 'match', t: 'Asking for clarification · أُرَتِّبُ الْحِوَارَ', pairs: [['1', 'Collect the eggs, please.'], ['2', 'Sorry, can you repeat that?'], ['3', 'Yes. Collect the eggs, please.'], ['4', 'OK! I can feed the ducks, too.'], ['5', 'Thank you.']] },
-        { k: 'pick', t: 'What can you do on a farm? · مَاذَا أَفْعَلُ فِي الْمَزْرَعَةِ؟', items: [['🥚', 'collect eggs'], ['🌴', 'collect dates'], ['🐐', 'brush a goat'], ['🧺', 'have a picnic'], ['🦆', 'feed the ducks']] }
+        { k: 'pick', t: 'What can you do on a farm? · مَاذَا أَفْعَلُ فِي الْمَزْرَعَةِ؟', items: [['🥚', 'collect eggs'], ['🌴', 'collect dates'], ['🐐', 'brush a goat'], ['🧹', 'have a picnic'], ['🦆', 'feed the ducks']] }
       ],
       quiz: [
         ['You can go to a farm for the ____.', ['weekend', 'night', 'lesson'], 'for the weekend.'],
@@ -799,7 +799,7 @@
       acts: [
         { k: 'match', t: 'Camping things · أَصِلُ الْكَلِمَةَ بِمَعْنَاهَا', pairs: [['tent', 'خَيْمَةٌ'], ['sleeping bag', 'كِيسُ نَوْمٍ'], ['torch', 'مِصْبَاحٌ يَدَوِيٌّ'], ['sunscreen', 'وَاقِي الشَّمْسِ'], ['toothpaste', 'مَعْجُونُ أَسْنَانٍ']] },
         { k: 'match', t: 'Short answers', pairs: [['Have you got a torch?', 'Yes, I have.'], ['Have you got a tent?', 'No, I haven’t.'], ['Has she got toothpaste?', 'Yes, she has.'], ['Has she got shampoo?', 'No, she hasn’t.']] },
-        { k: 'pick', t: 'Pack your camping bag · أُجَهِّزُ حَقِيبَةَ التَّخْيِيمِ', items: [['⛺', 'tent'], ['🛏️', 'sleeping bag'], ['🔦', 'torch'], ['🧴', 'sunscreen'], ['🪥', 'toothpaste']] }
+        { k: 'pick', t: 'Pack your camping bag · أُجَهِّزُ حَقِيبَةَ التَّخْيِيمِ', items: [['⛺', 'tent'], ['🛏️', 'sleeping bag'], ['💡', 'torch'], ['🧴', 'sunscreen'], ['🪥', 'toothpaste']] }
       ],
       quiz: [
         ['____ you got a tent?', ['Have', 'Has', 'Do'], 'you → Have.'],
@@ -896,7 +896,7 @@
       acts: [
         { k: 'match', t: 'Furniture · أَصِلُ الْكَلِمَةَ بِمَعْنَاهَا', pairs: [['cooker', 'مَوْقِدُ الطَّبْخِ'], ['fridge', 'ثَلَّاجَةٌ'], ['wardrobe', 'خِزَانَةُ مَلَابِسَ'], ['mirror', 'مِرْآةٌ'], ['bookcase', 'خِزَانَةُ كُتُبٍ']] },
         { k: 'match', t: 'There’s or There are?', fixed: ['There’s', 'There are'], pairs: [['____ a clock.', 'There’s'], ['____ armchairs.', 'There are'], ['____ a bed.', 'There’s'], ['____ bookcases.', 'There are']] },
-        { k: 'pick', t: 'What’s in your home? · مَاذَا يُوجَدُ فِي بَيْتِي؟', items: [['🛋️', 'a sofa'], ['🛏️', 'a bed'], ['📺', 'a television'], ['🪞', 'a mirror'], ['🕰️', 'a clock']] }
+        { k: 'pick', t: 'What’s in your home? · مَاذَا يُوجَدُ فِي بَيْتِي؟', items: [['🪑', 'a sofa'], ['🛏️', 'a bed'], ['📺', 'a television'], ['🪞', 'a mirror'], ['🕰️', 'a clock']] }
       ],
       quiz: [
         ['____ a clock in my flat.', ['There’s', 'There are', 'They’re'], 'مُفْرَدٌ → There’s.'],
@@ -1063,7 +1063,7 @@
       acts: [
         { k: 'match', t: 'Food · أَصِلُ', pairs: [['🥥', 'coconut'], ['🍔', 'burger'], ['🥝', 'kiwi'], ['🍇', 'grapes'], ['🥭', 'mango']] },
         { k: 'match', t: 'Is there … / Are there any …?', fixed: ['Is there', 'Are there any'], pairs: [['____ a mango?', 'Is there'], ['____ burgers?', 'Are there any'], ['____ a kiwi?', 'Is there'], ['____ ice lollies?', 'Are there any']] },
-        { k: 'pick', t: 'What would you like in your café? · مَاذَا أُرِيدُ فِي مَقْهَايَ؟', items: [['🥥', 'coconut'], ['🍔', 'burger'], ['🥝', 'kiwi'], ['🍇', 'grapes'], ['🥭', 'mango'], ['🍦', 'ice lolly']] }
+        { k: 'pick', t: 'What would you like in your café? · مَاذَا أُرِيدُ فِي مَقْهَايَ؟', items: [['🌴', 'coconut'], ['🍕', 'burger'], ['🍏', 'kiwi'], ['🍇', 'grapes'], ['🥭', 'mango'], ['🍦', 'ice lolly']] }
       ],
       quiz: [
         ['____ there a mango?', ['Is', 'Are', 'Do'], 'مُفْرَدٌ → Is there.'],

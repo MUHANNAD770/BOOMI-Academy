@@ -396,7 +396,7 @@
       acts: [
         { k: 'match', t: 'Match · أَصِلُ', pairs: [
           ['doll', 'دُمْيَةٌ'], ['plane', 'طَائِرَةٌ'], ['train', 'قِطَارٌ'], ['yo-yo', 'يُويُو']] },
-        { k: 'pick', t: 'What’s your favourite toy? · لُعْبَتِي الْمُفَضَّلَةُ', items: [['⚽', 'ball'], ['🚗', 'car'], ['🤖', 'robot'], ['🧸', 'teddy'], ['🪆', 'doll'], ['✈️', 'plane'], ['🚂', 'train'], ['🪀', 'yo-yo']] },
+        { k: 'pick', t: 'What’s your favourite toy? · لُعْبَتِي الْمُفَضَّلَةُ', items: [['⚽', 'ball'], ['🚗', 'car'], ['🤖', 'robot'], ['🧸', 'teddy'], ['🧸', 'doll'], ['✈️', 'plane'], ['🚂', 'train'], ['🪀', 'yo-yo']] },
         { k: 'order', words: 1, t: 'Put the words in order', items: [
           ['جَوَابٌ', 'It’s|my|doll', 'It’s my doll']] }
       ],
@@ -501,7 +501,7 @@
       acts: [
         { k: 'match', t: 'Match · أَصِلُ', pairs: [
           ['face', 'وَجْهٌ'], ['hair', 'شَعْرٌ'], ['hands', 'يَدَانِ'], ['feet', 'قَدَمَانِ']] },
-        { k: 'pick', t: 'How can I be safe? · كَيْفَ أَكُونُ آمِنًا؟', items: [['💺', 'I sit down in the car.'], ['🚸', 'I hold my mum’s hand.'], ['⛑️', 'I wear a helmet on my bike.'], ['🚫', 'I don’t run near the road.']] },
+        { k: 'pick', t: 'How can I be safe? · كَيْفَ أَكُونُ آمِنًا؟', items: [['🪑', 'I sit down in the car.'], ['🚶', 'I hold my mum’s hand.'], ['👷', 'I wear a helmet on my bike.'], ['🚫', 'I don’t run near the road.']] },
         { k: 'draw', t: 'Make a funny friend: draw a monster and say: He’s got … · أَرْسُمُ صَدِيقًا مُضْحِكًا' }
       ],
       quiz: [
@@ -639,7 +639,7 @@
           ['frog', 'ضِفْدَعٌ'], ['lizard', 'سِحْلِيَّةٌ'], ['snake', 'ثُعْبَانٌ'], ['spider', 'عَنْكَبُوتٌ']] },
         { k: 'match', t: 'Who says it? · مَنِ الْقَائِلُ؟', pairs: [
           ['Hello, I’m Mr Hamza.', 'Mr Hamza'], ['This is my brother, Sami.', 'Fatma'], ['I’ve got food for you, Bam!', 'Sami']], fixed: ['Mr Hamza', 'Fatma', 'Sami'] },
-        { k: 'pick', t: 'I am kind to animals · أَرْفُقُ بِالْحَيَوَانِ', items: [['🍃', 'I give them food.'], ['💧', 'I give them water.'], ['🖐️', 'I wash my hands after.'], ['🤫', 'I am quiet near them.']] }
+        { k: 'pick', t: 'I am kind to animals · أَرْفُقُ بِالْحَيَوَانِ', items: [['🍃', 'I give them food.'], ['💧', 'I give them water.'], ['✋', 'I wash my hands after.'], ['🙈', 'I am quiet near them.']] }
       ],
       quiz: [
         ['«snake» means:', ['ثُعْبَانٌ', 'سِحْلِيَّةٌ', 'ضِفْدَعٌ'], 'snake = ثُعْبَانٌ.'],
@@ -666,7 +666,7 @@
           ['apples', 'تُفَّاحٌ'], ['cakes', 'كَعْكٌ'], ['lemons', 'لَيْمُونٌ'], ['lemonade', 'عَصِيرُ لَيْمُونٍ']] },
         { k: 'order', words: 1, t: 'Put the words in order', items: [
           ['أُحِبُّ التُّفَّاحَ وَالْكَعْكَ', 'I|like|apples|and|cakes', 'I like apples and cakes']] },
-        { k: 'pick', t: 'What do you like? · مَاذَا تُحِبُّ؟', items: [['🍎', 'apples'], ['🍋', 'lemons'], ['🍰', 'cakes'], ['🍹', 'lemonade']] }
+        { k: 'pick', t: 'What do you like? · مَاذَا تُحِبُّ؟', items: [['🍎', 'apples'], ['🍋', 'lemons'], ['🎂', 'cakes'], ['🧃', 'lemonade']] }
       ],
       quiz: [
         ['«apples» means:', ['تُفَّاحٌ', 'لَيْمُونٌ', 'عِنَبٌ'], 'apples = تُفَّاحٌ.'],

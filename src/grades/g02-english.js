@@ -533,7 +533,7 @@
       acts: [
         { k: 'match', t: 'From the story · مِنَ الْقِصَّةِ', pairs: [
           ['Lily’s baby cousin', 'She’s got big blue eyes.'], ['Lily’s uncle', 'He’s got brown hair.'], ['Polly', 'She’s got three balls.']] },
-        { k: 'pick', t: 'How do I love my family? · كَيْفَ أُحِبُّ أُسْرَتِي؟', items: [['🤗', 'I hug my mum.'], ['🧹', 'I help my dad.'], ['⚽', 'I play with my brother.'], ['👵', 'I visit my grandma.']] }
+        { k: 'pick', t: 'How do I love my family? · كَيْفَ أُحِبُّ أُسْرَتِي؟', items: [['😊', 'I hug my mum.'], ['🧹', 'I help my dad.'], ['⚽', 'I play with my brother.'], ['👵', 'I visit my grandma.']] }
       ],
       quiz: [
         ['Who has got big blue eyes?', ['Lily’s baby cousin', 'Lily’s uncle', 'Polly'], 'It’s my baby cousin. She’s got big blue eyes!'],
@@ -809,7 +809,7 @@
       acts: [
         { k: 'match', t: 'Is it a plant? · هَلْ هُوَ نَبَاتٌ؟', pairs: [
           ['rice', 'Yes, it is.'], ['carrot', 'Yes, it is.'], ['banana', 'Yes, it is.'], ['pasta', 'No, it isn’t.']], fixed: ['Yes, it is.', 'No, it isn’t.'] },
-        { k: 'pick', t: 'Healthy food · طَعَامٌ صِحِّيٌّ', items: [['🥕', 'carrots'], ['🍅', 'tomatoes'], ['🍌', 'bananas'], ['🫘', 'beans'], ['🥛', 'milk'], ['💧', 'water']] }
+        { k: 'pick', t: 'Healthy food · طَعَامٌ صِحِّيٌّ', items: [['🥕', 'carrots'], ['🍅', 'tomatoes'], ['🍌', 'bananas'], ['🥜', 'beans'], ['🥛', 'milk'], ['💧', 'water']] }
       ],
       quiz: [
         ['What do the children want to plant?', ['vegetables', 'toys', 'flowers'], 'Let’s plant some vegetables!'],

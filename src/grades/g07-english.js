@@ -94,7 +94,7 @@
       learn: ['Buying tickets: Can I have…, please? · Adults or children? · One adult and three children. · How much is it? · Here you are.', 'Schwa /ə/: the weak sound in unstressed endings — performer, presenter, doctor, actor.', 'Project: make a poster for a performance — use exclamation marks for interesting information and bullet points for dates and times.'],
       acts: [
         { k: 'order', t: 'أُرَتِّبُ الْحِوَارَ', items: [['رَتِّبْ', 'Can|I|have|four|tickets,|please?', 'Can I have four tickets, please?']] },
-        { k: 'pick', t: 'Words ending in schwa /ə/', items: [['🎭', 'performer'], ['🎤', 'presenter'], ['🎬', 'actor'], ['✍️', 'writer']] },
+        { k: 'pick', t: 'Words ending in schwa /ə/', items: [['🎨', 'performer'], ['🎤', 'presenter'], ['📺', 'actor'], ['✍️', 'writer']] },
         { k: 'draw', t: 'Make a poster for a performance in your town. Use ! and bullet points.' }
       ],
       quiz: [
@@ -141,7 +141,7 @@
       learn: ['Body parts: beak · tongue · hump · whiskers · antennae · spines · scales · fin · paws · claws · flippers · horns.', 'Describe animals: It has… · It uses its… to… · It doesn’t have…', 'Guessing game: It’s got four paws and long whiskers. What is it?'],
       acts: [
         { k: 'match', t: 'Animal → body part', pairs: [['camel', 'hump'], ['hedgehog', 'spines'], ['turtle', 'flippers'], ['ant', 'antennae'], ['oryx', 'horns'], ['eagle', 'beak']] },
-        { k: 'pick', t: 'Animals with scales', items: [['🐟', 'fish'], ['🐍', 'snake'], ['🦎', 'lizard'], ['🐊', 'crocodile']] }
+        { k: 'pick', t: 'Animals with scales', items: [['🐟', 'fish'], ['🐍', 'snake'], ['🐊', 'lizard'], ['🐊', 'crocodile']] }
       ],
       quiz: [
         ['A camel has a ___ on its back.', ['hump', 'fin', 'beak'], 'Vocabulary.'],
@@ -232,7 +232,7 @@
       learn: ['Travel items: passport · guidebook · charger · suitcase · raincoat · medicine · umbrella · flip-flops · pillow · washbag · toothbrush · soap.', 'You can wear: raincoat, flip-flops · In your washbag: toothbrush, soap.', 'Advice: You should take… · Don’t forget your…'],
       acts: [
         { k: 'match', t: 'Item → why you need it', pairs: [['passport', 'to travel to another country'], ['charger', 'for your phone battery'], ['guidebook', 'to learn about the place'], ['umbrella', 'when it rains'], ['pillow', 'to sleep on the plane']] },
-        { k: 'pick', t: 'Things for a beach holiday', items: [['🩴', 'flip-flops'], ['🧴', 'sun cream'], ['🕶️', 'sunglasses'], ['🧢', 'a cap']] }
+        { k: 'pick', t: 'Things for a beach holiday', items: [['👟', 'flip-flops'], ['🧴', 'sun cream'], ['🌞', 'sunglasses'], ['🧢', 'a cap']] }
       ],
       quiz: [
         ['You need a ___ to visit another country.', ['passport', 'pillow', 'washbag'], 'Vocabulary.'],
@@ -278,7 +278,7 @@
       learn: ['Plans questions: What are you going to do? · Where are you going to stay? · How are you going to travel? · Who are you going to go with?', 'Pronunciation: in questions with going to, the important words (what, do, where, stay) are said most clearly.', 'Project: research a famous railway — length, time, cities and interesting facts.'],
       acts: [
         { k: 'match', t: 'Question → answer', pairs: [['What are you going to do?', 'Visit my cousins.'], ['How are you going to travel?', 'By train.'], ['Where are you going to stay?', 'In a hotel.'], ['Who are you going to go with?', 'My family.']] },
-        { k: 'pick', t: 'Facts about the Haramain railway', items: [['🚄', '300 km an hour'], ['🕋', 'Makkah to Madinah'], ['📏', '450 kilometres'], ['📅', 'opened in 2018']] }
+        { k: 'pick', t: 'Facts about the Haramain railway', items: [['🚆', '300 km an hour'], ['🕌', 'Makkah to Madinah'], ['📏', '450 kilometres'], ['📅', 'opened in 2018']] }
       ],
       quiz: [
         ['The Haramain railway runs between Makkah and ___.', ['Madinah', 'Muscat', 'Riyadh'], 'Culture.'],
@@ -323,7 +323,7 @@
       learn: ['Months and seasons: spring, summer, autumn, winter · time difference: Muscat is 4 hours ahead of London.', 'Energy types: electrical · heat · light · sound · movement.', 'Energy diagram: electricity → toaster → heat · electricity → fan → movement.'],
       acts: [
         { k: 'match', t: 'Machine → energy it gives', pairs: [['toaster', 'heat'], ['fan', 'movement'], ['lamp', 'light'], ['radio', 'sound']] },
-        { k: 'pick', t: 'Machines that need electricity', items: [['💡', 'lamp'], ['📻', 'radio'], ['🔌', 'kettle'], ['📱', 'phone']] }
+        { k: 'pick', t: 'Machines that need electricity', items: [['💡', 'lamp'], ['📺', 'radio'], ['🔋', 'kettle'], ['📱', 'phone']] }
       ],
       quiz: [
         ['A toaster turns electricity into ___.', ['heat', 'sound', 'water'], 'Science.'],

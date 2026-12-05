@@ -67,7 +67,7 @@
       learn: ['go + -ing: go swimming, go cycling, go skiing, go ice skating, go scooting.', 'play + ball/racket games: play volleyball, play hockey, play badminton, play table tennis.', 'do + other activities: do karate, do gymnastics, do athletics.'],
       acts: [
         { k: 'match', t: 'go, play or do?', fixed: ['go', 'play', 'do'], pairs: [['swimming', 'go'], ['volleyball', 'play'], ['karate', 'do'], ['cycling', 'go'], ['table tennis', 'play'], ['gymnastics', 'do']] },
-        { k: 'pick', t: 'Which sports do you like? · أَيَّ الرِّيَاضَاتِ تُحِبُّ؟', items: [['🏊', 'go swimming'], ['🚴', 'go cycling'], ['🏐', 'play volleyball'], ['🏸', 'play badminton'], ['🥋', 'do karate']] }
+        { k: 'pick', t: 'Which sports do you like? · أَيَّ الرِّيَاضَاتِ تُحِبُّ؟', items: [['🏊', 'go swimming'], ['🚴', 'go cycling'], ['🏐', 'play volleyball'], ['🎾', 'play badminton'], ['🥊', 'do karate']] }
       ],
       quiz: [
         ['I ___ karate every Monday.', ['do', 'play', 'go'], 'do karate.'],
@@ -82,7 +82,7 @@
       learn: ['Hobbies: do photography · do puzzles · do the gardening · play board games · put on shows · make models · make videos · collect cards · write a diary.', 'Present simple = habits: I do karate every Monday. (every day, usually, always, never)', 'Present continuous = now: Look! I’m doing it now! (now, at the moment, today, Look!)'],
       acts: [
         { k: 'match', t: 'Habit or now? · عَادَةٌ أَمِ الْآنَ؟', fixed: ['present simple', 'present continuous'], pairs: [['I collect cards.', 'present simple'], ['Look! She’s making a video.', 'present continuous'], ['He usually does the gardening.', 'present simple'], ['They’re putting on a show now.', 'present continuous']] },
-        { k: 'pick', t: 'My hobbies · هِوَايَاتِي', items: [['📷', 'do photography'], ['🧩', 'do puzzles'], ['🌱', 'do the gardening'], ['✈️', 'make models'], ['📔', 'write a diary']] },
+        { k: 'pick', t: 'My hobbies · هِوَايَاتِي', items: [['📷', 'do photography'], ['🧩', 'do puzzles'], ['🌱', 'do the gardening'], ['✈️', 'make models'], ['📓', 'write a diary']] },
         { k: 'draw', t: 'Draw yourself doing your favourite hobby. Write: “I usually… Now I’m…”' }
       ],
       quiz: [
@@ -128,7 +128,7 @@
       learn: ['Devices: laptop · digital camera · headphones · speaker · smartphone · e-reader · printer · screen.', 'Online words: password · app · website.', 'Safety: keep your password secret!'],
       acts: [
         { k: 'match', t: 'Device → use', pairs: [['headphones', 'listen to music quietly'], ['printer', 'print a project'], ['e-reader', 'read books'], ['digital camera', 'take photos'], ['speaker', 'play music loudly']] },
-        { k: 'pick', t: 'Which devices do you use? · مَا الْأَجْهِزَةُ الَّتِي تَسْتَخْدِمُهَا؟', items: [['💻', 'laptop'], ['🎧', 'headphones'], ['🖨️', 'printer'], ['📱', 'smartphone'], ['📷', 'digital camera']] }
+        { k: 'pick', t: 'Which devices do you use? · مَا الْأَجْهِزَةُ الَّتِي تَسْتَخْدِمُهَا؟', items: [['💻', 'laptop'], ['🎧', 'headphones'], ['📄', 'printer'], ['📱', 'smartphone'], ['📷', 'digital camera']] }
       ],
       quiz: [
         ['You read books on an ___.', ['e-reader', 'printer', 'speaker'], 'e-reader.'],
@@ -204,7 +204,7 @@
       learn: ['Places and buildings: castle · harbour · stadium · tower · skyscraper · factory · hospital · palace · swimming pool · sports centre · office building · apartment building.', 'Oman has many famous castles and forts: Nizwa Fort, Jabreen Castle, Bahla Fort.', 'There is / There are: There’s a hospital. There are two towers.'],
       acts: [
         { k: 'match', t: 'Place → what you do there', pairs: [['stadium', 'watch football matches'], ['harbour', 'see boats and ships'], ['hospital', 'see a doctor'], ['factory', 'make things'], ['sports centre', 'do sports']] },
-        { k: 'pick', t: 'Places in my town · أَمَاكِنُ فِي مَدِينَتِي', items: [['🏰', 'castle'], ['⚓', 'harbour'], ['🏟️', 'stadium'], ['🏥', 'hospital'], ['🏊', 'swimming pool']] }
+        { k: 'pick', t: 'Places in my town · أَمَاكِنُ فِي مَدِينَتِي', items: [['🏰', 'castle'], ['🚢', 'harbour'], ['🏟️', 'stadium'], ['🏥', 'hospital'], ['🏊', 'swimming pool']] }
       ],
       quiz: [
         ['You watch football at a ___.', ['stadium', 'factory', 'harbour'], 'stadium.'],
@@ -219,7 +219,7 @@
       learn: ['Parts of buildings: ceiling · floor · wall · roof · corner · corridor · stairs · steps · lift · escalator · entrance · exit.', 'Relative pronouns: who → people · which/that → things · where → places · when → times.', 'He’s the doctor who she saw. A stadium is the place where you watch matches. The book that/which I want. The time when you went.'],
       acts: [
         { k: 'match', t: 'Choose the relative pronoun', fixed: ['who', 'which', 'where', 'when'], pairs: [['the teacher ___ helped me', 'who'], ['the room ___ we eat', 'where'], ['the game ___ I like', 'which'], ['the day ___ we met', 'when'], ['the boy ___ won the race', 'who']] },
-        { k: 'pick', t: 'Parts of a building · أَجْزَاءُ الْمَبْنَى', items: [['🪜', 'stairs'], ['🛗', 'lift'], ['🚪', 'entrance'], ['🧱', 'wall'], ['🏠', 'roof']] }
+        { k: 'pick', t: 'Parts of a building · أَجْزَاءُ الْمَبْنَى', items: [['🪜', 'stairs'], ['🏢', 'lift'], ['🚪', 'entrance'], ['🧱', 'wall'], ['🏠', 'roof']] }
       ],
       quiz: [
         ['The guide ___ showed us was friendly.', ['who', 'where', 'when'], 'who for people.'],
@@ -342,7 +342,7 @@
       learn: ['Describing clothes: plain · patterned · spotted · striped · checked · colourful · comfortable · uncomfortable · baggy · smart · casual · formal.', 'Order: a long patterned dress · a smart white dishdasha.', 'Omani clothes: dishdasha, kumma, massar, and the women’s traditional dress.'],
       acts: [
         { k: 'match', t: 'Opposites', pairs: [['comfortable', 'uncomfortable'], ['casual', 'formal'], ['plain', 'patterned'], ['baggy', 'tight']] },
-        { k: 'pick', t: 'Patterns · النُّقُوشُ', items: [['🟦', 'plain'], ['🦓', 'striped'], ['🐞', 'spotted'], ['🏁', 'checked'], ['🌈', 'colourful']] }
+        { k: 'pick', t: 'Patterns · النُّقُوشُ', items: [['🟦', 'plain'], ['🦓', 'striped'], ['🐞', 'spotted'], ['🚩', 'checked'], ['🌈', 'colourful']] }
       ],
       quiz: [
         ['A shirt with lines is ___.', ['striped', 'spotted', 'plain'], 'striped = lines.'],
@@ -357,7 +357,7 @@
       learn: ['Clothes and accessories: sweatshirt · scarf · earrings · woolly hat · gloves · belt · bracelet · top · leggings · watch · crown · tie.', 'too + adjective = more than we want: The sweater is too plain.', 'not + adjective + enough = less than we need: These trousers aren’t smart enough. ✔ big enough.'],
       acts: [
         { k: 'match', t: 'Problem → too or not enough?', fixed: ['too', 'not … enough'], pairs: [['The shoes are small. I can’t wear them.', 'too'], ['The coat isn’t warm. I’m cold.', 'not … enough'], ['The bag is heavy. I can’t carry it.', 'too'], ['The shirt isn’t smart. It’s for a party.', 'not … enough']] },
-        { k: 'pick', t: 'Winter clothes · مَلَابِسُ الشِّتَاءِ', items: [['🧣', 'scarf'], ['🧤', 'gloves'], ['🧢', 'woolly hat'], ['👕', 'sweatshirt']] }
+        { k: 'pick', t: 'Winter clothes · مَلَابِسُ الشِّتَاءِ', items: [['🧥', 'scarf'], ['✋', 'gloves'], ['🧢', 'woolly hat'], ['👕', 'sweatshirt']] }
       ],
       quiz: [
         ['The sweatshirt is ___ small. She can’t wear it.', ['too', 'enough', 'very enough'], 'too = more than OK.'],
@@ -403,7 +403,7 @@
       learn: ['Outdoor equipment: bandage · penknife · compass · first-aid kit · camping stove · shelter · rope · matches · sleeping mat · plaster · rucksack · blanket.', 'The desert is hot in the day but cold at night.', 'Safety: never play with matches; an adult lights the stove.'],
       acts: [
         { k: 'match', t: 'Equipment → use', pairs: [['compass', 'find north'], ['plaster', 'cover a small cut'], ['rucksack', 'carry your things'], ['blanket', 'keep warm'], ['camping stove', 'cook food']] },
-        { k: 'pick', t: 'Pack your rucksack · جَهِّزْ حَقِيبَتَكَ', items: [['🧭', 'compass'], ['🩹', 'plaster'], ['🔦', 'torch'], ['💧', 'water'], ['🧥', 'warm jacket']] }
+        { k: 'pick', t: 'Pack your rucksack · جَهِّزْ حَقِيبَتَكَ', items: [['🧭', 'compass'], ['🩺', 'plaster'], ['💡', 'torch'], ['💧', 'water'], ['🧥', 'warm jacket']] }
       ],
       quiz: [
         ['You use a ___ to find the way.', ['compass', 'blanket', 'plaster'], 'compass.'],
@@ -418,7 +418,7 @@
       learn: ['Injuries and illnesses: break your arm · cut your finger · burn your hand · hurt your ankle · have a pain · fall over · have an accident.', 'What to do: keep warm · keep cool · take medicine · lie down · call an ambulance (999 in Oman).', 'Stay calm and tell an adult when someone is hurt.'],
       acts: [
         { k: 'match', t: 'Problem → what to do', pairs: [['cut your finger', 'put on a plaster'], ['have a fever', 'take medicine and lie down'], ['break your arm', 'call an ambulance'], ['feel cold', 'keep warm']] },
-        { k: 'pick', t: 'If someone is hurt, I… · إِذَا أُصِيبَ أَحَدٌ', items: [['😌', 'stay calm'], ['🗣️', 'tell an adult'], ['📞', 'call for help'], ['🩹', 'use the first-aid kit']] }
+        { k: 'pick', t: 'If someone is hurt, I… · إِذَا أُصِيبَ أَحَدٌ', items: [['😊', 'stay calm'], ['🗣️', 'tell an adult'], ['📞', 'call for help'], ['🩺', 'use the first-aid kit']] }
       ],
       quiz: [
         ['Omar fell over and hurt his ___.', ['ankle', 'finger', 'arm'], 'From the text.'],
@@ -433,7 +433,7 @@
       learn: ['some- (positive): someone · something · somewhere. any- (questions and negatives): anyone · anything · anywhere.', 'every- (all): everyone · everything · everywhere. no- (none): nobody/no one · nothing · nowhere.', 'Examples: I’m going somewhere hot. It’s sunny everywhere. Nothing is in my rucksack. Can you see anything?'],
       acts: [
         { k: 'match', t: 'Choose the pronoun', fixed: ['something', 'anything', 'everyone', 'nowhere'], pairs: [['There’s ___ in my bag. It’s heavy!', 'something'], ['Can you see ___?', 'anything'], ['___ came to the party. The room was full.', 'everyone'], ['I’ve got ___ to go. I’m staying home.', 'nowhere']] },
-        { k: 'pick', t: 'People, things or places?', items: [['🧑', 'someone / anyone / everyone / nobody'], ['📦', 'something / anything / everything / nothing'], ['📍', 'somewhere / anywhere / everywhere / nowhere']] }
+        { k: 'pick', t: 'People, things or places?', items: [['👦', 'someone / anyone / everyone / nobody'], ['📦', 'something / anything / everything / nothing'], ['📍', 'somewhere / anywhere / everywhere / nowhere']] }
       ],
       quiz: [
         ['Has ___ seen my compass?', ['anyone', 'someone', 'everyone'], 'any- in questions.'],
