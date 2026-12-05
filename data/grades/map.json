@@ -993,9 +993,13 @@
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 5/2/ict-g05-cls5-scistudent-p1.pdf",
+      "صف 5/2/ict-g05-cls5-sciactivity-p1.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g05-science.js"
     },
     {
      "id": "social",
