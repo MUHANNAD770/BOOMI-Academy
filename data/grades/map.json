@@ -931,8 +931,25 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      {
+       "file": "صف 5/3/ict-g05-cls5-arabic-p1.pdf",
+       "type": "student",
+       "grades": [
+        5
+       ],
+       "notes": "الفصل الأول (a): المحاور ١–٣"
+      },
+      {
+       "file": "صف 5/3/ict-g05-cls5-arabic-p2.pdf",
+       "type": "student",
+       "grades": [
+        5
+       ],
+       "notes": "الفصل الثاني (b): المحاور ٤–٦"
+      }
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 3",
@@ -944,7 +961,8 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g05-arabic.js"
     },
     {
      "id": "english",
