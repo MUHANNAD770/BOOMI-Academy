@@ -1395,9 +1395,13 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 9/7/ict-g09-cls9-islamic-s1-book.pdf",
+      "صف 9/7/ict-g09-cls9-islamic-s2-book.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g09-islamic.js"
     },
     {
      "id": "arabic",
