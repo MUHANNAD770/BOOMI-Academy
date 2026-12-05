@@ -1406,8 +1406,11 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 9/7/ict-g09-lugati-jamila-g9p1-classical.pdf",
+      "صف 9/6/ict-g09-lugati-jamila-g9p2-classical.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 4",
@@ -1419,7 +1422,8 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g09-arabic.js"
     },
     {
      "id": "english",
