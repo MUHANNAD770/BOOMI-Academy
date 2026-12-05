@@ -1279,9 +1279,13 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 8/4/ict-g08-cls8-islamic-p1.pdf",
+      "صف 8/4/ict-g08-cls8-islamic-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g08-islamic.js"
     },
     {
      "id": "arabic",
