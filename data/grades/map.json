@@ -818,15 +818,21 @@
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 4/4/ict-g04-cls4-4a-cb.pdf",
+      "صف 4/2/ict-g04-cls4-4b-cb.pdf",
+      "صف 4/2/ict-g04-cls4-4a-ab.pdf",
+      "صف 4/2/ict-g04-cls4-4b-ab.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g04-english.js"
     },
     {
      "id": "math",
