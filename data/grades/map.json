@@ -1177,8 +1177,11 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 7/4/ict-g07-lugati-jamila-g7p1-classical.pdf",
+      "صف 7/4/ict-g07-cls7-arabic-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 4",
@@ -1190,7 +1193,8 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g07-arabic.js"
     },
     {
      "id": "english",
