@@ -967,15 +967,21 @@
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 5/3/ict-g05-cls5-cb-5a.pdf",
+      "صف 5/3/ict-g05-cls5-activity-5a.pdf",
+      "صف 5/4/ict-g05-cls5-cb-5b.pdf",
+      "صف 5/4/ict-g05-cls5-cls5b-ab.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g05-english.js"
     },
     {
      "id": "math",
