@@ -1101,15 +1101,21 @@
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 6/2/ict-g06-cls6-mathstudent-p1.pdf",
+      "صف 6/3/ict-g06-math-nashat-cls6-p1.pdf",
+      "صف 6/1/ict-g06-cls6-f2-math-studentbook.pdf",
+      "صف 6/1/ict-g06-cls6-f2-math-exbook.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g06-math.js"
     },
     {
      "id": "science",
