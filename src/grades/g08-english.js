@@ -1,0 +1,348 @@
+/* src/grades/g08-english.js — الصف الثامن · اللغة الإنجليزية «Team Together Oman 8A»
+   المصدر: Class Book Oman 8A + Activity Book (الفصل الأول a)، وزارة التعليم – سلطنة عُمان.
+   ملاحظات النقل: tools/grades/g08/english/notes.md
+   المعرّف = g08-en-<رمز الكتاب>-<رقم الدرس داخل الكتاب>.
+   أنواع الأنشطة: pick · match · order · draw */
+(() => {
+  'use strict';
+  const U = [
+    { n: 1, sem: 1, bk: 'a', t: 'Our planet · كَوْكَبُنَا', ic: '1f30d', page: 10,
+      ask: 'Why is the weather changing? What can we do to protect our planet?',
+      goals: ['أُرَاجِعُ أَدَوَاتِ الِاسْتِفْهَامِ: Where, How many, When, Who, What, Why.', 'أُسَمِّي مُفْرَدَاتِ الْبِيئَةِ وَالطَّقْسِ الْمُتَطَرِّفِ.', 'أَسْتَخْدِمُ أَفْعَالَ الْإِلْزَامِ: should, must, need to, mustn’t, needn’t.', 'أَنْقُلُ الْأَسْئِلَةَ وَالْأَوَامِرَ بِالْكَلَامِ الْمَنْقُولِ، وَأُقَدِّمُ النَّصِيحَةَ، وَأَكْتُبُ تَقْرِيرًا عَنِ اسْتِبَانَةٍ.'],
+      concepts: ['the environment', 'extreme weather', 'modal verbs of obligation', 'reported questions and commands', 'silent letters'],
+      skills: ['reading a report', 'giving advice', 'writing a survey report'],
+      values: ['Protect the environment · أَحْمِي الْبِيئَةَ'] },
+    { n: 2, sem: 1, bk: 'a', t: 'Adventure sports · رِيَاضَاتُ الْمُغَامَرَةِ', ic: '1f3d4-fe0f', page: 40,
+      ask: 'Which exciting sport would you like to try? Is it safe?',
+      goals: ['أُسَمِّي رِيَاضَاتِ الْمُغَامَرَةِ: rock climbing, caving, abseiling, paragliding…', 'أَسْتَخْدِمُ الضَّمَائِرَ الِانْعِكَاسِيَّةَ: myself, yourself, themselves…', 'أُسَمِّي مُفْرَدَاتِ الْجُغْرَافِيَا، وَأَسْتَخْدِمُ الْمَاضِيَ التَّامَّ: had + past participle.', 'أَسْأَلُ عَمَّا يُفَضِّلُهُ الْآخَرُونَ بِـ would rather، وَأَكْتُبُ كُتَيِّبًا تَعْرِيفِيًّا.'],
+      concepts: ['extreme sports', 'reflexive pronouns', 'geography words', 'past perfect', 'sentence stress'],
+      skills: ['reading a brochure', 'saying what you prefer', 'writing a brochure'],
+      values: ['Safety first · السَّلَامَةُ أَوَّلًا'] },
+    { n: 3, sem: 1, bk: 'a', t: 'Spend or save? · أُنْفِقُ أَمْ أَدَّخِرُ؟', ic: '1f6cd-fe0f', page: 66,
+      ask: 'Do you prefer to spend your money or to save it? Why?',
+      goals: ['أُسَمِّي مُفْرَدَاتِ التَّسَوُّقِ: receipt, refund, queue, till, second-hand…', 'أُرَاجِعُ الْجُمْلَةَ الشَّرْطِيَّةَ الصِّفْرِيَّةَ وَالْأُولَى.', 'أَسْتَخْدِمُ الشَّرْطِيَّةَ الثَّانِيَةَ لِلْمَوَاقِفِ الْخَيَالِيَّةِ: If I could…, I’d….', 'أُقَدِّمُ شَكْوَى بِأَدَبٍ، وَأَكْتُبُ رَدًّا عَلَى رِسَالَةٍ إِلِكْتِرُونِيَّةٍ غَيْرِ رَسْمِيَّةٍ.'],
+      concepts: ['shopping', 'zero and first conditionals', 'imaginary situations', 'second conditional', 'large numbers', 'cause and effect'],
+      skills: ['reading an informal email', 'making a complaint', 'writing an email reply', 'explaining cause and effect'],
+      values: ['Spend wisely · أُنْفِقُ بِحِكْمَةٍ'] }
+  ];
+
+  const L = [
+    /* ============ Welcome + Unit 1 ============ */
+    { u: 1, t: 'Welcome: Let’s get started! · Question words', page: 10, ic: '1f4ac',
+      read: { t: 'The WOW! Magazine is back', p: ['The WOW! Team are making the World of Wonder! Magazine again this year. Readers from around the world write comments: one loves shopping, one is worried about stormy weather, and one wants to try an exciting sport.', 'The team members introduce themselves on the About Us page. Each one has a job: writing articles, taking photos, designing pages or answering readers’ questions. To find out more about people, we ask questions with Where, How many, When, Who, What and Why.'] },
+      learn: ['Where → place · When → time · Who → person · What → thing · Why → reason · How many → number.', 'Question order: question word + auxiliary + subject + verb: Where do you live?', 'Answer Why with because: Why do you like it? Because it’s exciting.'],
+      acts: [
+        { k: 'match', t: 'Question word → it asks about…', pairs: [['Where', 'a place'], ['When', 'a time'], ['Who', 'a person'], ['Why', 'a reason'], ['How many', 'a number'], ['What', 'a thing']] },
+        { k: 'order', t: 'Make the question', items: [['رَتِّبْ', 'Where|do|you|live?', 'Where do you live?'], ['رَتِّبْ', 'Why|is|the|weather|changing?', 'Why is the weather changing?']] }
+      ],
+      quiz: [
+        ['___ old are you? I’m thirteen.', ['How', 'What', 'Where'], 'How old.'],
+        ['___ is your favourite sport? Football.', ['What', 'Who', 'When'], 'A thing.'],
+        ['___ do you go to school? At 7 o’clock.', ['When', 'Where', 'Who'], 'Time.'],
+        ['___ is your best friend? Ali.', ['Who', 'What', 'Why'], 'A person.'],
+        ['___ brothers have you got? Two.', ['How many', 'How much', 'What'], 'A number.'],
+        ['___ do you like reading? Because it’s fun.', ['Why', 'Where', 'When'], 'A reason.']
+      ] },
+    { u: 1, t: 'The environment · الْبِيئَةُ', page: 15, ic: '267b-fe0f',
+      read: { t: 'What are we doing to our world?', p: ['Our planet has problems: pollution in the air and the sea, global warming, climate change and people who destroy the rainforests or waste energy.', 'But we can help! We can save water, plant trees, switch off lights, recycle plastic and paper, pick up rubbish and use renewable energy from the sun and the wind.'] },
+      learn: ['Problems: climate change · pollution · global warming · waste energy · destroy the rainforests.', 'Solutions: protect the environment · save water · plant trees · switch off lights · recycle · pick up rubbish · use renewable energy.', 'Renewable energy comes from the sun, wind and water — it doesn’t run out.'],
+      acts: [
+        { k: 'match', t: 'Problem or solution?', fixed: ['a problem', 'a solution'], pairs: [['pollution', 'a problem'], ['plant trees', 'a solution'], ['waste energy', 'a problem'], ['recycle', 'a solution'], ['global warming', 'a problem'], ['use renewable energy', 'a solution']] },
+        { k: 'pick', t: 'Things I can do to help our planet', items: [['💡', 'switch off lights'], ['🚰', 'save water'], ['🌳', 'plant trees'], ['♻️', 'recycle bottles']] }
+      ],
+      quiz: [
+        ['Energy from the sun and the wind is ___ energy.', ['renewable', 'wasted', 'polluted'], 'Vocabulary.'],
+        ['When you leave a room, ___ the lights.', ['switch off', 'switch on', 'waste'], 'Save energy.'],
+        ['Dirty air and water is called ___.', ['pollution', 'recycling', 'climate'], 'Vocabulary.'],
+        ['Cutting down trees can ___ the rainforests.', ['destroy', 'protect', 'plant'], 'A problem.'],
+        ['The Earth is getting hotter. This is ___.', ['global warming', 'a snowstorm', 'recycling'], 'Vocabulary.'],
+        ['Which is a way to protect the environment?', ['pick up rubbish', 'waste water', 'throw plastic in the sea'], 'A solution.']
+      ] },
+    { u: 1, t: 'Modal verbs of obligation · should / must / need to', page: 17, ic: '1f4a1',
+      read: { t: 'Let’s save energy at school!', p: ['Ali finds a competition online: which school can save the most energy? Eric thinks they should take part. They make a list: we must close doors, we mustn’t waste water, we need to switch off the lights when we leave a room.', 'Some things are a good idea (should), some are necessary (must / need to), some are not allowed (mustn’t) and some are not necessary (needn’t / don’t need to).'] },
+      learn: ['should / shouldn’t = advice: We should recycle. We shouldn’t throw away bottles.', 'must / need to = it is necessary: We must close doors. We need to switch off lights.', 'mustn’t = it is not allowed · needn’t / don’t need to = it is not necessary. After modals use the base verb (no to, no -s), except need to.'],
+      acts: [
+        { k: 'match', t: 'Modal → meaning', pairs: [['should', 'it’s a good idea'], ['must', 'it’s necessary'], ['mustn’t', 'it’s not allowed'], ['needn’t', 'it’s not necessary']] },
+        { k: 'order', t: 'Make the sentence', items: [['رَتِّبْ', 'We|mustn’t|waste|water.', 'We mustn’t waste water.'], ['رَتِّبْ', 'You|should|recycle|plastic|bottles.', 'You should recycle plastic bottles.']] }
+      ],
+      quiz: [
+        ['You ___ waste water. It’s very important.', ['mustn’t', 'needn’t', 'should'], 'Not allowed.'],
+        ['It’s cold. You ___ wear a coat.', ['should', 'mustn’t', 'shouldn’t'], 'Advice.'],
+        ['We ___ to switch off the lights when we leave.', ['need', 'must', 'should'], 'need to.'],
+        ['You ___ bring lunch. The school gives us lunch.', ['needn’t', 'mustn’t', 'must'], 'Not necessary.'],
+        ['Choose the correct sentence.', ['She must close the door.', 'She musts close the door.', 'She must to close the door.'], 'Base verb.'],
+        ['We ___ throw rubbish on the beach.', ['shouldn’t', 'should', 'need to'], 'Bad idea.']
+      ] },
+    { u: 1, t: 'Book club: A diary · Extreme weather · Reported speech', page: 20, ic: '1f30a',
+      read: { t: 'Dear Diary: the night of the cyclone', p: ['Khalid writes in his diary about a frightening night at his grandparents’ house. He asked his dad what a cyclone was. His dad told him not to worry — a cyclone is a very big storm. His grandpa asked if they knew what to do, then told everyone to go to the dining room.', 'The family put furniture in front of the doors and waited together while the wind and rain got louder. In the morning the storm had gone and everyone was safe. Extreme weather includes cyclones, tornadoes, sandstorms, heatwaves, droughts, floods, forest fires and tsunamis.'] },
+      learn: ['Extreme weather: cyclone · tornado · thunder and lightning · sandstorm · heatwave · drought · forest fire · volcano · tsunami · flood · hailstorm · snowstorm.', 'Reported questions: “What’s a cyclone?” → I asked my dad what a cyclone was. “Do you know what to do?” → He asked if we knew what to do.', 'Reported commands: “Don’t panic!” → He told me not to panic. “Go to the dining room.” → He told us to go to the dining room.'],
+      acts: [
+        { k: 'match', t: 'Weather → description', pairs: [['drought', 'no rain for a long time'], ['heatwave', 'very hot weather for days'], ['sandstorm', 'strong wind with sand'], ['flood', 'too much water on the land'], ['tornado', 'a spinning column of wind'], ['tsunami', 'a giant wave from the sea']] },
+        { k: 'match', t: 'Direct → reported', pairs: [['“Don’t panic!”', 'He told me not to panic.'], ['“What’s a cyclone?”', 'I asked what a cyclone was.'], ['“Do you know what to do?”', 'He asked if we knew what to do.'], ['“Close the windows.”', 'She told us to close the windows.']] }
+      ],
+      quiz: [
+        ['“Don’t go outside!” → Dad told us ___ outside.', ['not to go', 'don’t go', 'not go'], 'Negative command.'],
+        ['“Where is the torch?” → She asked where the torch ___.', ['was', 'is it', 'were'], 'Tense goes back.'],
+        ['“Are you OK?” → He asked ___ I was OK.', ['if', 'what', 'that'], 'Yes/no question → if.'],
+        ['No rain for many months is a ___.', ['drought', 'flood', 'hailstorm'], 'Vocabulary.'],
+        ['A very big storm with strong winds over the sea is a ___.', ['cyclone', 'heatwave', 'drought'], 'Vocabulary.'],
+        ['Khalid’s story is written as a ___.', ['diary', 'poem', 'brochure'], 'Text type.']
+      ] },
+    { u: 1, t: 'Culture: Climate change and animals · English in action: Giving advice', page: 24, ic: '1f422',
+      read: { t: 'Animals in danger', p: ['Climate change makes life hard for many animals. Hotter seas damage coral reefs, ice melts where polar bears hunt, and droughts make it difficult for desert animals to find food and water. Some animals become endangered.', 'In Oman, people protect the Arabian oryx, the Arabian tahr and green turtles. Students can help too: they can make an action plan, raise money, tell others and keep habitats clean. When we give advice, we say: I think you should…, Perhaps you ought to…, You could….'] },
+      learn: ['endangered = there are very few left and they could disappear.', 'Giving advice: I think you should… · Perhaps you ought to… · You could… · Why don’t you…?', 'Silent letters: we don’t say some letters: climb, know, write, island, listen, hour.'],
+      acts: [
+        { k: 'pick', t: 'Endangered animals of Oman and Arabia', items: [['🐢', 'green turtle'], ['🐐', 'Arabian tahr'], ['🦌', 'Arabian oryx'], ['🐆', 'Arabian leopard']] },
+        { k: 'match', t: 'Word → silent letter', pairs: [['climb', 'b'], ['know', 'k'], ['write', 'w'], ['island', 's'], ['listen', 't'], ['hour', 'h']] }
+      ],
+      quiz: [
+        ['An animal with very few left in the world is ___.', ['endangered', 'extinct', 'common'], 'Vocabulary.'],
+        ['Which phrase gives advice?', ['Perhaps you ought to…', 'I went to…', 'There was a…'], 'English in action.'],
+        ['“I think you ___ put a notice in the newsletter.”', ['should', 'mustn’t', 'didn’t'], 'Advice.'],
+        ['Which letter is silent in “know”?', ['k', 'n', 'w'], 'Silent letters.'],
+        ['Hotter seas can damage ___.', ['coral reefs', 'mountains', 'deserts'], 'Culture.'],
+        ['Which animal is protected in Oman?', ['the Arabian oryx', 'the polar bear', 'the panda'], 'Culture.']
+      ] },
+    { u: 1, t: 'Reading & writing: Plastic in the sea · A survey report', page: 28, ic: '1f4ca',
+      read: { t: 'Plastic pollution in our oceans', p: ['A report explains that millions of tonnes of plastic go into the sea every year. Sea animals like turtles think plastic bags are jellyfish and eat them; birds and fish get caught in nets and bottles. If we don’t change, there could be more plastic than fish in the sea one day.', 'A survey report has three paragraphs: the first describes the survey (who, what, how many people), the second gives the results with numbers and percentages, and the third gives a conclusion and recommendations.'] },
+      learn: ['Report language: Most students… · Half of the class… · Only a few… · 60% said that….', 'Paragraph 1: the survey · Paragraph 2: the results · Paragraph 3: conclusion and recommendations.', 'Use a clear title and facts, not stories.'],
+      acts: [
+        { k: 'order', words: 1, t: 'Put the parts of a survey report in order', items: [['رَتِّبْ', 'Title|Describe the survey|Give the results|Conclusion and recommendations', 'Title Describe the survey Give the results Conclusion and recommendations']] },
+        { k: 'match', t: 'Number → words', pairs: [['50%', 'half'], ['25%', 'a quarter'], ['100%', 'all'], ['0%', 'nobody'], ['75%', 'three quarters']] }
+      ],
+      quiz: [
+        ['Turtles sometimes eat plastic bags because they think they are ___.', ['jellyfish', 'fish eggs', 'rocks'], 'Reading.'],
+        ['The second paragraph of a survey report gives the ___.', ['results', 'title', 'story'], 'Writing.'],
+        ['“Half of the students” means ___.', ['50%', '25%', '100%'], 'Report language.'],
+        ['A report uses ___.', ['facts and numbers', 'dialogue', 'rhyme'], 'Text type.'],
+        ['The last paragraph gives ___.', ['recommendations', 'characters', 'a joke'], 'Conclusion.'],
+        ['Which is a good recommendation?', ['We should use fewer plastic bags.', 'Turtles are green.', 'I went to the beach.'], 'Recommendation.']
+      ] },
+    { u: 1, t: 'Graded readers: The Cyclone · At the Recycling Centre', page: 32, ic: '1f4da',
+      read: { t: 'Two stories about our planet', p: ['The Cyclone: after a cyclone hits the coast, Marwa and her dad go to clean the beach. Marwa finds a sea turtle with an injured flipper. A woman from the rescue centre bandages it and they carry it back to the sea. Seven weeks later, Marwa returns and sees baby turtles walking to the water.', 'At the Recycling Centre: Zaid’s class visits a recycling centre. A worker shows them conveyor belts that sort plastic. Zaid’s camera falls onto a belt, but the worker uses a magnet to get it back, because magnets pick up metal but not plastic.'] },
+      learn: ['Story elements: characters · setting · problem · solution.', 'Reported speech in stories: Zaid asked him what the conveyor belts did. Amjed told the children to be careful.', 'Values: helping animals, recycling, listening to safety instructions.'],
+      acts: [
+        { k: 'match', t: 'Character → story', fixed: ['The Cyclone', 'At the Recycling Centre'], pairs: [['Marwa', 'The Cyclone'], ['Zaid', 'At the Recycling Centre'], ['Laila from the rescue centre', 'The Cyclone'], ['Amjed the worker', 'At the Recycling Centre']] },
+        { k: 'order', words: 1, t: 'Put The Cyclone in order', items: [['رَتِّبْ', 'A cyclone hits the coast|Marwa finds an injured turtle|Laila bandages its flipper|They take it back to the sea|Baby turtles hatch', 'A cyclone hits the coast Marwa finds an injured turtle Laila bandages its flipper They take it back to the sea Baby turtles hatch']] }
+      ],
+      quiz: [
+        ['What was wrong with the turtle?', ['It had an injured flipper.', 'It was lost in the desert.', 'It was very old.'], 'The Cyclone.'],
+        ['Marwa came back to the beach after ___.', ['seven weeks', 'seven days', 'seven years'], 'The Cyclone.'],
+        ['The conveyor belts ___ the plastic.', ['sort', 'paint', 'cook'], 'Recycling Centre.'],
+        ['How did Amjed get the camera back?', ['with a magnet', 'with a net', 'with his hands'], 'Recycling Centre.'],
+        ['Magnets pick up ___ but not plastic.', ['metal', 'paper', 'glass'], 'Science.'],
+        ['Both stories are about ___.', ['protecting the environment', 'shopping', 'sport'], 'Theme.']
+      ] },
+
+    /* ============ Unit 2 ============ */
+    { u: 2, t: 'Extreme sports · رِيَاضَاتُ الْمُغَامَرَةِ', page: 41, ic: '1f3d4-fe0f',
+      read: { t: 'That exciting feeling', p: ['Some people love the feeling they get when they do an exciting sport. On land you can try rock climbing, horse riding, go-karting, motor racing, mountain biking, sandboarding, caving and abseiling.', 'In the water you can go diving, surfboarding or water skiing, and in the air you can go paragliding. Many of these sports need a helmet, special clothes and a trained instructor.'] },
+      learn: ['Land: rock climbing · horse riding · go-karting · motor racing · mountain biking · sandboarding · caving · abseiling.', 'Water: diving · surfboarding · water skiing. Air: paragliding.', 'Use go + -ing for most sports: go caving, go diving, go paragliding.'],
+      acts: [
+        { k: 'match', t: 'Sport → where?', fixed: ['on land', 'in water', 'in the air'], pairs: [['caving', 'on land'], ['diving', 'in water'], ['paragliding', 'in the air'], ['sandboarding', 'on land'], ['water skiing', 'in water'], ['abseiling', 'on land']] },
+        { k: 'pick', t: 'Safety equipment for extreme sports', items: [['⛑️', 'a helmet'], ['🥽', 'goggles'], ['🦺', 'a life jacket'], ['🧤', 'gloves']] }
+      ],
+      quiz: [
+        ['You go down a cliff on a rope. This is ___.', ['abseiling', 'diving', 'horse riding'], 'Vocabulary.'],
+        ['You explore caves. This is ___.', ['caving', 'surfboarding', 'go-karting'], 'Vocabulary.'],
+        ['You fly with a big wing. This is ___.', ['paragliding', 'water skiing', 'caving'], 'Vocabulary.'],
+        ['You ride a board down sand dunes. This is ___.', ['sandboarding', 'motor racing', 'diving'], 'Vocabulary.'],
+        ['Which sport happens under the sea?', ['diving', 'mountain biking', 'abseiling'], 'Vocabulary.'],
+        ['Many extreme sports need a ___.', ['helmet', 'receipt', 'till'], 'Safety.']
+      ] },
+    { u: 2, t: 'Reflexive pronouns · myself / yourself / themselves', page: 43, ic: '1fa7a',
+      read: { t: 'Eric hurt himself', p: ['Eric fell when he was rock climbing and hurt himself. Ali thinks children shouldn’t do extreme sports because they are dangerous, but Eric says they are fun if you are careful and learn with an instructor.', 'We use reflexive pronouns when the subject and the object are the same person: I hurt myself. We also use them to say that we did something alone, without help: Did you build it yourself?'] },
+      learn: ['I → myself · you → yourself / yourselves · he → himself · she → herself · it → itself · we → ourselves · they → themselves.', 'Same person: She taught herself to swim. They enjoyed themselves.', 'No help: I made the cake myself. (by myself = alone)'],
+      acts: [
+        { k: 'match', t: 'Pronoun → reflexive', pairs: [['I', 'myself'], ['he', 'himself'], ['she', 'herself'], ['we', 'ourselves'], ['they', 'themselves'], ['it', 'itself']] },
+        { k: 'order', t: 'Make the sentence', items: [['رَتِّبْ', 'Eric|hurt|himself|when|climbing.', 'Eric hurt himself when climbing.'], ['رَتِّبْ', 'Did|you|make|it|yourself?', 'Did you make it yourself?']] }
+      ],
+      quiz: [
+        ['She fell and hurt ___.', ['herself', 'himself', 'myself'], 'she → herself.'],
+        ['We enjoyed ___ at the camp.', ['ourselves', 'themselves', 'yourself'], 'we → ourselves.'],
+        ['The boys taught ___ to dive.', ['themselves', 'himself', 'ourselves'], 'they → themselves.'],
+        ['I painted my room ___.', ['myself', 'yourself', 'itself'], 'I → myself.'],
+        ['The cat is cleaning ___.', ['itself', 'herself', 'themselves'], 'it → itself.'],
+        ['Did you two make this ___?', ['yourselves', 'yourself', 'themselves'], 'plural you.']
+      ] },
+    { u: 2, t: 'Book club: An adventure story · Geography · Past perfect', page: 46, ic: '1f5fa-fe0f',
+      read: { t: 'The lost trail', p: ['A group of friends went hiking with a guidebook. After they had eaten their breakfast, they looked at the map and walked north through a wood and across a field. They hadn’t got very far before Hussain stopped — he had heard a strange noise in the valley.', 'An adventure story is usually exciting, has a problem to solve and takes place outdoors. The past perfect (had + past participle) shows which action happened first in the past.'] },
+      learn: ['Geography: north · south · east · west · sunrise · sunset · wood · field · valley · scenery · tide · bay.', 'Past perfect: had + past participle: They had seen the sunrise before they got to the cliffs.', 'The earlier action → past perfect; the later action → past simple. Negative: hadn’t + past participle.'],
+      acts: [
+        { k: 'match', t: 'Word → meaning', pairs: [['valley', 'low land between hills'], ['bay', 'part of the sea with land around it'], ['tide', 'the sea going in and out'], ['sunrise', 'when the sun comes up'], ['wood', 'a small forest'], ['scenery', 'what you see in nature']] },
+        { k: 'match', t: 'Which happened first?', pairs: [['After they had eaten, they left.', 'they ate'], ['When I arrived, the bus had gone.', 'the bus left'], ['She had packed her bag before she slept.', 'she packed']] }
+      ],
+      quiz: [
+        ['After they ___ breakfast, they went hiking.', ['had eaten', 'have eaten', 'eat'], 'Past perfect.'],
+        ['When we arrived, the film ___ started.', ['had already', 'has already', 'already'], 'Earlier action.'],
+        ['They ___ got very far before Hussain stopped.', ['hadn’t', 'haven’t', 'didn’t'], 'Negative.'],
+        ['The sun goes down at ___.', ['sunset', 'sunrise', 'tide'], 'Vocabulary.'],
+        ['Low land between two hills is a ___.', ['valley', 'field', 'bay'], 'Vocabulary.'],
+        ['The past perfect is formed with ___.', ['had + past participle', 'have + -ing', 'will + verb'], 'Grammar.']
+      ] },
+    { u: 2, t: 'Culture: Ready for something new? · English in action: Saying what you prefer', page: 50, ic: '1f3af',
+      read: { t: 'Unusual sports', p: ['Around the world people try unusual sports, such as sandboarding in the Sharqiyah Sands, caving in Oman’s mountains, or underwater hockey. Schools sometimes add a new sport to PE lessons to make students more active and confident.', 'When we choose, we ask about preferences: Would you rather go caving or abseiling? — I’d rather go caving. We can also make suggestions: I think we should go paragliding.'] },
+      learn: ['Would you rather + base verb + or + base verb? → I’d rather + base verb.', 'Suggestions: I think we should… · Let’s… · How about…?', 'Sentence stress in the past perfect: we stress the main verb: They’d already LEFT.'],
+      acts: [
+        { k: 'order', t: 'Make the question', items: [['رَتِّبْ', 'Would|you|rather|go|caving|or|diving?', 'Would you rather go caving or diving?']] },
+        { k: 'pick', t: 'Unusual sports for a PE poster', items: [['🏂', 'sandboarding'], ['🧗', 'climbing wall'], ['🤿', 'underwater hockey'], ['🏹', 'archery']] }
+      ],
+      quiz: [
+        ['Would you rather go diving ___ surfing?', ['or', 'and', 'but'], 'Choice.'],
+        ['I’d rather ___ in a hotel.', ['stay', 'to stay', 'staying'], 'Base verb.'],
+        ['“I’d rather” means ___.', ['I would prefer', 'I had to', 'I didn’t'], 'Meaning.'],
+        ['Which is a suggestion?', ['I think we should go paragliding.', 'I went paragliding.', 'Paragliding is in the air.'], 'English in action.'],
+        ['Sandboarding is popular in the ___ in Oman.', ['Sharqiyah Sands', 'Arabian Sea', 'city centre'], 'Culture.'],
+        ['The project is a ___ about an unusual sport.', ['poster', 'diary', 'receipt'], 'Project.']
+      ] },
+    { u: 2, t: 'Reading & writing: Adventure holidays · A brochure', page: 54, ic: '1f4d6',
+      read: { t: 'Choose your adventure!', p: ['A brochure describes adventure holidays: a mountain camp with rock climbing and abseiling, a coast holiday with diving and water skiing in a quiet bay, and a desert camp with sandboarding and stargazing. Each part says what you can do, where you stay and what to bring.', 'A good brochure starts with questions to make readers interested (Do you love excitement?), uses headings and exciting adjectives, gives useful information and ends with how to book.'] },
+      learn: ['Brochure features: questions at the start · headings · exciting adjectives · facts (place, price, equipment) · how to book.', 'Exciting adjectives: amazing · thrilling · breathtaking · unforgettable.', 'Use imperatives to persuade: Try… · Come and… · Book now!'],
+      acts: [
+        { k: 'pick', t: 'Features of a good brochure', items: [['❓', 'questions to start'], ['🔠', 'headings'], ['✨', 'exciting adjectives'], ['📞', 'how to book']] },
+        { k: 'match', t: 'Person → best holiday', pairs: [['Sara loves the sea.', 'the coast holiday'], ['Omar likes climbing.', 'the mountain camp'], ['Huda wants to see the stars.', 'the desert camp']] }
+      ],
+      quiz: [
+        ['A brochure often starts with ___ to make readers interested.', ['questions', 'a receipt', 'a list of names'], 'Writing.'],
+        ['Which is an exciting adjective?', ['thrilling', 'ordinary', 'boring'], 'Vocabulary.'],
+        ['“Book now!” is an example of ___.', ['an imperative', 'the past perfect', 'a question'], 'Grammar.'],
+        ['A good place for diving is a quiet ___.', ['bay', 'valley', 'field'], 'Reading.'],
+        ['A brochure is written to ___.', ['persuade and inform', 'tell a sad story', 'report a survey'], 'Purpose.'],
+        ['Headings help readers to ___.', ['find information quickly', 'sleep', 'make a complaint'], 'Layout.']
+      ] },
+    { u: 2, t: 'Graded readers: A Sandboarding Adventure · A Rock Climbing Adventure', page: 58, ic: '1f985',
+      read: { t: 'Two adventures in Oman', p: ['A Sandboarding Adventure: Laith and his sister Aliyah have a sandboarding lesson in the Sharqiyah Sands. They wear goggles, knee pads and helmets. Aliyah finds a bracelet in the sand, and the instructor recognises it — it belongs to a girl from his earlier lesson, so they return it.', 'A Rock Climbing Adventure: Adil and Sultan go rock climbing with their dad in the north of Oman. They find a baby falcon that has fallen from its nest. Adil climbs carefully and puts it back, and the mother falcon flies to her baby.'] },
+      learn: ['Past perfect in stories: Laith had wanted to go sandboarding for a long time.', 'Reflexive pronouns: Don’t hurt yourself!', 'Values: honesty (returning lost things) and kindness to animals.'],
+      acts: [
+        { k: 'match', t: 'Character → story', fixed: ['Sandboarding', 'Rock Climbing'], pairs: [['Laith and Aliyah', 'Sandboarding'], ['Adil and Sultan', 'Rock Climbing'], ['a lost bracelet', 'Sandboarding'], ['a baby falcon', 'Rock Climbing']] },
+        { k: 'order', words: 1, t: 'Put the rock climbing story in order', items: [['رَتِّبْ', 'They got up early|They climbed the cliff|Sultan saw a baby falcon|Adil put it back in the nest|The mother flew to her baby', 'They got up early They climbed the cliff Sultan saw a baby falcon Adil put it back in the nest The mother flew to her baby']] }
+      ],
+      quiz: [
+        ['Where did Laith and Aliyah go sandboarding?', ['the Sharqiyah Sands', 'the north of Oman', 'a shopping mall'], 'Reader 1.'],
+        ['What did Aliyah find?', ['a bracelet', 'a falcon', 'a camera'], 'Reader 1.'],
+        ['What did Sultan see on the cliff?', ['a baby falcon', 'a bracelet', 'a turtle'], 'Reader 2.'],
+        ['Adil put the falcon back in its ___.', ['nest', 'bag', 'cave'], 'Reader 2.'],
+        ['“They had seen the sunrise before they got to the cliffs.” Which happened first?', ['seeing the sunrise', 'getting to the cliffs', 'both together'], 'Past perfect.'],
+        ['Returning the bracelet shows ___.', ['honesty', 'laziness', 'anger'], 'Values.']
+      ] },
+
+    /* ============ Unit 3 + Learning Club ============ */
+    { u: 3, t: 'Shopping · التَّسَوُّقُ', page: 67, ic: '1f6d2',
+      read: { t: 'In the shop', p: ['When things are on sale, they are cheaper. Customers wait in a queue at the till, then pay with a bank card or with contactless. The shop assistant gives them a receipt.', 'If something is broken or the wrong size, you can take it back with the receipt and get a refund or exchange it. Some people prefer online shopping; others like second-hand shops because things are cheaper and it’s good for the planet.'] },
+      learn: ['People: customer · shop assistant. Places/things: till · queue · receipt · bank card.', 'Actions: pay with contactless · get a refund · exchange · online shopping.', 'on sale = cheaper than usual · second-hand = used before by someone else.'],
+      acts: [
+        { k: 'match', t: 'Word → meaning', pairs: [['receipt', 'paper that shows what you paid'], ['refund', 'money you get back'], ['queue', 'a line of people waiting'], ['till', 'where you pay in a shop'], ['second-hand', 'used before'], ['exchange', 'swap for another item']] },
+        { k: 'match', t: 'Person or thing?', fixed: ['a person', 'a thing'], pairs: [['customer', 'a person'], ['receipt', 'a thing'], ['shop assistant', 'a person'], ['bank card', 'a thing']] }
+      ],
+      quiz: [
+        ['You get a ___ after you pay.', ['receipt', 'queue', 'customer'], 'Vocabulary.'],
+        ['The shoes were broken, so I got a ___.', ['refund', 'till', 'sale'], 'Vocabulary.'],
+        ['People wait in a ___ to pay.', ['queue', 'refund', 'receipt'], 'Vocabulary.'],
+        ['A person who buys things is a ___.', ['customer', 'shop assistant', 'till'], 'Vocabulary.'],
+        ['When things are ___, they are cheaper.', ['on sale', 'second-hand', 'contactless'], 'Vocabulary.'],
+        ['You touch your card on the machine. You pay with ___.', ['contactless', 'a queue', 'a receipt'], 'Vocabulary.']
+      ] },
+    { u: 3, t: 'Zero and first conditionals (revision)', page: 69, ic: '1f9fe',
+      read: { t: 'Manar loves shopping, Rosie doesn’t', p: ['Manar invites Rosie to go shopping, but Rosie doesn’t like it — she prefers bookshops. Manar always buys her trainers online: if something isn’t big enough, you can send it back. Rosie worries: if we all buy everything online, shops will close.', 'The zero conditional talks about things that are always true. The first conditional talks about a real possible situation in the future.'] },
+      learn: ['Zero conditional: If + present simple, present simple: If you heat ice, it melts.', 'First conditional: If + present simple, will + base verb: If I go shopping on Saturday, I’ll buy a new game.', 'unless = if not: You can’t get a refund unless you have the receipt.'],
+      acts: [
+        { k: 'match', t: 'Start → end', pairs: [['If you heat water to 100°C,', 'it boils.'], ['If I save my money,', 'I’ll buy a bike.'], ['If it rains tomorrow,', 'we’ll stay at home.'], ['If you don’t have a receipt,', 'you can’t get a refund.']] },
+        { k: 'order', t: 'Make the sentence', items: [['رَتِّبْ', 'If|I|go|shopping,|I’ll|buy|a|game.', 'If I go shopping, I’ll buy a game.']] }
+      ],
+      quiz: [
+        ['If it ___ tomorrow, we’ll stay at home.', ['rains', 'will rain', 'rained'], 'First conditional.'],
+        ['If you heat ice, it ___.', ['melts', 'will melted', 'melted'], 'Zero conditional.'],
+        ['If I save money, I ___ a new phone.', ['will buy', 'buy', 'bought'], 'will + verb.'],
+        ['The first conditional talks about ___.', ['a real future possibility', 'an imaginary situation', 'a finished past action'], 'Use.'],
+        ['You can’t get a refund ___ you have the receipt.', ['unless', 'if', 'because'], 'unless = if not.'],
+        ['If we all shop online, shops ___ close.', ['will', 'would', 'did'], 'Result.']
+      ] },
+    { u: 3, t: 'Book club: A poem · Imaginary situations · Second conditional', page: 72, ic: '1f680',
+      read: { t: 'If I could…', p: ['The Book Club text is a poem in which children answer imaginary questions: If you could travel back in time, what would you do? One would go to ancient Egypt to see the pyramids when they were new. Another would go into space, walk on the Moon and look down at Earth.', 'These situations are not real now — they are wishes and dreams. We talk about them with the second conditional.'] },
+      learn: ['Imaginary situations: go into space · become a school principal · travel the world · donate to a charity · have a lot of money · travel back in time · be an inventor · be invisible · win a cup.', 'Second conditional: If + past simple, would (’d) + base verb: If I had a lot of money, I’d donate to a charity.', 'With be we often use were / could: If I were invisible…, If I could fly….'],
+      acts: [
+        { k: 'match', t: 'Real or imaginary?', fixed: ['first conditional (real)', 'second conditional (imaginary)'], pairs: [['If it rains, I’ll take an umbrella.', 'first conditional (real)'], ['If I were invisible, I’d…', 'second conditional (imaginary)'], ['If I study, I’ll pass.', 'first conditional (real)'], ['If I could fly, I’d…', 'second conditional (imaginary)']] },
+        { k: 'draw', t: 'Write three sentences: If I could…, I’d…. Choose from: go into space, travel back in time, be an inventor.' }
+      ],
+      quiz: [
+        ['If I ___ a lot of money, I’d donate to a charity.', ['had', 'have', 'will have'], 'Past simple in the if-clause.'],
+        ['If I could travel back in time, I ___ go to ancient Egypt.', ['would', 'will', 'did'], 'would + verb.'],
+        ['The second conditional is for ___ situations.', ['imaginary', 'always true', 'past'], 'Use.'],
+        ['If you could become a film character, what character ___ you choose?', ['would', 'will', 'do'], 'Question.'],
+        ['“I’d” in “I’d walk on the Moon” means ___.', ['I would', 'I had', 'I did'], 'Contraction.'],
+        ['The Book Club text is a ___.', ['poem', 'brochure', 'report'], 'Text type.']
+      ] },
+    { u: 3, t: 'Culture: Interesting markets · English in action: Making a complaint', page: 76, ic: '1f3ea',
+      read: { t: 'Markets around the world', p: ['Markets are colourful places to shop. Muttrah Souq in Muscat sells frankincense, silver and fabrics; Nizwa’s Friday market is famous for goats and cattle; other countries have floating markets on boats and night markets with street food.', 'Sometimes a product has a problem. We make a polite complaint: I’m afraid I have a complaint about this jacket. It’s torn. Please could I have a refund, or could I exchange it?'] },
+      learn: ['Making a complaint: I’m afraid I have a complaint about… · It doesn’t work / It’s broken / It’s the wrong size. · Could I have a refund? · Could I exchange it?', 'Be polite: use please, could, I’m afraid.', 'Strong and weak forms: in fast speech would becomes ’d and could /kəd/.'],
+      acts: [
+        { k: 'order', words: 1, t: 'Put the complaint in order', items: [['رَتِّبْ', 'Good morning|I’m afraid I have a complaint|This jacket is torn|Could I have a refund, please?|Thank you very much', 'Good morning I’m afraid I have a complaint This jacket is torn Could I have a refund, please? Thank you very much']] },
+        { k: 'pick', t: 'Things you can buy in Muttrah Souq', items: [['🪔', 'incense burners'], ['💍', 'silver jewellery'], ['🧣', 'fabrics'], ['🌿', 'frankincense']] }
+      ],
+      quiz: [
+        ['Which is a polite complaint?', ['I’m afraid I have a complaint about this.', 'Give me my money now!', 'This shop is terrible.'], 'English in action.'],
+        ['“Could I ___ it for a smaller size?”', ['exchange', 'queue', 'refund'], 'Vocabulary.'],
+        ['Muttrah Souq is in ___.', ['Muscat', 'Salalah', 'Sur'], 'Culture.'],
+        ['A floating market sells things from ___.', ['boats', 'planes', 'trains'], 'Culture.'],
+        ['To be polite we use ___.', ['please and could', 'shouting', 'no greeting'], 'Manners.'],
+        ['The project is a tourist ___ about markets.', ['leaflet', 'diary', 'poem'], 'Project.']
+      ] },
+    { u: 3, t: 'Reading & writing: An informal email · Writing a reply', page: 80, ic: '1f4e7',
+      read: { t: 'Hi Nawal!', p: ['A girl replies to her friend Nawal, who has visited a huge new shopping centre. She writes that she is jealous: if she could, she would get on a plane and come right now. She asks questions about the shops and tells her friend what she bought at the weekend.', 'An informal email has a subject line, a friendly greeting (Hi…), short paragraphs, questions to the reader, contractions (I’m, it’s) and a friendly ending (See you soon! Love,…).'] },
+      learn: ['Informal email: To / From / Subject · Hi + name · answer the questions in the email · ask your own questions · Write soon! / Bye for now.', 'Informal language: contractions, exclamation marks, phrases like guess what! and I can’t wait!', 'Reply to every point in the friend’s email.'],
+      acts: [
+        { k: 'match', t: 'Informal or formal?', fixed: ['informal', 'formal'], pairs: [['Hi Zainab!', 'informal'], ['Dear Sir or Madam,', 'formal'], ['See you soon!', 'informal'], ['Yours faithfully,', 'formal'], ['Guess what!', 'informal']] },
+        { k: 'draw', t: 'Write a short reply to a friend who asked: “What’s your favourite shop and why? What did you buy last weekend?”' }
+      ],
+      quiz: [
+        ['An informal email usually starts with ___.', ['Hi + name', 'Dear Sir', 'To whom it may concern'], 'Greeting.'],
+        ['Which is a good subject line?', ['Next weekend!', 'Hi', 'Thank you'], 'Subject.'],
+        ['Informal emails often use ___.', ['contractions', 'very long formal words', 'no questions'], 'Style.'],
+        ['“If I could, I’d come right now” uses the ___.', ['second conditional', 'first conditional', 'zero conditional'], 'Grammar.'],
+        ['Which is an informal ending?', ['Write soon!', 'Yours faithfully,', 'Kind regards, Manager'], 'Ending.'],
+        ['In a reply you should ___.', ['answer your friend’s questions', 'ignore the email', 'write a poem'], 'Writing.']
+      ] },
+    { u: 3, t: 'Graded readers: A Surprise at the Bookshop · The School Trip', page: 84, ic: '1f4d6',
+      read: { t: 'Shopping and space', p: ['A Surprise at the Bookshop: Dana and Hanan go to the mall so Dana can exchange some headphones. In the bookshop they see a long queue — Dana’s favourite author is signing her new book! Dana thinks: if I became an author, I’d love to visit bookshops too.', 'The School Trip: Basil interviews the school principal for the school radio: if you could do any job in the world, what would you do? Then the class visits a planetarium, a special theatre with a dome ceiling that shows films about space.'] },
+      learn: ['Second conditional in questions: If you had a wish, would you rather…?', 'Shopping words in stories: exchange · receipt · till · queue · contactless.', 'A planetarium = a theatre with a dome where you watch shows about space.'],
+      acts: [
+        { k: 'match', t: 'Detail → story', fixed: ['Bookshop', 'School Trip'], pairs: [['headphones', 'Bookshop'], ['school radio', 'School Trip'], ['an author signing books', 'Bookshop'], ['a planetarium', 'School Trip']] },
+        { k: 'pick', t: 'Questions Basil could ask in an interview', items: [['🎤', 'If you could do any job, what would you do?'], ['🌍', 'Would you rather travel the world or go into space?'], ['📚', 'What is your favourite book?'], ['🏫', 'Why did you become a principal?']] }
+      ],
+      quiz: [
+        ['Why did Dana go to the mall?', ['to exchange headphones', 'to buy a bike', 'to see a film'], 'Reader 1.'],
+        ['Why was there a long queue?', ['An author was signing books.', 'Things were free.', 'The till was broken.'], 'Reader 1.'],
+        ['Dana paid for the book with ___.', ['contactless', 'a cheque', 'gold'], 'Reader 1.'],
+        ['Basil interviews the principal for the school ___.', ['radio', 'newspaper', 'film'], 'Reader 2.'],
+        ['A planetarium has a ___ ceiling.', ['dome', 'glass', 'wooden'], 'Reader 2.'],
+        ['Where would Basil go in space?', ['the moon', 'the sun', 'Mars'], 'Reader 2.']
+      ] },
+    { u: 3, t: 'WOW! Learning Club: Large numbers · Environmental problems · Science: Cause and effect', page: 92, ic: '1f52c',
+      read: { t: 'Think like a scientist', p: ['We say large numbers with and after hundred: 450 = four hundred and fifty, 835 = eight hundred and thirty-five, 1,000 = one thousand, 10,000 = ten thousand.', 'Scientists explain how or why something happens. Burning fossil fuels gives off gases that cause air pollution and global warming. Cutting down forests means fewer trees to clean the air, and plastic rubbish damages soil and kills plants and animals. We can’t solve this by ourselves — we must work together.'] },
+      learn: ['Numbers: 101 = one hundred and one · 770 = seven hundred and seventy.', 'Cause and effect: This is causing pollution. This happens because of global warming. As a result,… / so….', 'Reflexive after by: by myself = alone: I can’t save them by myself.'],
+      acts: [
+        { k: 'match', t: 'Number → words', pairs: [['101', 'one hundred and one'], ['450', 'four hundred and fifty'], ['835', 'eight hundred and thirty-five'], ['10,000', 'ten thousand'], ['200', 'two hundred']] },
+        { k: 'match', t: 'Cause → effect', pairs: [['burning fossil fuels', 'air pollution'], ['cutting down forests', 'fewer trees to clean the air'], ['plastic rubbish in the soil', 'dying plants'], ['global warming', 'melting ice']] }
+      ],
+      quiz: [
+        ['How do you say 450?', ['four hundred and fifty', 'four fifty hundred', 'forty-five hundred and'], 'Large numbers.'],
+        ['10,000 is ___.', ['ten thousand', 'one thousand', 'one hundred thousand'], 'Large numbers.'],
+        ['Burning fossil fuels causes ___.', ['air pollution', 'clean air', 'more forests'], 'Cause and effect.'],
+        ['“This happens ___ global warming.”', ['because of', 'so', 'by myself'], 'Cause.'],
+        ['I can’t do it by ___. I need help.', ['myself', 'me', 'my'], 'by + reflexive.'],
+        ['Scientists explain ___ something happens.', ['how or why', 'who or whose', 'when only'], 'Think like a scientist.']
+      ] }
+  ];
+
+  const BK = {}, cnt = {};
+  U.forEach(u => { BK[u.n] = u.bk; });
+  L.forEach((l, i) => {
+    const b = BK[l.u]; cnt[b] = (cnt[b] || 0) + 1;
+    l.id = 'g08-en-' + b + '-' + String(cnt[b]).padStart(2, '0'); l.i = i;
+  });
+  window.GradeData = window.GradeData || {};
+  window.GradeData['g08/english'] = {
+    grade: 8, subject: 'english', name: 'اللُّغَةُ الْإِنْجِلِيزِيَّةُ', units: U, lessons: L,
+    source: 'Class Book Team Together Oman 8A with Activity Book — Ministry of Education, Sultanate of Oman'
+  };
+})();
