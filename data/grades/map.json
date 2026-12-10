@@ -1683,15 +1683,19 @@
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "ict-g11-cls11-mathadvancestd-p1.pdf",
+      "ict-g11-cls11-mathadvancestd-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g11-math.js"
     },
     {
      "id": "physics",
