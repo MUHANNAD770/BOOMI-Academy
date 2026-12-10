@@ -1466,9 +1466,17 @@
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 9/3/ict-g09-cls9-student-p1-bio.pdf",
+      "صف 9/3/ict-g09-cls9-student-p1-chemistry.pdf",
+      "صف 9/3/ict-g09-cls9-student-p1-physics.pdf",
+      "صف 9/1/ict-g09-cls9-bio-p2-student.pdf",
+      "صف 9/2/ict-g09-cls9-chem-p2-student.pdf",
+      "صف 9/2/ict-g09-cls9-phys-p2-student.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g09-science.js"
     },
     {
      "id": "social",
