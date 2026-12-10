@@ -1513,9 +1513,13 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 10/Islamic_g10p1_Classical(2).pdf",
+      "صف 10/7/ict-g10-islamic-g10p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g10-islamic.js"
     },
     {
      "id": "arabic",
