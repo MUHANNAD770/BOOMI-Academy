@@ -1700,9 +1700,13 @@
     {
      "id": "physics",
      "name": "الفيزياء",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "ict-g11-cls11-phys-p1.pdf",
+      "ict-g11-cls11-phys-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g11-physics.js"
     },
     {
      "id": "chemistry",
