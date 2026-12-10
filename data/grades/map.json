@@ -1524,8 +1524,11 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 10/ict-g10-lugati-jamila-g10p1-classical.pdf",
+      "صف 10/7/ict-g10-lugati-jamila-g10p2-classical.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 5",
@@ -1537,7 +1540,8 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g10-arabic.js"
     },
     {
      "id": "english",
