@@ -1767,9 +1767,13 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/9/ict-g12-cls12-islamiya-p1.pdf",
+      "صف 12/9/ict-g12-islamic-g12p2-classical.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-islamic.js"
     },
     {
      "id": "arabic",
