@@ -1632,9 +1632,13 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 11/9/ict-g11-cls11-p1-islamic.pdf",
+      "صف 11/9/ict-g11-islamic-g11p2-classical.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g11-islamic.js"
     },
     {
      "id": "arabic",
