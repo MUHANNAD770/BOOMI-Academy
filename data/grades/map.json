@@ -1599,9 +1599,13 @@
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 10/3/ict-g10-cls10-social-p1.pdf",
+      "صف 10/2/ict-g10-cls10-social-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g10-social.js"
     },
     {
      "id": "life_skills",
