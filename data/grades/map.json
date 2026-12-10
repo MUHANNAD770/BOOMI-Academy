@@ -1733,9 +1733,14 @@
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 11/4/ict-g11-cls11-watani.pdf",
+      "صف 11/1/ict-g11-cls11-hadhara-alislamia.pdf",
+      "صف 11/5/ict-g11-geograp-iktisad-g11-classical.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g11-social.js"
     },
     {
      "id": "life_skills",
