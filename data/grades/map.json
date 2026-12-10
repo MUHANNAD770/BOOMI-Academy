@@ -1584,9 +1584,17 @@
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 10/4/ict-g10-cls10-bio-sb-p1.pdf",
+      "صف 10/4/ict-g10-cls10-bio-talib-p2.pdf",
+      "صف 10/4/ict-g10-cls10-chem-sb-p1.pdf",
+      "صف 10/3/ict-g10-cls10-chem-sb-p2.pdf",
+      "صف 10/5/ict-g10-cls10-phys-sb-p1.pdf",
+      "صف 10/3/ict-g10-cls10-physics-talib-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g10-science.js"
     },
     {
      "id": "social",
