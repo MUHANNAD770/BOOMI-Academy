@@ -1481,9 +1481,12 @@
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 9/3/ict-g09-cls9-social-studies-p1.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g09-social.js"
     },
     {
      "id": "life_skills",
