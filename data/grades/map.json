@@ -1643,8 +1643,12 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 11/ict-g11-muunis-g11p1-vol1-classical.pdf",
+      "صف 11/8/ict-g11-cls11-arabicmunes-p2.pdf",
+      "صف 11/9/ict-g11-mufeed-g11-classical.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 5",
@@ -1656,7 +1660,8 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g11-arabic.js"
     },
     {
      "id": "english",
