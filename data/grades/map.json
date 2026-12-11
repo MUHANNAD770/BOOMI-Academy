@@ -1838,9 +1838,13 @@
     {
      "id": "chemistry",
      "name": "الكيمياء",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/5/ict-g12-cls12-chem-p1.pdf",
+      "صف 12/4/ict-g12-cls12-chem-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-chemistry.js"
     },
     {
      "id": "biology",
