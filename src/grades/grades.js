@@ -115,8 +115,9 @@
     if (!isOpen(d, i)) return lockPage(k, i);
     const l = d.lessons[i], u = d.units.find(x => x.n === l.u), ls = d.lessons.filter(x => x.u === l.u), n = ls.indexOf(l) + 1;
     const first = n === 1;
+    const qctl = window.Quran ? Quran.readCtl(l.t) : '';
     const read = l.read ? `<div class="gr-box gr-read"><h3>${I('1f4d6')} أَقْرَأُ / أَسْتَمِعُ: ${l.read.t}</h3>
-        <button class=alt onclick="grReadAll('${k}',${i})">🔊 ${fm('اسْتَمِعْ', 'اسْتَمِعِي')} إِلَى النَّصِّ كَامِلًا</button>
+        ${qctl || `<button class=alt onclick="grReadAll('${k}',${i})">🔊 ${fm('اسْتَمِعْ', 'اسْتَمِعِي')} إِلَى النَّصِّ كَامِلًا</button>`}
         ${l.read.p.map((p, j) => `<p class=gr-par dir=auto onclick="grSayPar('${k}',${i},${j})">${p} <span class=gr-spk>🔊</span></p>`).join('')}</div>` : '';
     const learn = `<div class="gr-box gr-learn"><h3>${I('1f4a1')} أَتَعَلَّمُ</h3><ul>${l.learn.map(t => `<li dir=auto onclick="grSay(this)">${t}</li>`).join('')}</ul></div>`;
     const acts = `<div class="gr-box gr-acts"><h3>${I('270f')} الْأَنْشِطَةُ</h3><div class=gr-actlist>${l.acts.map((a, j) => `<button class=gr-act onclick="gradeAct('${k}',${i},${j})">${I(ACT_IC[a.k] || '2b50')}<span><small>النَّشَاطُ ${N(j + 1)}</small><b>${a.t}</b></span>${actDone(l, j) ? '<i>✓</i>' : ''}</button>`).join('')}</div></div>`;
@@ -126,7 +127,7 @@
     const sc = window.P && P.sc ? P.sc[l.id] : null;
     page('gr-lesson', `<button class=link onclick="gradeSubject('${k}')">← ${d.name}</button>
       <div class="gr-lhead gr-panel">${I(l.ic)}<div><small>الْوَحْدَةُ ${N(u.n)}: ${u.t} • الدَّرْسُ ${N(n)}</small><h2>${l.t}</h2></div></div>
-      ${unitBox}${read}${window.Quran ? Quran.lessonBox(l.t) : ''}${learn}${acts}
+      ${unitBox}${read}${window.Quran && !(l.read && qctl) ? Quran.lessonBox(l.t) : ''}${learn}${acts}
       <button class="big gr-go" onclick="gradeQuiz('${k}',${i})">${I('1f3c6')} ${fm('اخْتَبِرْ نَفْسَكَ', 'اخْتَبِرِي نَفْسَكِ')} (${N(l.quiz.length)} أَسْئِلَةٍ)${sc != null ? ` • ${fm('أَفْضَلُ نَتِيجَةٍ', 'أَفْضَلُ نَتِيجَةٍ')} ${N(sc)}/${N(l.quiz.length)}` : ''}</button>
       <p class=gr-src>📘 ${l.src || 'كِتَابُ الطَّالِبِ'}: الْفَصْلُ الدِّرَاسِيُّ ${u.sem === 1 ? 'الْأَوَّلُ' : 'الثَّانِي'}، صَفْحَةُ ${N(l.page)}</p>${bookBtns(k, u, l)}`);
   }
@@ -136,7 +137,11 @@
     return B.length ? `<div class=gr-books><p class=mut>${fm('حُلَّ', 'حُلِّي')} تَمَارِينَ الْكِتَابِ نَفْسِهِ: صَفْحَةُ ${N(l.page)} فِي ${l.src || 'كِتَابِ الطَّالِبِ'}</p>${B.map(b => `<a class="alt gr-book" href="${b.id[0] === '@' ? 'https://ict.moe.gov.om/book/PDF/' + b.id.slice(1) + '/index.html' : 'https://drive.google.com/file/d/' + b.id + '/view'}" target=_blank rel=noopener>📖 ${fm('افْتَحْ', 'افْتَحِي')}: ${b.t}</a>`).join('')}</div>` : '';
   }
   window.grSay = el => sayAr(el.textContent);
-  window.grSayPar = (k, i, j) => sayAr(data(k).lessons[i].read.p[j]);
+  /* في دروس السور: الفقرة التي فيها آيات يتلوها القارئ (من تنزيل)، وغيرها يُقرأ آليًّا */
+  window.grSayPar = (k, i, j) => {
+    const l = data(k).lessons[i], p = l.read.p[j];
+    if (window.Quran && Quran.find(l.t)) Quran.playPara(l.t, p, () => sayAr(p)); else sayAr(p);
+  };
   window.grReadAll = (k, i) => { const r = data(k).lessons[i].read; sayAr(r.t + '. ' + r.p.join(' ')); };
 
   /* ---------- الأنشطة ---------- */
