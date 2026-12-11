@@ -544,14 +544,22 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 .qr .qr-mushaf{background:var(--gr-read)}
 .qr .qr-bs,.qr .qr-txt{font-family:'Amiri Quran','Amiri','Traditional Arabic','Noto Naskh Arabic',serif;color:var(--gr-ink)}
 .qr .qr-bs{text-align:center;font-size:1.7rem;margin:6px 0 14px;padding:6px;border-radius:14px}
-.qr .qr-ay{border-bottom:1px dashed var(--gr-tline);padding:10px 6px;border-radius:14px;transition:background .25s}
-.qr .qr-ay:last-child{border-bottom:0}
-.qr .qr-txt{font-size:1.65rem;line-height:2.5;margin:0;text-align:justify}
+.qr .qr-ay{cursor:pointer;border-radius:10px;padding:2px 3px;transition:background .25s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.qr .qr-ay:hover{background:var(--gr-chip)}
+.qr .qr-sel,.qr .qr-mark{background:#ffe2cf;color:#3a1d0b}.qr .qr-sel .qr-end,.qr .qr-mark .qr-end{color:#3a1d0b}
+.qr .qr-sheet{position:fixed;inset-inline:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;max-height:55vh;overflow:auto;margin:0 auto;max-width:640px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.qr .qr-sh-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qr .qr-x{font:inherit;font-size:1.1rem;border:0;background:transparent;color:var(--gr-ink);cursor:pointer;padding:4px 8px}
+.qr .qr-txt{font-size:1.65rem;line-height:2.6;margin:0;text-align:justify}
+.qr .qr-mushaf{padding-bottom:40px}
 .qr .qr-end{white-space:nowrap;color:var(--gr-ink);opacity:.85}
 .qr .qr-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .qr .qr-tools button{font:inherit;font-size:.85rem;padding:5px 10px;border-radius:12px;border:1.5px solid var(--gr-tline);background:var(--gr-tile);color:var(--gr-ink);cursor:pointer}
 .qr .qr-taf{background:var(--gr-learn);color:var(--gr-ink);border-radius:12px;padding:8px 12px;margin:8px 0 0;line-height:1.9}
-.qr .qr-playing{background:var(--gr-on);outline:2px solid var(--gr-tline)}
+.qr .qr-playing{background:var(--gr-on);box-shadow:0 0 0 2px var(--gr-tline)}
 .qr .qr-nav{display:flex;justify-content:space-between;gap:8px;margin:10px 0}
 .gr .qr-lesson .qr-btns .big{flex:1 1 220px}
 @media (max-width:420px){.qr .qr-txt{font-size:1.45rem;line-height:2.3}.qr .qr-list{grid-template-columns:1fr}}
+.qr .qr-tabs{display:flex;gap:8px;margin:8px 0}
+.qr .qr-tabs button{flex:1;font:inherit;font-weight:800;padding:10px;border-radius:14px;border:2px solid var(--gr-tline);background:var(--gr-tile);color:var(--gr-ink);cursor:pointer}
+.qr .qr-tabs button.on{background:#ffe2cf;border-color:#ff7a3d;color:#3a1d0b}
