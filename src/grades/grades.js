@@ -49,7 +49,8 @@
   const data = k => { const d = (window.GradeData || {})[k]; if (d && !d._safe) { d.lessons.forEach(safeTags); d._safe = 1; } return d; };
   const isDone = id => !!(window.P && P.done && P.done[id]);
   const doneCount = d => d.lessons.filter(l => isDone(l.id)).length;
-  const isOpen = (d, i) => !!(i === 0 || (window.P && P.unlockAll) || isDone(d.lessons[i].id) || isDone(d.lessons[i - 1].id));
+  /* كل دروس الصفوف الدراسية مفتوحة دائمًا (لا قفل): يختار الطالب أي درس في أي وحدة */
+  const isOpen = () => true;
   const passOf = n => Math.ceil(n * PASS_RATIO);
   const lt = l => l.short || l.t;
 
@@ -84,12 +85,14 @@
     if (!d) return grades();
     const total = d.lessons.length, dn = doneCount(d);
     let sem = 0;
+    /* الوحدة المفتوحة تلقائيًا: أول وحدة فيها درس لم يُتقَن بعد */
+    const nl = d.lessons.find(l => !isDone(l.id)), nextU = nl ? nl.u : -1;
     const units = d.units.map(u => {
       const ls = d.lessons.filter(l => l.u === u.n);
       const semH = u.sem !== sem ? `<h3 class=gr-cyc>الْفَصْلُ الدِّرَاسِيُّ ${u.sem === 1 ? 'الْأَوَّلُ' : 'الثَّانِي'}</h3>` : '';
       sem = u.sem;
       const udn = ls.filter(l => isDone(l.id)).length;
-      return `${semH}<details class="gr-unit"${ls.some(l => isOpen(d, l.i) && !isDone(l.id)) ? ' open' : ''}><summary>${I(u.ic)}<span><b>الْوَحْدَةُ ${N(u.n)}: ${u.t}</b><small>${N(udn)}/${N(ls.length)} ${fm('أَتْقَنْتَ', 'أَتْقَنْتِ')}</small></span></summary>
+      return `${semH}<details class="gr-unit"${u.n === nextU ? ' open' : ''}><summary>${I(u.ic)}<span><b>الْوَحْدَةُ ${N(u.n)}: ${u.t}</b><small>${N(udn)}/${N(ls.length)} ${fm('أَتْقَنْتَ', 'أَتْقَنْتِ')}</small></span></summary>
         <p class=gr-ask>${I('2753')} ${u.ask}</p>
         <div class=qx-path>${ls.map(l => card({ c: l.i, ic: I(l.ic), t: `${N(ls.indexOf(l) + 1)}. ${lt(l)}`, s: isDone(l.id) ? `${fm('أَتْقَنْتَ', 'أَتْقَنْتِ')} ✓ • ${N(P.sc[l.id] || 0)}/${N(l.quiz.length)}` : 'قِرَاءَةٌ • أَنْشِطَةٌ • اخْتِبَارٌ', locked: !isOpen(d, l.i), go: `gradeLesson('${k}',${l.i})` })).join('')}</div>
       </details>`;

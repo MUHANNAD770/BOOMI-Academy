@@ -21,6 +21,10 @@
     { id: 'Abdul_Basit_Murattal_192kbps', n: 'عَبْد الْبَاسِط عَبْد الصَّمَد' }
   ];
   const AUDIO = 'https://everyayah.com/data/';
+  /* بداية كل جزء من الأجزاء الثلاثين [سورة، آية] — مصحف المدينة */
+  const JUZ = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+  const JN = ['الْأَوَّلُ','الثَّانِي','الثَّالِثُ','الرَّابِعُ','الْخَامِسُ','السَّادِسُ','السَّابِعُ','الثَّامِنُ','التَّاسِعُ','الْعَاشِرُ','الْحَادِي عَشَرَ','الثَّانِي عَشَرَ','الثَّالِثَ عَشَرَ','الرَّابِعَ عَشَرَ','الْخَامِسَ عَشَرَ','السَّادِسَ عَشَرَ','السَّابِعَ عَشَرَ','الثَّامِنَ عَشَرَ','التَّاسِعَ عَشَرَ','الْعِشْرُونَ','الْحَادِي وَالْعِشْرُونَ','الثَّانِي وَالْعِشْرُونَ','الثَّالِثُ وَالْعِشْرُونَ','الرَّابِعُ وَالْعِشْرُونَ','الْخَامِسُ وَالْعِشْرُونَ','السَّادِسُ وَالْعِشْرُونَ','السَّابِعُ وَالْعِشْرُونَ','الثَّامِنُ وَالْعِشْرُونَ','التَّاسِعُ وَالْعِشْرُونَ','الثَّلَاثُونَ'];
+  const juzOf = (s, a) => { let j = 0; JUZ.forEach((x, i) => { if (s > x[0] || (s === x[0] && a >= x[1])) j = i; }); return j + 1; };
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (_) { return null; } };
   const rec = () => { const r = ls('qr-rec'); return RECITERS.some(x => x.id === r) ? r : RECITERS[0].id; };
   const pad = n => String(n).padStart(3, '0');
@@ -131,11 +135,19 @@
     const mine = g ? gradeSurahs(g) : [];
     const mineH = mine.length ? `<div class="gr-box qr-mine"><h3>${ICON('1f3eb')} سُوَرُ مَنْهَجِ الصَّفِّ ${N(g)}</h3><div class=qr-chips>${mine.map(f =>
       `<button onclick="quranSurah(${f.s},${f.a})"><b>${f.name}</b><small>${rng(f)}</small></button>`).join('')}</div></div>` : '';
-    const list = NAMES.map((n, i) => `<button class=qr-item data-k="${E(sk(n))} ${i + 1}" onclick="quranSurah(${i + 1})"><span class=qr-num>${N(i + 1)}</span><span class=qr-nm><b>سُورَةُ ${n}</b><small>${MADANI.has(i + 1) ? 'مَدَنِيَّةٌ' : 'مَكِّيَّةٌ'} • ${N(COUNTS[i])} آيَةً</small></span></button>`).join('');
+    const list = NAMES.map((n, i) => `<button class=qr-item data-k="${E(sk(n))} ${i + 1}" onclick="quranSurah(${i + 1})"><span class=qr-num>${N(i + 1)}</span><span class=qr-nm><b>سُورَةُ ${n}</b><small>${MADANI.has(i + 1) ? 'مَدَنِيَّةٌ' : 'مَكِّيَّةٌ'} • ${N(COUNTS[i])} آيَةً • الْجُزْءُ ${N(juzOf(i + 1, 1))}</small></span></button>`).join('');
     page('qr-home', head('الْقُرْآنُ', 'الْكَرِيمُ', fm('اقْرَأْ وَاسْتَمِعْ وَتَدَبَّرْ: ١١٤ سُورَةً بِالتِّلَاوَةِ وَالتَّفْسِيرِ', 'اقْرَئِي وَاسْتَمِعِي وَتَدَبَّرِي: ١١٤ سُورَةً بِالتِّلَاوَةِ وَالتَّفْسِيرِ'), 'home()') +
       `${mineH}<input id=qr-q class=qr-search type=search placeholder="🔍 ابْحَثْ عَنْ سُورَةٍ بِاسْمِهَا أَوْ رَقْمِهَا" oninput="quranFilter(this.value)">
-      <div class=qr-list id=qr-list>${list}</div>${credits()}`);
+      <div class=qr-tabs role=tablist><button id=qr-t1 class=on onclick="quranTab(1)">📜 السُّوَرُ (١١٤)</button><button id=qr-t2 onclick="quranTab(2)">📚 الْأَجْزَاءُ (٣٠)</button></div>
+      <div class=qr-list id=qr-list>${list}</div>
+      <div class=qr-list id=qr-juz hidden>${JUZ.map((x, i) => `<button class=qr-item onclick="quranSurah(${x[0]},${x[1]})"><span class=qr-num>${N(i + 1)}</span><span class=qr-nm><b>الْجُزْءُ ${JN[i]}</b><small>يَبْدَأُ مِنْ سُورَةِ ${NAMES[x[0] - 1]}${x[1] > 1 ? ' • الْآيَةُ ' + N(x[1]) : ''}</small></span></button>`).join('')}</div>${credits()}`);
   }
+  window.quranTab = n => {
+    const L = document.getElementById('qr-list'), J = document.getElementById('qr-juz'), q = document.getElementById('qr-q');
+    if (!L || !J) return;
+    L.hidden = n !== 1; J.hidden = n !== 2; if (q) q.hidden = n !== 1;
+    document.getElementById('qr-t1').classList.toggle('on', n === 1); document.getElementById('qr-t2').classList.toggle('on', n === 2);
+  };
   window.quranFilter = v => {
     const q = sk(String(v || '').trim()).replace(/^سوره\s*/, ''), qd = AR(q);
     document.querySelectorAll('#qr-list .qr-item').forEach(b => { const k = b.dataset.k; b.style.display = !q || k.includes(q) || k.split(' ').pop() === qd ? '' : 'none'; });
@@ -146,7 +158,7 @@
   async function quranSurah(s, a) {
     s = Math.min(114, Math.max(1, +s || 1)); a = +a || 0;
     font();
-    page('qr-surah', head('سُورَةُ', NAMES[s - 1], `${MADANI.has(s) ? 'مَدَنِيَّةٌ' : 'مَكِّيَّةٌ'} • ${N(COUNTS[s - 1])} آيَةً`, 'quran()') + `<div id=qr-body><p class=mut>…</p></div>`);
+    page('qr-surah', head('سُورَةُ', NAMES[s - 1], `${MADANI.has(s) ? 'مَدَنِيَّةٌ' : 'مَكِّيَّةٌ'} • ${N(COUNTS[s - 1])} آيَةً • الْجُزْءُ ${N(juzOf(s, 1))}`, 'quran()') + `<div id=qr-body><p class=mut>…</p></div>`);
     let d;
     try { d = await load(s); } catch (_) {
       const b = document.getElementById('qr-body');
@@ -157,24 +169,36 @@
     if (!body) return;
     const opts = RECITERS.map(r => `<option value="${r.id}"${r.id === rec() ? ' selected' : ''}>${r.n}</option>`).join('');
     const reps = [1, 2, 3, 5, 10].map(n => `<option value=${n}>${n === 1 ? 'مَرَّةً وَاحِدَةً' : N(n) + ' مَرَّاتٍ'}</option>`).join('');
-    const ay = d.a.map((t, i) => `<div class=qr-ay id=qr-a${i + 1}>
-        <p class=qr-txt>${E(t)} <span class=qr-end>﴿${N(i + 1)}﴾</span></p>
-        <div class=qr-tools><button onclick="quranPlay(${s},${i + 1},${i + 1})" aria-label="اسْتِمَاعٌ إِلَى الْآيَةِ ${i + 1}">▶ اسْتَمِعْ</button><button onclick="quranPlay(${s},${i + 1},${d.a.length})">⏬ مِنْ هُنَا</button><button onclick="quranTafsir(${i + 1})">📖 التَّفْسِيرُ</button></div>
-        <p class=qr-taf hidden><b>التَّفْسِيرُ الْمُيَسَّرُ:</b> ${E(d.t[i])}</p></div>`).join('');
+    /* السورة نصًّا متصلًا كالمصحف؛ أزرار الآية (الاستماع والتفسير) مخفية وتظهر عند الضغط على الآية */
+    QS.cur = { s, d, sel: 0 };
+    const ay = d.a.map((t, i) => `<span class=qr-ay id=qr-a${i + 1} role=button tabindex=0 onclick="quranPick(${i + 1})">${E(t)} <span class=qr-end>﴿${N(i + 1)}﴾</span></span> `).join('');
     body.innerHTML = `<div class="gr-box gr-panel qr-ctl">
         <label>🎙️ الْقَارِئُ: <select id=qr-rec onchange="quranRec(this.value)">${opts}</select></label>
         <label>🔁 تَكْرَارُ كُلِّ آيَةٍ: <select id=qr-rep>${reps}</select></label>
-        <div class=qr-btns><button class=big onclick="quranPlay(${s},1,${d.a.length})">▶ ${fm('اسْتَمِعْ', 'اسْتَمِعِي')} إِلَى السُّورَةِ</button><button class=alt onclick="QuranAudio.stop()">⏹ إِيقَافٌ</button>
-        <button class=alt onclick="quranTafsirAll()">📖 إِظْهَارُ التَّفْسِيرِ / إِخْفَاؤُهُ</button></div>
+        <div class=qr-btns><button class=big onclick="quranPlay(${s},1,${d.a.length})">▶ ${fm('اسْتَمِعْ', 'اسْتَمِعِي')} إِلَى السُّورَةِ</button><button class=alt onclick="QuranAudio.stop()">⏹ إِيقَافٌ</button></div>
+        <p class=mut>👆 ${fm('اضْغَطْ', 'اضْغَطِي')} عَلَى أَيِّ آيَةٍ لِتَظْهَرَ أَزْرَارُ الِاسْتِمَاعِ إِلَيْهَا وَتَفْسِيرِهَا.</p>
         <p id=qr-status class=qr-status aria-live=polite></p></div>
-      <div class="gr-box qr-mushaf">${d.b ? `<p class=qr-bs>${E(d.b)}</p>` : ''}${ay}</div>
+      <div class="gr-box qr-mushaf">${d.b ? `<p class=qr-bs>${E(d.b)}</p>` : ''}<p class=qr-txt>${ay}</p></div>
+      <div id=qr-sheet class="qr-sheet gr-panel" hidden></div>
       <div class=qr-nav>${s > 1 ? `<button class=alt onclick="quranSurah(${s - 1})">→ سُورَةُ ${NAMES[s - 2]}</button>` : '<span></span>'}${s < 114 ? `<button class=alt onclick="quranSurah(${s + 1})">سُورَةُ ${NAMES[s]} ←</button>` : ''}</div>
       <button class=link onclick="quran()">← فِهْرِسُ السُّوَرِ</button>${credits()}`;
-    if (a > 1) { const el = document.getElementById('qr-a' + a); el && setTimeout(() => el.scrollIntoView({ block: 'center' }), 60); }
+    if (a > 1) { const el = document.getElementById('qr-a' + a); if (el) { el.classList.add('qr-mark'); setTimeout(() => el.scrollIntoView({ block: 'center' }), 60); } }
   }
+  const QS = { cur: null };
+  window.quranPick = i => {
+    const c = QS.cur, sh = document.getElementById('qr-sheet');
+    if (!c || !sh) return;
+    document.querySelectorAll('.qr-sel').forEach(x => x.classList.remove('qr-sel'));
+    if (c.sel === i && !sh.hidden) { c.sel = 0; sh.hidden = true; return; }
+    c.sel = i;
+    const el = document.getElementById('qr-a' + i); el && el.classList.add('qr-sel');
+    sh.innerHTML = `<div class=qr-sh-top><b>سُورَةُ ${NAMES[c.s - 1]} • الْآيَةُ ${N(i)}</b><button class=qr-x onclick="quranPick(${i})" aria-label="إِغْلَاقٌ">✕</button></div>
+      <div class=qr-tools><button onclick="quranPlay(${c.s},${i},${i})">▶ ${fm('اسْتَمِعْ', 'اسْتَمِعِي')} إِلَى الْآيَةِ</button><button onclick="quranPlay(${c.s},${i},${c.d.a.length})">⏬ ${fm('اسْتَمِعْ', 'اسْتَمِعِي')} مِنْ هُنَا</button><button onclick="quranTafsir()">📖 التَّفْسِيرُ</button></div>
+      <p class=qr-taf hidden><b>التَّفْسِيرُ الْمُيَسَّرُ:</b> ${E(c.d.t[i - 1])}</p>`;
+    sh.hidden = false;
+  };
   window.quranRec = v => { ls('qr-rec', v); QuranAudio.stop(); };
-  window.quranTafsir = i => { const el = document.querySelector('#qr-a' + i + ' .qr-taf'); if (el) el.hidden = !el.hidden; };
-  window.quranTafsirAll = () => { const all = [...document.querySelectorAll('.qr-taf')]; const show = all.some(x => x.hidden); all.forEach(x => { x.hidden = !show; }); };
+  window.quranTafsir = () => { const el = document.querySelector('#qr-sheet .qr-taf'); if (el) el.hidden = !el.hidden; };
   window.quranPlay = (s, a, b) => {
     const rep = +(document.getElementById('qr-rep') || {}).value || 1;
     const st = document.getElementById('qr-status');
