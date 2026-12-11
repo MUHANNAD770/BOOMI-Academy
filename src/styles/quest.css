@@ -513,3 +513,16 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 /* زر الكتاب */
 .gr .gr-books{display:flex;flex-direction:column;gap:8px;align-items:center;margin:0 0 16px}
 .gr .gr-book{display:inline-block;text-decoration:none;text-align:center}
+/* الصفوف: كل نص يقع فوق خلفية المشهد يوضع على لوحة بلون ثابت وتباين واضح (الوضعان الفاتح والداكن) */
+.gr .gr-panel,.gr .ltr-end,.gr .lock-screen,.gr .gr-breath,.gr .gr-why:not(:empty){background:var(--gr-box);color:var(--gr-ink);border:2px solid var(--gr-tline);border-radius:20px;padding:12px 16px;margin:10px 0;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.gr .gr-panel h2,.gr .gr-panel p,.gr .gr-q,.gr .gr-at,.gr .ltr-end h2,.gr .ltr-end p,.gr .lock-screen h2,.gr .gr-breath p,.gr .gr-why{color:var(--gr-ink)}
+.gr .gr-panel .mut,.gr .gr-lhead small{color:var(--gr-ink);opacity:.75;margin:0 0 4px}
+.gr .gr-panel .gr-qbar{background:var(--gr-tline);margin:6px 0 10px}
+.gr .gr-panel .gr-q,.gr .gr-panel .gr-at{margin:4px 0}
+.gr .gr-cyc{display:inline-block;background:var(--gr-box);color:var(--gr-ink);border:2px solid var(--gr-tline);border-radius:14px;padding:6px 14px}
+.gr .gr-src{background:var(--gr-box);color:var(--gr-ink);border-radius:12px;padding:6px 10px;opacity:1}
+.gr .link{display:inline-block;background:var(--gr-box);color:var(--gr-ink);border:2px solid var(--gr-tline);border-radius:999px;padding:6px 14px;margin:6px 0}
+.gr .gr-bar{background:var(--gr-tline)}
+.gr .gr-unit{background:var(--gr-box);border-color:var(--gr-tline);color:var(--gr-ink)}
+.gr .gr-unit summary b,.gr .gr-unit summary span,.gr .gr-ask{color:var(--gr-ink)}
+.gr .gr-unit summary small{color:var(--gr-ink);opacity:.75}
