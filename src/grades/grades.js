@@ -29,13 +29,16 @@
     islamic: ['التَّرْبِيَةُ الْإِسْلَامِيَّةُ', '1f54c'], arabic: ['اللُّغَةُ الْعَرَبِيَّةُ', '1f4d6'], english: ['اللُّغَةُ الْإِنْجِلِيزِيَّةُ', '1f1ec-1f1e7'],
     math: ['الرِّيَاضِيَّاتُ', '1f522'], science: ['الْعُلُومُ', '1f52c'], identity: ['الْهُوِيَّةُ وَالْمُوَاطَنَةُ', '1f1f4-1f1f2'],
     social: ['الدِّرَاسَاتُ الِاجْتِمَاعِيَّةُ', '1f30d'], life_skills: ['الْمَهَارَاتُ الْحَيَاتِيَّةُ', '1f9e9'], ict: ['تَقْنِيَةُ الْمَعْلُومَاتِ', '1f4bb'],
-    physics: ['الْفِيزِيَاءُ', '1f9f2'], chemistry: ['الْكِيمْيَاءُ', '2697'], biology: ['الْأَحْيَاءُ', '1f9ec']
+    physics: ['الْفِيزِيَاءُ', '1f9f2'], chemistry: ['الْكِيمْيَاءُ', '2697'], biology: ['الْأَحْيَاءُ', '1f9ec'],
+    math_basic: ['الرِّيَاضِيَّاتُ الْأَسَاسِيَّةُ', '1f9ee'], env_science: ['الْعُلُومُ الْبِيئِيَّةُ', '1f33f'], sci_culture: ['الثَّقَافَةُ الْعِلْمِيَّةُ', '1f52c'], geo_tech: ['الْجُغْرَافِيَا وَالتِّقَانَاتُ الْحَدِيثَةُ', '1f5fa-fe0f']
   };
   /* مواد كل صف: «الهوية والمواطنة» هو اسم مادة الدراسات الاجتماعية في كتب الصفوف الأول إلى الرابع؛ والمهارات الحياتية لا تُدرَّس في الصفوف 1–4 فلا تظهر لها خانة */
+  /* مواد الصفين 11 و12 الإضافية تظهر فقط إن وُجد ملفها (ليست كل المواد في الصفين) */
+  const OPT = ['math_basic', 'env_science', 'sci_culture', 'geo_tech'];
   const subjectsOf = g => {
-    const base = ['islamic', 'arabic', 'english', 'math'];
-    const mid = g >= 11 ? ['physics', 'chemistry', 'biology'] : ['science'];
-    return [...base, ...mid, g <= 4 ? 'identity' : 'social', ...(g >= 5 ? ['life_skills'] : []), 'ict'];
+    const base = ['islamic', 'arabic', 'english', 'math', ...(g >= 11 ? ['math_basic'] : [])];
+    const mid = g >= 11 ? ['physics', 'chemistry', 'biology', 'env_science', 'sci_culture', 'geo_tech'] : ['science'];
+    return [...base, ...mid, g <= 4 ? 'identity' : 'social', ...(g >= 5 ? ['life_skills'] : []), 'ict'].filter(s => !OPT.includes(s) || data(key(g, s)));
   };
   const key = (g, s) => 'g' + String(g).padStart(2, '0') + '/' + s;
   const data = k => (window.GradeData || {})[k];
@@ -63,7 +66,7 @@
     g = +g || 1;
     if (window.P && +P.grade !== g) { P.grade = g; save(); }
     const L = subjectsOf(g).map((s, i) => {
-      const d = data(key(g, s)), [t, ic] = SUBJ[s];
+      const d = data(key(g, s)), [t0, ic] = SUBJ[s], t = s === 'math' && g >= 11 ? 'الرِّيَاضِيَّاتُ الْمُتَقَدِّمَةُ' : t0;
       return d ? card({ c: i, ic: I(ic), t, s: `${N(d.lessons.length)} دَرْسًا • ${N(d.units.length)} وَحَدَاتٍ`, n: doneCount(d) || 0, go: `gradeSubject('${key(g, s)}')` })
                : card({ c: i, ic: I(ic), t, s: 'قَرِيبًا', locked: 1 });
     }).join('');
