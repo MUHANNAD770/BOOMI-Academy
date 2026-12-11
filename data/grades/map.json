@@ -1264,9 +1264,13 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 7/1/ict-g07-it-g7p2-classical.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g07-ict.js",
+     "note": "ملف الجزء الأول (ict-g07-cls7-it-p1.pdf) صفحة واحدة فارغة؛ بُني الفصل الثاني فقط."
     }
    ]
   },
