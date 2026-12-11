@@ -510,3 +510,15 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 .gr .gr-act,.gr .gr-pk,.gr .gr-tiles button,.gr .gr-tri>div{background:var(--gr-tile);color:var(--gr-ink);border-color:var(--gr-tline)}
 .gr .gr-act b,.gr .gr-act small,.gr .gr-pk b{color:var(--gr-ink)}.gr .gr-act small{opacity:.8}
 .gr .gr-tri span{background:var(--gr-chip);color:var(--gr-ink)}.gr .gr-pk.on{background:var(--gr-on)}.gr .gr-slot span{background:var(--gr-slot);color:var(--gr-ink)}
+/* تمارين كتابية وزر الكتاب */
+.gr .gr-ex{background:var(--gr-learn)}
+.gr .gr-exq{border-top:1px dashed var(--gr-tline);padding:8px 0}.gr .gr-exq:first-of-type{border-top:0}
+.gr .gr-exq p{margin:4px 0;font-size:1.1rem;line-height:1.8;color:var(--gr-ink)}
+.gr .gr-exrow{display:flex;gap:8px;align-items:center}
+.gr .gr-exrow input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:9px 12px;border-radius:12px;border:2px solid var(--gr-tline);background:var(--gr-tile);color:var(--gr-ink)}
+.gr .gr-exrow button{margin:0;white-space:nowrap}
+.gr .gr-exa{min-height:0;font-size:1rem}.gr .gr-exa.ok{color:#1f9d55}.gr .gr-exa.no{color:#c77700}
+:root[data-theme="dark"] .gr .gr-exa.ok{color:#7ee2a8}:root[data-theme="dark"] .gr .gr-exa.no{color:#ffc56b}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]) .gr .gr-exa.ok{color:#7ee2a8}:root:not([data-theme=light]) .gr .gr-exa.no{color:#ffc56b}}
+.gr .gr-books{display:flex;flex-direction:column;gap:8px;align-items:center;margin:0 0 16px}
+.gr .gr-book{display:inline-block;text-decoration:none;text-align:center}

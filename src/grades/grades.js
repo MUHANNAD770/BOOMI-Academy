@@ -118,10 +118,30 @@
     const sc = window.P && P.sc ? P.sc[l.id] : null;
     page('gr-lesson', `<button class=link onclick="gradeSubject('${k}')">← ${d.name}</button>
       <div class=gr-lhead>${I(l.ic)}<div><small>الْوَحْدَةُ ${N(u.n)}: ${u.t} • الدَّرْسُ ${N(n)}</small><h2>${l.t}</h2></div></div>
-      ${unitBox}${read}${learn}${acts}
+      ${unitBox}${read}${learn}${acts}${exBox(k, i, l)}
       <button class="big gr-go" onclick="gradeQuiz('${k}',${i})">${I('1f3c6')} ${fm('اخْتَبِرْ نَفْسَكَ', 'اخْتَبِرِي نَفْسَكِ')} (${N(l.quiz.length)} أَسْئِلَةٍ)${sc != null ? ` • ${fm('أَفْضَلُ نَتِيجَةٍ', 'أَفْضَلُ نَتِيجَةٍ')} ${N(sc)}/${N(l.quiz.length)}` : ''}</button>
-      <p class=gr-src>📘 كِتَابُ الطَّالِبِ: الْفَصْلُ الدِّرَاسِيُّ ${u.sem === 1 ? 'الْأَوَّلُ' : 'الثَّانِي'}، صَفْحَةُ ${N(l.page)}</p>`);
+      <p class=gr-src>📘 كِتَابُ الطَّالِبِ: الْفَصْلُ الدِّرَاسِيُّ ${u.sem === 1 ? 'الْأَوَّلُ' : 'الثَّانِي'}، صَفْحَةُ ${N(l.page)}</p>${bookBtns(k, u, l)}`);
   }
+  /* زر «افتح الكتاب»: يفتح نسخة الكتاب الأصلية (روابط عمان سكول في src/grades/books.js) ليحل الطالب تمارين الكتاب نفسها */
+  function bookBtns(k, u, l) {
+    const B = ((window.GradeBooks || {})[k] || {})[u.sem] || [];
+    return B.length ? `<div class=gr-books><p class=mut>${fm('حُلَّ', 'حُلِّي')} تَمَارِينَ الْكِتَابِ نَفْسِهِ: صَفْحَةُ ${N(l.page)} فِي كِتَابِ الطَّالِبِ</p>${B.map(b => `<a class="alt gr-book" href="https://drive.google.com/file/d/${b.id}/view" target=_blank rel=noopener>📖 ${fm('افْتَحْ', 'افْتَحِي')}: ${b.t}</a>`).join('')}</div>` : '';
+  }
+  /* تمارين كتابية: يكتب الطالب الجواب بنفسه (من l.ex إن وُجدت، وإلا من أسئلة الدرس) ثم يتحقق */
+  const exOf = l => l.ex || l.quiz.map(q => [q[0], q[1][0], q[2]]);
+  const norm = t => String(t).replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\s.,،؛;:!?؟'’"«»()]/g, '').toLowerCase();
+  function exBox(k, i, l) {
+    return `<div class="gr-box gr-ex"><h3>${I('270d-fe0f')} تَمَارِينُ كِتَابِيَّةٌ</h3><p class=mut>${fm('اكْتُبِ', 'اكْتُبِي')} الْجَوَابَ ثُمَّ ${fm('اضْغَطْ', 'اضْغَطِي')} «تَحَقَّقْ».</p>
+      ${exOf(l).map((e, j) => `<div class=gr-exq><p dir=auto>${N(j + 1)}. ${e[0]}</p><div class=gr-exrow><input dir=auto id="grx${j}" onkeydown="if(event.key==='Enter')grEx('${k}',${i},${j})"><button class=alt onclick="grEx('${k}',${i},${j})">تَحَقَّقْ</button></div><p class=gr-exa id="gra${j}"></p></div>`).join('')}</div>`;
+  }
+  window.grEx = (k, i, j) => {
+    const e = exOf(data(k).lessons[i])[j], inp = document.getElementById('grx' + j), out = document.getElementById('gra' + j);
+    if (!inp || !out) return;
+    const v = norm(inp.value), a = norm(e[1]);
+    const ok = !!v && (v === a || (a.length > 3 && a.includes(v) && v.length >= a.length * 0.6));
+    out.className = 'gr-exa ' + (ok ? 'ok' : 'no');
+    out.innerHTML = (ok ? '✅ ' + fm('أَحْسَنْتَ', 'أَحْسَنْتِ') : '💡 الْجَوَابُ: <b dir=auto>' + e[1] + '</b>') + (e[2] ? ' — ' + e[2] : '');
+  };
   window.grSay = el => sayAr(el.textContent);
   window.grSayPar = (k, i, j) => sayAr(data(k).lessons[i].read.p[j]);
   window.grReadAll = (k, i) => { const r = data(k).lessons[i].read; sayAr(r.t + '. ' + r.p.join(' ')); };

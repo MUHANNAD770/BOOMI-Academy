@@ -1908,6 +1908,20 @@
        "note": "9 وحدات، 35 درسًا"
       }
      ]
+    },
+    {
+     "id": "env_science",
+     "name": "العلوم البيئية",
+     "status": "built",
+     "sources": [
+      "كتاب الطالب العلوم البيئية ص11 ف1+ف2"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g11-env_science.js",
+       "note": ""
+      }
+     ]
     }
    ]
   },
