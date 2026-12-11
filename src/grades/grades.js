@@ -125,7 +125,7 @@
   /* زر «افتح الكتاب»: يفتح نسخة الكتاب الأصلية (روابط عمان سكول في src/grades/books.js) ليحل الطالب تمارين الكتاب نفسها */
   function bookBtns(k, u, l) {
     const B = ((window.GradeBooks || {})[k] || {})[u.sem] || [];
-    return B.length ? `<div class=gr-books><p class=mut>${fm('حُلَّ', 'حُلِّي')} تَمَارِينَ الْكِتَابِ نَفْسِهِ: صَفْحَةُ ${N(l.page)} فِي كِتَابِ الطَّالِبِ</p>${B.map(b => `<a class="alt gr-book" href="https://drive.google.com/file/d/${b.id}/view" target=_blank rel=noopener>📖 ${fm('افْتَحْ', 'افْتَحِي')}: ${b.t}</a>`).join('')}</div>` : '';
+    return B.length ? `<div class=gr-books><p class=mut>${fm('حُلَّ', 'حُلِّي')} تَمَارِينَ الْكِتَابِ نَفْسِهِ: صَفْحَةُ ${N(l.page)} فِي كِتَابِ الطَّالِبِ</p>${B.map(b => `<a class="alt gr-book" href="${b.id[0] === '@' ? 'https://ict.moe.gov.om/book/PDF/' + b.id.slice(1) + '/index.html' : 'https://drive.google.com/file/d/' + b.id + '/view'}" target=_blank rel=noopener>📖 ${fm('افْتَحْ', 'افْتَحِي')}: ${b.t}</a>`).join('')}</div>` : '';
   }
   /* تمارين كتابية: يكتب الطالب الجواب بنفسه (من l.ex إن وُجدت، وإلا من أسئلة الدرس) ثم يتحقق */
   const exOf = l => l.ex || l.quiz.map(q => [q[0], q[1][0], q[2]]);

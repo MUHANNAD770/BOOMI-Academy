@@ -1,4 +1,4 @@
-/* src/grades/books.js — روابط الكتب المدرسية العُمانية الأصلية (نسخ Google Drive المنشورة على oman-school.com)
+/* src/grades/books.js — روابط الكتب المدرسية العُمانية الأصلية (نسخ Google Drive المنشورة على oman-school.com، ورمز يبدأ بـ @ = كتاب تفاعلي على ict.moe.gov.om)
    يستخدمها زر «افتح الكتاب» في صفحة الدرس (grades.js → bookBtns). لا يُخزَّن أي محتوى من الكتب داخل التطبيق.
    الصيغة المضغوطة: <الصف>/<المادة>:<الفصل>=<رمز>.<معرّف Drive>,...;<الفصل>=...
    الرمز = [بادئة مادة فرعية اختيارية] + نوع الكتاب + [رقم تكرار اختياري].
@@ -94,7 +94,7 @@
 12/biology:1=s.1x5HyKkxf8Am7Ju3ful0NXGLbsWotKVXZ,x.1tpkY186CMSsMu9ivdoRLg7TXKPuZJIgx;2=s.1-s-lo5UBHeY1HGFtZy0DPpqm67MUnw_I,x.1ApyrfDjcen1btm2bvauEb8iQSK6TBISz
 12/chemistry:1=s.1EWiqb6475EN3t1ESMqDYJ2osDGetrLNT,x.1BTpRYl_1Td492ZsyW-yAbglk2_L0_Xuu;2=s.1y4w3S3CL-I_ImQwcq8QYSter2RlOR6i5,x.1DVwzc1qkbgcyVtPK9Acl7evLQ354hV5m
 12/english:1=s.1_GXIo342-dSY-N8x6hqslIZMjbkOmNK1,n.1vvH2juI4le6OnQTpYReu70kQJ5qJd-yI,s2.1U4lKnliAUusY1mjR6zRb04rLLPqkKUPm,s3.1wNs2rfmboL0mOnl6zLCqcL7yS9NiAlZp;2=s.1_GXIo342-dSY-N8x6hqslIZMjbkOmNK1,n.1bTbh29pR8nrybgeZuEee4AaeWVY7ImvZ,n2.1vvH2juI4le6OnQTpYReu70kQJ5qJd-yI,s2.1z8iK9WuyvuxQo6BC_WbtDlw7BWRYgZgh
-12/env_science:1=s.1FHjTnSekZ_qrj1YrkTe2Cwz6Vrt_tj32,x.1jQhJbCE9s-S1jAf2VRNN_3OlZSyzVE6K
+12/env_science:1=s.1FHjTnSekZ_qrj1YrkTe2Cwz6Vrt_tj32,x.1jQhJbCE9s-S1jAf2VRNN_3OlZSyzVE6K;2=s.@12/cls12_SciStd_P2,x.@12/cls12_SciAct_P2
 12/ict:1=s.1D0zovtXqhlCAdNk2f3zkR0U8h0YFqq9-;2=s.13uRfSXnWJavZonK2jgY7AGopNKV19RRE
 12/islamic:1=s.1kge3JuCUPAS4kpkpMVbS_7inD1IHnmEp;2=s.16017-eGSsRNqDnulxpU2kPty6nKcA39h
 12/math:1=s.1sbaG3tx2TVXJ52Wx8SHs9OyvP8kGbqgH,n.1QwZN5mzKhK4yoN7nmwVE01qS6JhhNZI0;2=s.1gC_ZwWBqaTH250YYRrHnYVHdsahZ0fSB,n.1tJzG5LkBscT1SiqXW3xrw6JMCJMqA-yi
