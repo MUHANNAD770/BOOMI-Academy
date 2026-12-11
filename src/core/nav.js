@@ -286,7 +286,6 @@
     if (window.Quest) {
       const nxQ = nx ? `<div class=qx-extra><button class="qx-pill h2-next" onclick="${nx.go.replace(/"/g, '&quot;')}"><span class=e>${Quest.img('1f680')}</span><span><small>${fm('خُطْوَتُكَ التَّالِيَةُ', 'خُطْوَتُكِ التَّالِيَةُ')}${nx.why ? ' · ' + esc(nx.why) : ''}</small><b>${esc(nx.t)}</b></span></button></div>` : '';
       const more = [
-        { ic: Quest.img('1f3eb'), t: 'الصُّفُوفُ الدِّرَاسِيَّةُ', s: P.grade ? 'صَفِّي: ' + D(P.grade) + ' • مِنَ الْأَوَّلِ إِلَى الثَّانِيَ عَشَرَ' : 'مِنَ الْأَوَّلِ إِلَى الثَّانِيَ عَشَرَ', go: 'grades()' },
         { ic: Quest.img('1f4da'), t: 'عَالَمُ الْقِصَصِ', s: 'قِرَاءَةٌ وَاسْتِمَاعٌ', go: 'stories()' },
         { ic: Quest.img('1f3c6'), t: 'الِاخْتِبَارَاتُ الْمُتَدَرِّجَةُ', s: 'مُبْتَدِئٌ ← مُتْقِنٌ', go: 'examHub()' },
         { ic: Quest.img('1f3ae'), t: 'الْأَلْعَابُ وَالتَّدْرِيبُ', s: 'تَعَلَّمْ بِالْمَرَحِ', go: "sec('games')" },
@@ -296,7 +295,7 @@
         { ic: Quest.img('1f468-200d-1f469-200d-1f467'), t: 'لَوْحَةُ وَلِيِّ الْأَمْرِ', s: `${D(dn)}/${D(us.length)} دُرُوسِ الْمَرْحَلَةِ`, go: 'parentPanel()' }
       ];
       h(`<section class="sec qx qx-home-pg">${Quest.head({ home: false, t1: fm('مَرْحَبًا بِكَ فِي', 'مَرْحَبًا بِكِ فِي'), t2: 'الْبُومَةِ التَّعْلِيمِيَّةِ', sub: fm('تَعَلَّمِ الْعَرَبِيَّةَ وَالْإِنْجِلِيزِيَّةَ وَالرِّيَاضِيَّاتِ بِمُتْعَةٍ', 'تَعَلَّمِي الْعَرَبِيَّةَ وَالْإِنْجِلِيزِيَّةَ وَالرِّيَاضِيَّاتِ بِمُتْعَةٍ') })}
-        ${nxQ}<div class=qx-path>${acadCards(0).join('')}${videoCard(7)}${teacherCards(4).join('')}${more.map((x, i) => Quest.card({ ...x, c: (i + 6) % 8 })).join('')}</div>${Quest.foot()}</section>`);
+        ${nxQ}<div class=qx-path>${(ac => (ac.splice(3, 0, Quest.card({ ...{ ic: Quest.img('1f3eb'), t: 'الصُّفُوفُ الدِّرَاسِيَّةُ', s: P.grade ? 'صَفِّي: ' + D(P.grade) + ' • مِنَ الْأَوَّلِ إِلَى الثَّانِيَ عَشَرَ' : 'مِنَ الْأَوَّلِ إِلَى الثَّانِيَ عَشَرَ', go: 'grades()' }, c: 6 })), ac.join('')))(acadCards(0))}${videoCard(7)}${teacherCards(4).join('')}${more.map((x, i) => Quest.card({ ...x, c: (i + 7) % 8 })).join('')}</div>${Quest.foot()}</section>`);
       return;
     }
     const tl = [
