@@ -1511,7 +1511,14 @@
      "name": "الدراسات الاجتماعية",
      "status": "built",
      "sources": [
-      "صف 9/3/ict-g09-cls9-social-studies-p1.pdf"
+      "صف 9/3/ict-g09-cls9-social-studies-p1.pdf",
+      {
+       "file": "ict-g09-cls9-social-studies-p2.pdf",
+       "type": "الدراسات الاجتماعية ٩ – الفصل الثاني (الوحدات ٤–٦)",
+       "grades": "9",
+       "notes": "tools/grades/g09/social/notes-s2.md",
+       "origin": "oman-school.com (Google Drive) — لا رابط تنزيل له في مكتبة الوزارة"
+      }
      ],
      "existing": [],
      "app": "src/grades/g09-social.js"
