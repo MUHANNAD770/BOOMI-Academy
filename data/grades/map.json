@@ -1684,9 +1684,17 @@
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 10/1/ict-g10-cls10-skills-sb.pdf",
+      "صف 10/2/ict-g10-cls10-skills.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g10-life_skills.js",
+       "note": "notes: tools/grades/g10/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
