@@ -1217,9 +1217,17 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": [],
+     "status": "built",
+     "sources": [
+      "oman-school-ict/g06a.pdf",
+      "oman-school-ict/g06b.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g06-ict.js",
+       "note": "5 وحدات · 26 درسًا (ف1: 13، ف2: 13)"
+      }
+     ],
      "note": "لا يوجد ملف لكتاب تقنية المعلومات في مجلد الصف السادس."
     }
    ]
