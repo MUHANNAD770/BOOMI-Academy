@@ -1758,13 +1758,19 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "built",
+     "status": "done",
      "sources": [
-      "صف 10/1/ict-g10-cls10-it-p2.pdf"
+      "صف 10/1/ict-g10-cls10-it-p2.pdf",
+      "oman-school.com: كتاب تقنية المعلومات للصف العاشر الفصل الأول"
      ],
-     "existing": [],
+     "existing": [
+      {
+       "ref": "src/grades/g10-ict.js",
+       "note": "وحدتان، 9 دروس (ف1: 5، ف2: 4)"
+      }
+     ],
      "app": "src/grades/g10-ict.js",
-     "note": "ملف الجزء الأول (ict-g10-cls10-it-p1.pdf) صفحة واحدة فارغة؛ بُني الفصل الثاني فقط."
+     "note": "ملف الفصل الأول المحلي فارغ؛ الفصل الأول من عمان سكول"
     }
    ]
   },
