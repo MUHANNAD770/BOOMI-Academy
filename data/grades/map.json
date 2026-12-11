@@ -1860,9 +1860,13 @@
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/3/ict-g12-cls12-watani.pdf",
+      "صف 12/2/ict-g12-cls12-alaalm-hawli.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-social.js"
     },
     {
      "id": "life_skills",
