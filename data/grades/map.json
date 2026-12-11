@@ -275,7 +275,8 @@
        "problem": "الملف المستلم صفحة واحدة فارغة؛ يلزم إعادة إرساله"
       }
      ],
-     "existing": []
+     "existing": [],
+     "note": "ملف الكتاب في مجلد المناهج صفحة واحدة فارغة: صف 1/ict-g01-cls1-it-p1.zip (داخله ict-g01-cls1-it-p1.pdf)"
     }
    ]
   },
@@ -511,7 +512,8 @@
      "name": "تقنية المعلومات",
      "status": "empty",
      "sources": [],
-     "existing": []
+     "existing": [],
+     "note": "ملف الكتاب في مجلد المناهج صفحة واحدة فارغة: صف 2/1/ict-g02-cls2-it-p1.pdf"
     }
    ]
   },
@@ -712,7 +714,8 @@
      "name": "تقنية المعلومات",
      "status": "empty",
      "sources": [],
-     "existing": []
+     "existing": [],
+     "note": "ملف الكتاب في مجلد المناهج صفحة واحدة فارغة: صف 3/1/ict-g03-cls3-it-p1.pdf و ict-g03-cls3-it-p2.pdf"
     }
    ]
   },
@@ -907,7 +910,8 @@
      "name": "تقنية المعلومات",
      "status": "empty",
      "sources": [],
-     "existing": []
+     "existing": [],
+     "note": "ملف الكتاب في مجلد المناهج صفحة واحدة فارغة: صف 4/1/ict-g04-cls4-it-p1.pdf"
     }
    ]
   },
@@ -1036,7 +1040,8 @@
      "name": "تقنية المعلومات",
      "status": "empty",
      "sources": [],
-     "existing": []
+     "existing": [],
+     "note": "ملف الكتاب في مجلد المناهج صفحة واحدة فارغة: صف 5/1/ict-g05-cls5-it-p1.pdf"
     }
    ]
   },
@@ -1153,7 +1158,8 @@
      "name": "تقنية المعلومات",
      "status": "empty",
      "sources": [],
-     "existing": []
+     "existing": [],
+     "note": "لا يوجد ملف لكتاب تقنية المعلومات في مجلد الصف السادس."
     }
    ]
   },
@@ -1770,7 +1776,8 @@
      "name": "تقنية المعلومات",
      "status": "empty",
      "sources": [],
-     "existing": []
+     "existing": [],
+     "note": "ملف الكتاب في مجلد المناهج صفحة واحدة فارغة: صف 11/1/ict-g11-cls11-it-p1.pdf"
     }
    ]
   },
@@ -1902,9 +1909,13 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/1/ict-g12-cls12-it-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-ict.js",
+     "note": "ملف الجزء الأول (ict-g12-cls12-it-p1.pdf) صفحة واحدة فارغة؛ بُني الفصل الثاني فقط."
     }
    ]
   }
