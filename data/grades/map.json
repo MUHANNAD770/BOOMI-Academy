@@ -1506,9 +1506,13 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 9/2/ict-g09-cls9-it-p1.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g09-ict.js",
+     "note": "الملف المسمّى p1 هو كتاب الفصل الدراسي الثاني (حسب الغلاف)؛ الملف الآخر (ict-g09-cls9-it.pdf) صفحة واحدة فارغة."
     }
    ]
   },
