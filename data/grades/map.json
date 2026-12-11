@@ -1831,9 +1831,16 @@
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 11/1/ict-g11-cls11-msarakalmehani.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g11-life_skills.js",
+       "note": "notes: tools/grades/g11/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
