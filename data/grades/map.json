@@ -2073,6 +2073,20 @@
      ],
      "app": "src/grades/g12-ict.js",
      "note": "ملف الفصل الأول المحلي فارغ؛ الفصل الأول من عمان سكول"
+    },
+    {
+     "id": "env_science",
+     "name": "العلوم البيئية",
+     "status": "built",
+     "sources": [
+      "كتاب الطالب العلوم البيئية ص12 ف1 (ف2 غير متوفر)"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g12-env_science.js",
+       "note": ""
+      }
+     ]
     }
    ]
   }
