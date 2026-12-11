@@ -120,12 +120,12 @@
       <div class=gr-lhead>${I(l.ic)}<div><small>الْوَحْدَةُ ${N(u.n)}: ${u.t} • الدَّرْسُ ${N(n)}</small><h2>${l.t}</h2></div></div>
       ${unitBox}${read}${learn}${acts}${exBox(k, i, l)}
       <button class="big gr-go" onclick="gradeQuiz('${k}',${i})">${I('1f3c6')} ${fm('اخْتَبِرْ نَفْسَكَ', 'اخْتَبِرِي نَفْسَكِ')} (${N(l.quiz.length)} أَسْئِلَةٍ)${sc != null ? ` • ${fm('أَفْضَلُ نَتِيجَةٍ', 'أَفْضَلُ نَتِيجَةٍ')} ${N(sc)}/${N(l.quiz.length)}` : ''}</button>
-      <p class=gr-src>📘 كِتَابُ الطَّالِبِ: الْفَصْلُ الدِّرَاسِيُّ ${u.sem === 1 ? 'الْأَوَّلُ' : 'الثَّانِي'}، صَفْحَةُ ${N(l.page)}</p>${bookBtns(k, u, l)}`);
+      <p class=gr-src>📘 ${l.src || 'كِتَابُ الطَّالِبِ'}: الْفَصْلُ الدِّرَاسِيُّ ${u.sem === 1 ? 'الْأَوَّلُ' : 'الثَّانِي'}، صَفْحَةُ ${N(l.page)}</p>${bookBtns(k, u, l)}`);
   }
   /* زر «افتح الكتاب»: يفتح نسخة الكتاب الأصلية (روابط عمان سكول في src/grades/books.js) ليحل الطالب تمارين الكتاب نفسها */
   function bookBtns(k, u, l) {
     const B = ((window.GradeBooks || {})[k] || {})[u.sem] || [];
-    return B.length ? `<div class=gr-books><p class=mut>${fm('حُلَّ', 'حُلِّي')} تَمَارِينَ الْكِتَابِ نَفْسِهِ: صَفْحَةُ ${N(l.page)} فِي كِتَابِ الطَّالِبِ</p>${B.map(b => `<a class="alt gr-book" href="${b.id[0] === '@' ? 'https://ict.moe.gov.om/book/PDF/' + b.id.slice(1) + '/index.html' : 'https://drive.google.com/file/d/' + b.id + '/view'}" target=_blank rel=noopener>📖 ${fm('افْتَحْ', 'افْتَحِي')}: ${b.t}</a>`).join('')}</div>` : '';
+    return B.length ? `<div class=gr-books><p class=mut>${fm('حُلَّ', 'حُلِّي')} تَمَارِينَ الْكِتَابِ نَفْسِهِ: صَفْحَةُ ${N(l.page)} فِي ${l.src || 'كِتَابِ الطَّالِبِ'}</p>${B.map(b => `<a class="alt gr-book" href="${b.id[0] === '@' ? 'https://ict.moe.gov.om/book/PDF/' + b.id.slice(1) + '/index.html' : 'https://drive.google.com/file/d/' + b.id + '/view'}" target=_blank rel=noopener>📖 ${fm('افْتَحْ', 'افْتَحِي')}: ${b.t}</a>`).join('')}</div>` : '';
   }
   /* تمارين كتابية: يكتب الطالب الجواب بنفسه (من l.ex إن وُجدت، وإلا من أسئلة الدرس) ثم يتحقق */
   const exOf = l => l.ex || l.quiz.map(q => [q[0], q[1][0], q[2], q[1].slice(1)]);

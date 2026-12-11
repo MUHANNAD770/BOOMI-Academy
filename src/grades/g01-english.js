@@ -1,5 +1,5 @@
 /* src/grades/g01-english.js — الصف الأول · اللغة الإنجليزية «Team Together Oman 1A / 1B»
-   المصدر: كتابا الطالب Class Book 1A و1B وكتاب Sounds and Spelling 1A، وزارة التربية والتعليم – سلطنة عُمان.
+   المصدر: كتابا الطالب Class Book 1A و1B وكتابا Sounds and Spelling 1A و1B، وزارة التربية والتعليم – سلطنة عُمان.
    المفردات والتراكيب والقيم والمشاريع كما في الكتب (ملاحظات النقل: tools/grades/g01/english/notes-1a-1b.md).
    قصص الوحدات ١–٦ في الكتاب صور بلا نص مطبوع (صوت فقط)؛ لذلك نصوص «read» فيها قراءة قصيرة مبنية على
    مفردات الوحدة وتراكيبها ووصف صور القصة، أما قصتا الوحدتين ٧ و٨ فمنقولتان من فقاعات الكلام في الكتاب.
@@ -514,6 +514,59 @@
       ] },
 
     /* ============ Class Book 1B · Unit 6 + Learning Club 3 ============ */
+    /* Sounds and Spelling 1B · Unit 5 */
+    { u: 5, id: 'g01-en-b-s01', src: 'Sounds and Spelling 1B', t: 'Sounds: qu e j y', page: 8, ic: '1f524',
+      read: { t: 'Let’s blend!', p: [
+        'qu — queen, quick, quiet, question, quack',
+        'e — egg, exit, engine, elbow, elephant',
+        'j — jet, jump, jelly, jam, jug, juice',
+        'y — yellow, yoghurt, yo-yo',
+        'qu-a-ck → quack · r-e-d → red · j-e-t → jet · y-e-s → yes'] },
+      learn: [
+        'qu تُنْطَقُ /kw/ كَمَا فِي queen، وَ e /e/ كَالْكَسْرَةِ الْقَصِيرَةِ كَمَا فِي egg.',
+        'j /dʒ/ كَالْجِيمِ فِي jam، وَ y /j/ كَالْيَاءِ فِي yellow.',
+        'أَدْمِجُ الْأَصْوَاتَ لِأَقْرَأَ: j + e + t = jet ، y + e + s = yes.'
+      ],
+      acts: [
+        { k: 'match', t: 'What’s the first sound? · الصَّوْتُ الْأَوَّلُ', pairs: [
+          ['queen', 'qu'], ['egg', 'e'], ['jam', 'j'], ['yellow', 'y'], ['elbow', 'e'], ['jug', 'j']], fixed: ['qu', 'e', 'j', 'y'] },
+        { k: 'order', words: 1, t: 'Blend the sounds · أَدْمِجُ الْأَصْوَاتَ', items: [
+          ['jet', 'j|e|t', 'jet'], ['red', 'r|e|d', 'red'], ['yes', 'y|e|s', 'yes'], ['quick', 'qu|i|ck', 'quick']] }
+      ],
+      quiz: [
+        ['«queen» starts with:', ['qu', 'j', 'y'], 'queen → /kw/ qu.'],
+        ['«egg» starts with:', ['e', 'a', 'i'], 'egg → /e/.'],
+        ['«jelly» starts with:', ['j', 'y', 'g'], 'jelly → /dʒ/ j.'],
+        ['«yo-yo» starts with:', ['y', 'j', 'w'], 'yo-yo → /j/ y.'],
+        ['j + u + g =', ['jug', 'jam', 'jet'], 'j-u-g → jug.'],
+        ['Which word starts with qu?', ['quack', 'duck', 'jump'], 'quack → qu.']
+      ] },
+    { u: 5, id: 'g01-en-b-s02', src: 'Sounds and Spelling 1B', t: 'Tricky words + readers: Fig Jam · A Chick', page: 24, ic: '1f4d6',
+      read: { t: 'Fig Jam · A Chick', p: [
+        'I sit up in bed. “Fig jam!” I yell.',
+        'Fig jam? Yes! Get them in a net. Ten in a net! Put them in a pan. Ten in a pan.',
+        'Get back! It is hot! Quick! Put a red lid on a pot! I get a pen. Fig jam! Yum!',
+        'A red hen. A duck. An egg. Quack! It is a chick! But is it a red hen? Is it a duck?',
+        'Quick! Get a jug. Get a big pan. Get in, Chick. Get wet! It is a duck! Quack!'] },
+      learn: [
+        'Tricky words: I · is · he · she · you · are — كَلِمَاتٌ أَحْفَظُهَا وَأَقْرَؤُهَا كَامِلَةً.',
+        'I am a frog! · It is blue. · Look, he is hot. · Look, she is sad. · You are green.',
+        'أَقْرَأُ الْقِصَّتَيْنِ: Fig Jam (مُرَبَّى التِّينِ) وَ A Chick (الْكَتْكُوتُ).'
+      ],
+      acts: [
+        { k: 'order', words: 1, t: 'Order the words · أُرَتِّبُ الْكَلِمَاتِ', items: [
+          ['I am a frog!', 'I|am|a|frog!', 'I am a frog!'], ['It is red.', 'It|is|red.', 'It is red.'], ['Look, she is sad.', 'Look,|she|is|sad.', 'Look, she is sad.'], ['You are green.', 'You|are|green.', 'You are green.']] },
+        { k: 'match', t: 'Read and match · أَقْرَأُ وَأَصِلُ', pairs: [
+          ['I ___ a frog!', 'am'], ['It ___ blue.', 'is'], ['Look, ___ is hot. (boy)', 'he'], ['Look, ___ is sad. (girl)', 'she'], ['You ___ green.', 'are']], fixed: ['am', 'is', 'he', 'she', 'are'] }
+      ],
+      quiz: [
+        ['I ___ a frog!', ['am', 'is', 'are'], 'I am …'],
+        ['It ___ blue.', ['is', 'am', 'are'], 'It is …'],
+        ['You ___ green.', ['are', 'is', 'am'], 'You are …'],
+        ['Look, ___ is sad. (girl)', ['she', 'he', 'you'], 'girl → she.'],
+        ['In «Fig Jam», the jam goes in a:', ['pot', 'box', 'bag'], 'Put a red lid on a pot!'],
+        ['At the end of «A Chick» it is a:', ['duck', 'hen', 'cat'], 'It is a duck! Quack!']
+      ] },
     { u: 6, t: 'My blue jacket: Where’s my …?', page: 18, ic: '1f9e5',
       read: { t: 'Where’s my jacket?', p: [
         'Where’s my jacket? It’s on the chair.',
@@ -565,6 +618,58 @@
         ['Omani boys wear a ____.', ['dishdasha', 'skirt', 'dress'], 'الْأَوْلَادُ فِي عُمَانَ يَلْبَسُونَ الدِّشْدَاشَةَ.'],
         ['We wear a ____ on our head.', ['hat', 'sock', 'sandal'], 'الْقُبَّعَةُ عَلَى الرَّأْسِ.'],
         ['The value is:', ['Be on time', 'Be tidy', 'Be kind to animals'], 'قِيمَةُ الْوَحْدَةِ السَّادِسَةِ: Be on time.']
+      ] },
+    /* Sounds and Spelling 1B · Unit 6 */
+    { u: 6, id: 'g01-en-b-s03', src: 'Sounds and Spelling 1B', t: 'Sounds: w z x', page: 32, ic: '1f524',
+      read: { t: 'Let’s blend!', p: [
+        'w — water, window, wind, wave, wet, wool, web',
+        'z — zebra, zoo, zero, zip, zigzag',
+        'x — box, ox, six, wax, fix, mix',
+        'w-e-t → wet · z-i-p → zip · m-i-x → mix'] },
+      learn: [
+        'w /w/ كَالْوَاوِ فِي water، وَ z /z/ كَالزَّايِ فِي zoo.',
+        'x تَأْتِي غَالِبًا فِي آخِرِ الْكَلِمَةِ وَتُنْطَقُ /ks/: box, six, fox.',
+        'أَدْمِجُ: w + e + b = web ، f + i + x = fix.'
+      ],
+      acts: [
+        { k: 'match', t: 'Where is the sound? · أَيْنَ الصَّوْتُ؟', pairs: [
+          ['water', 'w'], ['zebra', 'z'], ['box', 'x'], ['window', 'w'], ['zoo', 'z'], ['six', 'x']], fixed: ['w', 'z', 'x'] },
+        { k: 'order', words: 1, t: 'Blend the sounds · أَدْمِجُ الْأَصْوَاتَ', items: [
+          ['wet', 'w|e|t', 'wet'], ['zip', 'z|i|p', 'zip'], ['mix', 'm|i|x', 'mix'], ['web', 'w|e|b', 'web']] }
+      ],
+      quiz: [
+        ['«water» starts with:', ['w', 'z', 'y'], 'water → /w/.'],
+        ['«zebra» starts with:', ['z', 's', 'x'], 'zebra → /z/.'],
+        ['Which word ends with x?', ['box', 'bed', 'web'], 'box → /ks/.'],
+        ['s + i + x =', ['six', 'sit', 'sip'], 's-i-x → six.'],
+        ['«zigzag» has the sound:', ['z', 'w', 'j'], 'zigzag → z … z.'],
+        ['w + i + n =', ['win', 'wet', 'wax'], 'w-i-n → win.']
+      ] },
+    { u: 6, id: 'g01-en-b-s04', src: 'Sounds and Spelling 1B', t: 'Tricky words + readers: Hot, Hot, Hot! · My Web', page: 48, ic: '1f4d6',
+      read: { t: 'Hot, Hot, Hot! · My Web', p: [
+        'It is hot, hot, hot! I am hot. This is a box. It is a big box. Mum cuts a box.',
+        'We are hot, Mum. Get wet! But not in my shop! They are not hot! I am wet! This is fun!',
+        'This is my web. I put a zigzag in this bit. I put a zigzag in that bit.',
+        'I put a zip in my web. I put a jet in my web! A big moth is in my web!',
+        'I fix my web! Zigzag, zigzag!'] },
+      learn: [
+        'Tricky words: we · they · my · your.',
+        'We jump. · They can hop. · This is my box. · Is this your jet?',
+        'أَقْرَأُ الْقِصَّتَيْنِ: Hot, Hot, Hot! (حَارٌّ جِدًّا) وَ My Web (شَبَكَتِي) عَنِ الْعَنْكَبُوتِ.'
+      ],
+      acts: [
+        { k: 'order', words: 1, t: 'Order the words · أُرَتِّبُ الْكَلِمَاتِ', items: [
+          ['We are wet.', 'We|are|wet.', 'We are wet.'], ['They can hop.', 'They|can|hop.', 'They can hop.'], ['This is my box.', 'This|is|my|box.', 'This is my box.'], ['Is this your jet?', 'Is|this|your|jet?', 'Is this your jet?']] },
+        { k: 'match', t: 'Read and match · أَقْرَأُ وَأَصِلُ', pairs: [
+          ['We ___ wet.', 'are'], ['___ can dig.', 'They'], ['This is ___ ox.', 'my'], ['Is this ___ cap?', 'your']], fixed: ['are', 'They', 'my', 'your'] }
+      ],
+      quiz: [
+        ['___ jump. (me and my friend)', ['We', 'My', 'Your'], 'we = أَنَا وَصَدِيقِي.'],
+        ['___ can hop. (the rabbits)', ['They', 'We', 'I'], 'they = هُمْ.'],
+        ['This is ___ box. (mine)', ['my', 'your', 'they'], 'my = لِي.'],
+        ['Is this ___ jet? (asking a friend)', ['your', 'my', 'we'], 'your = لَكَ.'],
+        ['In «My Web», what is in the web?', ['a big moth', 'a red hen', 'a fish'], 'A big moth is in my web!'],
+        ['In «Hot, Hot, Hot!», the children get:', ['wet', 'cold', 'sad'], 'Get wet! … I am wet!']
       ] },
     { u: 6, t: 'Meg’s Learning Club 3: Days of the week', page: 26, ic: '1f4c5',
       read: { t: 'My week', p: [
@@ -651,6 +756,60 @@
       ] },
 
     /* ============ Class Book 1B · Unit 8 + Learning Club 4 ============ */
+    /* Sounds and Spelling 1B · Unit 7 */
+    { u: 7, id: 'g01-en-b-s05', src: 'Sounds and Spelling 1B', t: 'Sounds: double letters · kn · blends', page: 56, ic: '1f524',
+      read: { t: 'Let’s blend!', p: [
+        'll ss ff zz nn pp bb — shell, dress, cliff, buzz, tennis, apple, rabbit',
+        'kn — knee, knock, knit, knob, knot (k لَا تُنْطَقُ)',
+        'bl cl fl pl sl — black, clock, flag, plum, slug',
+        'br cr dr fr gr — brush, crab, drum, frog, green',
+        'b-e-ll → bell · kn-o-t → knot · fl-a-g → flag · fr-o-g → frog'] },
+      learn: [
+        'الْحَرْفَانِ الْمُتَشَابِهَانِ يُنْطَقَانِ صَوْتًا وَاحِدًا: bell, dress.',
+        'فِي kn لَا يُنْطَقُ الْـ k: knee تُنْطَقُ /niː/.',
+        'الْحُرُوفُ الْمُتَجَاوِرَةُ (blends) يُنْطَقُ كُلٌّ مِنْهَا: c-l → cl فِي clock، d-r → dr فِي drum.'
+      ],
+      acts: [
+        { k: 'match', t: 'What’s the first sound? · الصَّوْتُ الْأَوَّلُ', pairs: [
+          ['knee', 'kn'], ['clock', 'cl'], ['flag', 'fl'], ['drum', 'dr'], ['frog', 'fr'], ['crab', 'cr']], fixed: ['kn', 'cl', 'fl', 'dr', 'fr', 'cr'] },
+        { k: 'order', words: 1, t: 'Blend the sounds · أَدْمِجُ الْأَصْوَاتَ', items: [
+          ['bell', 'b|e|ll', 'bell'], ['knot', 'kn|o|t', 'knot'], ['plug', 'pl|u|g', 'plug'], ['brick', 'br|i|ck', 'brick']] }
+      ],
+      quiz: [
+        ['In «knee», the letter k is:', ['silent', 'loud', 'double'], 'kn → /n/: knee.'],
+        ['«dress» ends with:', ['ss', 'll', 'ff'], 'dress → ss.'],
+        ['«clock» starts with:', ['cl', 'bl', 'pl'], 'clock → cl.'],
+        ['«frog» starts with:', ['fr', 'dr', 'gr'], 'frog → fr.'],
+        ['b + e + ll =', ['bell', 'ball', 'bed'], 'b-e-ll → bell.'],
+        ['Which word has «br»?', ['brush', 'crab', 'drum'], 'brush → br.']
+      ] },
+    { u: 7, id: 'g01-en-b-s06', src: 'Sounds and Spelling 1B', t: 'Tricky words + readers: My Flip Flop · The Club', page: 72, ic: '1f4d6',
+      read: { t: 'My Flip Flop · The Club', p: [
+        'We are here! I put on a hat. Where is my flip flop? Is it in the bag?',
+        'There is a clam shell on the rock. There is a crab on my leg! Knot and clip. Can I get up the cliff? Yes!',
+        'Yum! Fish on the grill. I sit on the mat with my fan. Where is my flip flop?',
+        'We are in a club. The club is in this shed. This shed is a mess! Here is the plan.',
+        'This drum? This clock? In the box. This egg? In the bin! My doll! Where is the leg? Here it is!',
+        'I can knit! Here is a dress. The shed is not a mess. My doll is in the club!'] },
+      learn: [
+        'Tricky words: the · where · here · there.',
+        'Look at the fish! · Where is the zoo? · Your books are here! · The clock is there!',
+        'here = هُنَا (قَرِيبٌ) ، there = هُنَاكَ (بَعِيدٌ) ، where = أَيْنَ؟'
+      ],
+      acts: [
+        { k: 'order', words: 1, t: 'Order the words · أُرَتِّبُ الْكَلِمَاتِ', items: [
+          ['Look at the duck!', 'Look|at|the|duck!', 'Look at the duck!'], ['Where is the zoo?', 'Where|is|the|zoo?', 'Where is the zoo?'], ['My books are here!', 'My|books|are|here!', 'My books are here!'], ['The clock is there!', 'The|clock|is|there!', 'The clock is there!']] },
+        { k: 'match', t: 'Read and match · أَقْرَأُ وَأَصِلُ', pairs: [
+          ['___ is my pen?', 'Where'], ['Look at ___ fish!', 'the'], ['My yo-yo is ___! (near)', 'here'], ['The clock is ___! (far)', 'there']], fixed: ['Where', 'the', 'here', 'there'] }
+      ],
+      quiz: [
+        ['___ is your pen? (asking)', ['Where', 'Here', 'There'], 'where = أَيْنَ.'],
+        ['My yo-yo is ___! (near me)', ['here', 'there', 'where'], 'here = هُنَا.'],
+        ['The cliff is ___! (far away)', ['there', 'here', 'where'], 'there = هُنَاكَ.'],
+        ['Look at ___ fish!', ['the', 'where', 'is'], 'Look at the fish!'],
+        ['In «My Flip Flop», what is on my leg?', ['a crab', 'a cat', 'a frog'], 'There is a crab on my leg!'],
+        ['In «The Club», the egg goes:', ['in the bin', 'in the box', 'on the desk'], 'This egg? In the bin!']
+      ] },
     { u: 8, t: 'I like cakes: I like … and …', page: 38, ic: '1f34e',
       read: { t: 'I like …', p: [
         'I like apples.',
@@ -705,6 +864,57 @@
         ['What must Mazin say?', ['please', 'goodbye', 'hello'], 'Say, ‘please’, Mazin.'],
         ['The value is:', ['Be polite', 'Be safe', 'Be tidy'], 'قِيمَةُ الْوَحْدَةِ الثَّامِنَةِ: Be polite.']
       ] },
+    /* Sounds and Spelling 1B · Unit 8 */
+    { u: 8, id: 'g01-en-b-s07', src: 'Sounds and Spelling 1B', t: 'Sounds: end blends · s-blends', page: 80, ic: '1f524',
+      read: { t: 'Let’s blend!', p: [
+        'nk mp nd ld sk — tank, sink, camp, stamp, sand, pond, gold, cold, desk',
+        'st sp sk sw sl sm — stop, step, spot, skid, swim, slip, smell, list',
+        'c-a-mp → camp · s-a-nd → sand · sw-i-m → swim · st-e-p → step'] },
+      learn: [
+        'بَعْضُ الْحُرُوفِ الْمُتَجَاوِرَةِ تَأْتِي فِي آخِرِ الْكَلِمَةِ: camp, sand, gold, tank, desk.',
+        'وَمَعَ s فِي أَوَّلِ الْكَلِمَةِ: st, sp, sk, sw, sl, sm — stop, spot, swim, smell.',
+        'أَقْرَأُ صَوْتًا صَوْتًا ثُمَّ أَدْمِجُ: s-w-i-m → swim.'
+      ],
+      acts: [
+        { k: 'match', t: 'Which blend? · أَيُّ الْحُرُوفِ الْمُتَجَاوِرَةِ؟', pairs: [
+          ['camp', 'mp'], ['sand', 'nd'], ['gold', 'ld'], ['tank', 'nk'], ['swim', 'sw'], ['stop', 'st']], fixed: ['mp', 'nd', 'ld', 'nk', 'sw', 'st'] },
+        { k: 'order', words: 1, t: 'Blend the sounds · أَدْمِجُ الْأَصْوَاتَ', items: [
+          ['camp', 'c|a|mp', 'camp'], ['sand', 's|a|nd', 'sand'], ['swim', 'sw|i|m', 'swim'], ['step', 'st|e|p', 'step']] }
+      ],
+      quiz: [
+        ['«camp» ends with:', ['mp', 'nd', 'nk'], 'camp → mp.'],
+        ['«gold» ends with:', ['ld', 'nd', 'st'], 'gold → ld.'],
+        ['«swim» starts with:', ['sw', 'sm', 'sl'], 'swim → sw.'],
+        ['s + a + nd =', ['sand', 'sink', 'stamp'], 's-a-nd → sand.'],
+        ['Which word starts with «sm»?', ['smell', 'spot', 'slip'], 'smell → sm.'],
+        ['«sink» ends with:', ['nk', 'ld', 'mp'], 'sink → nk.']
+      ] },
+    { u: 8, id: 'g01-en-b-s08', src: 'Sounds and Spelling 1B', t: 'Tricky words + readers: In My Pond · The Fish Tank', page: 92, ic: '1f4d6',
+      read: { t: 'In My Pond · The Fish Tank', p: [
+        'There is a frog in my pond. There is a black cat on my step. The cat can smell the frog in the pond.',
+        'What is that smell? No, cat! Stop! There is a frog on my step. There is a black cat in my pond!',
+        'I am at the shop with my mum. What is on the list? A plug, a drill and sand.',
+        'Is a fish tank on the list? No! That is not on the list! Mum! There is a fish in this sink!',
+        'Fish swim in a tank, not in a sink! A plug, a drill, sand … a fish tank and a fish! Thank you, Mum!'] },
+      learn: [
+        'Tricky words: what · no.',
+        'What is this? · Is this your list? No.',
+        'أُرَاجِعُ أَصْوَاتَ الْفَصْلِ: qu e j y w z x · ll ss kn · bl cl fl · br cr dr fr gr · mp nd ld nk · st sp sw sm.'
+      ],
+      acts: [
+        { k: 'order', words: 1, t: 'Order the words · أُرَتِّبُ الْكَلِمَاتِ', items: [
+          ['What is this?', 'What|is|this?', 'What is this?'], ['Is this your list?', 'Is|this|your|list?', 'Is this your list?'], ['There is a frog in my pond.', 'There|is|a|frog|in|my|pond.', 'There is a frog in my pond.'], ['Fish swim in a tank.', 'Fish|swim|in|a|tank.', 'Fish swim in a tank.']] },
+        { k: 'match', t: 'Read and match · أَقْرَأُ وَأَصِلُ', pairs: [
+          ['___ is this?', 'What'], ['Is this your drum? ___.', 'No'], ['There is a ___ in my pond.', 'frog'], ['Fish swim in a ___.', 'tank']], fixed: ['What', 'No', 'frog', 'tank'] }
+      ],
+      quiz: [
+        ['___ is this? (asking about a thing)', ['What', 'Where', 'No'], 'what = مَا / مَاذَا.'],
+        ['Is this your drum? — ___. (it is not)', ['No', 'What', 'The'], 'No = لَا.'],
+        ['In «In My Pond», the cat is:', ['black', 'red', 'green'], 'There is a black cat on my step.'],
+        ['In «In My Pond», the frog is in the:', ['pond', 'box', 'bag'], 'There is a frog in my pond.'],
+        ['In «The Fish Tank», the fish is in the:', ['sink', 'bin', 'bag'], 'There is a fish in this sink!'],
+        ['Fish swim in a ___, not in a sink!', ['tank', 'box', 'cup'], 'Fish swim in a tank.']
+      ] },
     { u: 8, t: 'Meg’s Learning Club 4: Numbers 1–12 · What’s the time?', page: 46, ic: '23f0',
       read: { t: 'What’s the time?', p: [
         'seven, eight, nine, ten, eleven, twelve',
@@ -738,12 +948,14 @@
   const BK = {}, cnt = {};
   U.forEach(u => { BK[u.n] = u.bk; });
   L.forEach((l, i) => {
+    l.i = i;
+    if (l.id) return; /* دروس Sounds and Spelling 1B بمعرّفات ثابتة (g01-en-b-sNN) حتى لا تتغير معرّفات الدروس السابقة */
     const b = BK[l.u]; cnt[b] = (cnt[b] || 0) + 1;
-    l.id = 'g01-en-' + b + '-' + String(cnt[b]).padStart(2, '0'); l.i = i;
+    l.id = 'g01-en-' + b + '-' + String(cnt[b]).padStart(2, '0');
   });
   window.GradeData = window.GradeData || {};
   window.GradeData['g01/english'] = {
     grade: 1, subject: 'english', name: 'اللُّغَةُ الْإِنْجِلِيزِيَّةُ', units: U, lessons: L,
-    source: 'Team Together Oman — Class Book 1A & 1B, Sounds and Spelling Book 1A (Grade 1) — وِزَارَةُ التَّرْبِيَةِ وَالتَّعْلِيمِ، سَلْطَنَةُ عُمَانَ'
+    source: 'Team Together Oman — Class Book 1A & 1B, Sounds and Spelling Books 1A & 1B (Grade 1) — وِزَارَةُ التَّرْبِيَةِ وَالتَّعْلِيمِ، سَلْطَنَةُ عُمَانَ'
   };
 })();

@@ -141,12 +141,12 @@
        "file": "ict-g01-cls1-activitybook-1b.pdf",
        "type": "Activity Book 1B (في ملف zip، لم يُستخدم)",
        "grades": "1"
-      }
-     ],
-     "missing": [
+      },
       {
        "file": "ict-g01-cls1-1b-ss.pdf",
-       "type": "Sound & Spell 1B — غير موجود في مجلد المناهج؛ لذلك لا دروس أصوات للوحدات ٥–٨"
+       "type": "Sounds and Spelling 1B (qu e j y · w z x · ll ss kn bl–sl br–gr · mp nd ld nk st–sm + tricky words + 8 graded readers) — معرّفات g01-en-b-s01..s08",
+       "grades": "1",
+       "notes": "tools/grades/g01/english/notes-ss-1b.md"
       }
      ],
      "app": "src/grades/g01-english.js",
@@ -227,11 +227,17 @@
        "type": "كتاب النشاط ١ – الفصل الدراسي الأول (98 صفحة PDF؛ داخل ict-g01-cls1-activitybook-1b.zip) — معرّفات g01-sc-a-*",
        "grades": "1",
        "notes": "tools/grades/g01/science/notes-s1-s2.md"
+      },
+      {
+       "file": "دليل_المعلم_لمادة_العلوم_الصف_الأول_الفصل_الأول.pdf",
+       "type": "دليل المعلم ١ – الفصل الدراسي الأول (ط. تجريبية ١٤٣٨هـ/٢٠١٧م، ١٠٠ صفحة) — إجابات أسئلة «تحقق من تقدمك» في كتاب التلميذ ← معرّفات g01-sc-a-r1..r3",
+       "grades": "1",
+       "notes": "tools/grades/g01/science/notes-tg-s1.md"
       }
      ],
      "existing": [],
      "missing": [
-      "كتاب التلميذ – الفصل الدراسي الأول (دروس الفصل الأول مبنية من كتاب النشاط)"
+      "كتاب التلميذ – الفصل الدراسي الأول (نصوصه وصوره؛ دروس الفصل الأول مبنية من كتاب النشاط، ومراجعات الوحدات من دليل المعلم)"
      ],
      "app": "src/grades/g01-science.js"
     },
