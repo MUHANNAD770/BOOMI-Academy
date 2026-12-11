@@ -1849,9 +1849,13 @@
     {
      "id": "biology",
      "name": "الأحياء",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/3/ict-g12-cls12-bio-p1.pdf",
+      "صف 12/3/ict-g12-cls12-bio-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-biology.js"
     },
     {
      "id": "social",
