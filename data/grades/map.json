@@ -1827,9 +1827,13 @@
     {
      "id": "physics",
      "name": "الفيزياء",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/4/ict-g12-cls12-phys-p1.pdf",
+      "صف 12/5/ict-g12-cls12-phys-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-physics.js"
     },
     {
      "id": "chemistry",
