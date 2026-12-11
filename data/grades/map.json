@@ -2060,13 +2060,19 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "built",
+     "status": "done",
      "sources": [
-      "صف 12/1/ict-g12-cls12-it-p2.pdf"
+      "صف 12/1/ict-g12-cls12-it-p2.pdf",
+      "oman-school.com: كتاب تقنية المعلومات للصف الثاني عشر الفصل الأول"
      ],
-     "existing": [],
+     "existing": [
+      {
+       "ref": "src/grades/g12-ict.js",
+       "note": "6 وحدات، 22 درسًا (ف1: 11، ف2: 11)"
+      }
+     ],
      "app": "src/grades/g12-ict.js",
-     "note": "ملف الجزء الأول (ict-g12-cls12-it-p1.pdf) صفحة واحدة فارغة؛ بُني الفصل الثاني فقط."
+     "note": "ملف الفصل الأول المحلي فارغ؛ الفصل الأول من عمان سكول"
     }
    ]
   }
