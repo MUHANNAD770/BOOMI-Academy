@@ -932,9 +932,17 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": [],
+     "status": "built",
+     "sources": [
+      "oman-school-ict/g04a.pdf",
+      "oman-school-ict/g04b.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g04-ict.js",
+       "note": "notes: tools/grades/g04/ict/notes.md"
+      }
+     ],
      "note": "ملف الكتاب في مجلد المناهج صفحة واحدة فارغة: صف 4/1/ict-g04-cls4-it-p1.pdf"
     }
    ]
