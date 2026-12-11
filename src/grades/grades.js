@@ -41,7 +41,12 @@
     return [...base, ...mid, g <= 4 ? 'identity' : 'social', ...(g >= 5 ? ['life_skills'] : []), 'ict'].filter(s => !OPT.includes(s) || data(key(g, s)));
   };
   const key = (g, s) => 'g' + String(g).padStart(2, '0') + '/' + s;
-  const data = k => (window.GradeData || {})[k];
+  /* أمثلة أكواد HTML في دروس تقنية المعلومات (مثل <body>) تُعرض نصًّا لا عناصرَ:
+     يُوضَع بعد «<» فاصلٌ غيرُ مرئي (U+2060) فلا يقرؤها المتصفح وسمًا، ويُعزَل كل وسم باتجاه
+     من اليسار إلى اليمين (U+2066…U+2069) فلا تنقلب أجزاؤه داخل النص العربي. */
+  const safeTags = o => typeof o === 'string' ? o.replace(/<([\/a-zA-Z!][^<>]*)>/g, '\u2066<\u2060$1>\u2069').replace(/<(?=[\/a-zA-Z!])/g, '<\u2060')
+    : Array.isArray(o) ? o.map(safeTags) : (o && typeof o === 'object' ? (Object.keys(o).forEach(x => { o[x] = safeTags(o[x]); }), o) : o);
+  const data = k => { const d = (window.GradeData || {})[k]; if (d && !d._safe) { d.lessons.forEach(safeTags); d._safe = 1; } return d; };
   const isDone = id => !!(window.P && P.done && P.done[id]);
   const doneCount = d => d.lessons.filter(l => isDone(l.id)).length;
   const isOpen = (d, i) => !!(i === 0 || (window.P && P.unlockAll) || isDone(d.lessons[i].id) || isDone(d.lessons[i - 1].id));
