@@ -1629,9 +1629,13 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 10/1/ict-g10-cls10-it-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g10-ict.js",
+     "note": "ملف الجزء الأول (ict-g10-cls10-it-p1.pdf) صفحة واحدة فارغة؛ بُني الفصل الثاني فقط."
     }
    ]
   },
