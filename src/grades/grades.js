@@ -128,8 +128,91 @@
     return B.length ? `<div class=gr-books><p class=mut>${fm('حُلَّ', 'حُلِّي')} تَمَارِينَ الْكِتَابِ نَفْسِهِ: صَفْحَةُ ${N(l.page)} فِي كِتَابِ الطَّالِبِ</p>${B.map(b => `<a class="alt gr-book" href="${b.id[0] === '@' ? 'https://ict.moe.gov.om/book/PDF/' + b.id.slice(1) + '/index.html' : 'https://drive.google.com/file/d/' + b.id + '/view'}" target=_blank rel=noopener>📖 ${fm('افْتَحْ', 'افْتَحِي')}: ${b.t}</a>`).join('')}</div>` : '';
   }
   /* تمارين كتابية: يكتب الطالب الجواب بنفسه (من l.ex إن وُجدت، وإلا من أسئلة الدرس) ثم يتحقق */
-  const exOf = l => l.ex || l.quiz.map(q => [q[0], q[1][0], q[2]]);
-  const norm = t => String(t).replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\s.,،؛;:!?؟'’"«»()]/g, '').toLowerCase();
+  const exOf = l => l.ex || l.quiz.map(q => [q[0], q[1][0], q[2], q[1].slice(1)]);
+  /* تصحيح التمارين الكتابية: يقبل المعنى الصحيح — أرقام (7 / ٧ / سبعة / seven)، دون تشكيل، مع «ال» أو بدونها، وأخطاء إملائية صغيرة */
+  const norm = t => String(t).replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776).toLowerCase();
+  const NUMW = (() => {
+    const m = {}, add = (v, ...w) => w.forEach(x => { m[x] = v; });
+    add(0, 'صفر', 'zero'); add(1, 'واحد', 'واحده', 'احد', 'اول', 'اولي', 'one', 'first'); add(2, 'اثنان', 'اثنين', 'اثنتان', 'اثنتين', 'ثنتان', 'ثاني', 'ثانيه', 'two', 'second');
+    add(3, 'ثلاث', 'ثلاثه', 'ثالث', 'ثالثه', 'three', 'third'); add(4, 'اربع', 'اربعه', 'رابع', 'رابعه', 'four', 'fourth'); add(5, 'خمس', 'خمسه', 'خامس', 'خامسه', 'five', 'fifth');
+    add(6, 'ست', 'سته', 'سادس', 'سادسه', 'six', 'sixth'); add(7, 'سبع', 'سبعه', 'سابع', 'سابعه', 'seven', 'seventh'); add(8, 'ثمان', 'ثماني', 'ثمانيه', 'ثامن', 'ثامنه', 'eight', 'eighth');
+    add(9, 'تسع', 'تسعه', 'تاسع', 'تاسعه', 'nine', 'ninth'); add(10, 'عشر', 'عشره', 'عاشر', 'عاشره', 'ten', 'tenth'); add(11, 'eleven'); add(12, 'twelve');
+    ['thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'].forEach((w, i) => add(13 + i, w));
+    [['عشرون', 'عشرين', 'twenty'], ['ثلاثون', 'ثلاثين', 'thirty'], ['اربعون', 'اربعين', 'forty'], ['خمسون', 'خمسين', 'fifty'], ['ستون', 'ستين', 'sixty'], ['سبعون', 'سبعين', 'seventy'], ['ثمانون', 'ثمانين', 'eighty'], ['تسعون', 'تسعين', 'ninety']].forEach((w, i) => add(20 + 10 * i, ...w));
+    add(100, 'مئه', 'مائه', 'hundred'); add(200, 'مئتان', 'مئتين', 'مائتان', 'مائتين'); add(1000, 'الف', 'thousand'); add(2000, 'الفان', 'الفين');
+    return m;
+  })();
+  const STOP = new Set(['في', 'من', 'علي', 'الي', 'عن', 'هو', 'هي', 'ان', 'او', 'ثم', 'مع', 'ذلك', 'هذا', 'هذه', 'التي', 'الذي', 'the', 'a', 'an', 'of', 'to', 'is', 'are', 'and', 'in']);
+  const NEG = new Set(['لا', 'ليس', 'ليست', 'لم', 'لن', 'غير', 'not', 'no', 'dont', 'doesnt', 'isnt', 'arent', 'cant', 'never']);
+  const SYM = { '>': ['اكبر', 'greater', 'more'], '<': ['اصغر', 'اقل', 'less', 'smaller'], '=': ['يساوي', 'تساوي', 'equal', 'equals'], '+': ['جمع', 'زائد', 'plus', 'add'], '−': ['طرح', 'ناقص', 'minus'], '-': ['طرح', 'ناقص', 'minus'], '×': ['ضرب', 'times'], '÷': ['قسمه', 'divide'] };
+  const stripPre = w => { if (/^[a-z0-9]/.test(w)) return w; for (const p of ['وبال', 'وال', 'بال', 'فال', 'كال', 'لل', 'ال']) if (w.startsWith(p) && w.length - p.length >= 2) return w.slice(p.length); if (/^[وب]/.test(w) && w.length > 3) return w.slice(1); return w; };
+  const toks = t => norm(t).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, c => 'e' + '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).replace(/(\d)[.,٫](?=\d)/g, '$1p').replace(/[’'`]/g, '').split(/[^0-9a-z\u0621-\u064A]+/).filter(Boolean);
+  const raw = t => String(t).normalize('NFC').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/\u0640/g, '').replace(/[\s.,،؛;:!?؟"«»()’'`]/g, '').toLowerCase();
+  const numOf = w => { if (/^\d+$/.test(w)) return +w; if (/^\d+p\d+$/.test(w)) return parseFloat(w.replace('p', '.')); const s = stripPre(w); for (const x of [w, s, w.replace(/^و/, '')]) if (x in NUMW) return NUMW[x]; return null; };
+  function nums(t) {
+    const out = []; const T = toks(t);
+    for (let i = 0; i < T.length; i++) {
+      const v = numOf(T[i]); if (v === null) continue;
+      if (/^\d+$/.test(T[i]) && T[i + 1] === '000') { out.push(v * 1000); i++; continue; }
+      if (v < 10 && T[i + 1] && /^(عشر|عشره)$/.test(T[i + 1])) { out.push(v + 10); i++; continue; }
+      const nx = T[i + 1] && numOf(T[i + 1]);
+      if (v < 10 && nx >= 20 && nx < 100 && /^و/.test(T[i + 1])) { out.push(v + nx); i++; continue; }
+      if (v >= 1 && v < 10 && nx === 100) { out.push(v * 100); i++; continue; }
+      out.push(v);
+    }
+    return out;
+  }
+  const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+  const negs = t => toks(t).filter(w => NEG.has(w)).length;
+  const words = t => toks(t).filter(w => numOf(w) === null && !NEG.has(w)).map(stripPre).filter(w => w.length > 1 && !STOP.has(w));
+  const wEq = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && lev(a, b) <= (Math.min(a.length, b.length) >= 7 ? 2 : 1)) || (/^[\u0621-\u064A]/.test(a) && Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a)) && Math.abs(a.length - b.length) <= 2);
+  /* درجة تطابق الإجابة مع نصّ (0..1)؛ 0 = لا تُقبل */
+  function score(input, target) {
+    const v = toks(input).join(' '), a = toks(target).join(' ');
+    if (!a) { const r = raw(target), ri = raw(input); if (ri === r) return 1; const s = SYM[r]; return s && toks(input).some(w => s.includes(stripPre(w))) ? 0.9 : 0; }
+    if (!v) return 0;
+    if (v === a) return 1;
+    if (negs(input) !== negs(target)) return 0;
+    const na = nums(target), nv = nums(input);
+    if (na.length) {
+      if (!nv.length) return 0;
+      const okN = na.length === nv.length ? na.every((x, i) => x === nv[i]) : nv.length > na.length && na.every(x => nv.includes(x));
+      if (!okN) return 0;
+      const A = words(target), V = words(input);
+      if (!V.length || !A.length) return 0.95;
+      const hit = A.filter(x => V.some(y => wEq(x, y))).length, bad = V.filter(y => !A.some(x => wEq(x, y))).length;
+      return bad > A.length + 1 ? 0 : 0.9 + 0.05 * hit / A.length;
+    }
+    const A = words(target), V = words(input);
+    if (!A.length || !V.length) return lev(v, a) <= Math.floor(a.length * 0.2) ? 0.8 : 0;
+    const hit = A.filter(x => V.some(y => wEq(x, y))).length, exact = A.filter(x => V.includes(x)).length, extra = V.filter(y => !A.some(x => wEq(x, y))).length;
+    const need = A.length <= 2 ? A.length : Math.ceil(A.length * 0.6);
+    if (hit < need || extra > Math.max(2, A.length)) return 0;
+    return 0.5 + 0.3 * hit / A.length + 0.15 * exact / A.length - 0.02 * extra;
+  }
+  /* مستويات المقارنة: k0 دقيق (تشكيل وترقيم وحالة الأحرف) ← k1 (دون ترقيم) ← k2 (دون تشكيل) */
+  const k0 = x => String(x).normalize('NFC').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/\u0640/g, '').replace(/[’`]/g, "'").replace(/\s+/g, ' ').trim().replace(/ (?=[^\p{L}\p{N}\p{M}])|(?<=[^\p{L}\p{N}\p{M}]) /gu, '');
+  const k1 = x => k0(x).toLowerCase().replace(/[.,،؛;:!?؟"«»()\[\]'\-–—…]/g, '').replace(/\s+/g, ' ').trim();
+  const k2 = x => toks(x).join(' ');
+  const KS = [k0, k1, k2];
+  /* true = صحيح، false = خطأ، 'near' = الكلمة صحيحة لكن التشكيل/الترقيم يحدّد الجواب */
+  function grCheck(input, answer, wrongs) {
+    if (!String(input).trim()) return false;
+    const W = (wrongs || []).filter(w => k0(w) !== k0(answer));
+    let dl = 2; while (dl > 0 && (W.some(w => KS[dl](w) === KS[dl](answer)) || !KS[dl](answer))) dl--;
+    if (KS[dl](input) === KS[dl](answer)) return true;
+    if (W.some(w => k0(input) === k0(w) || (KS[dl](input) === KS[dl](w)))) return false;
+    if (dl < 2) {
+      if (k2(answer) && k2(input) === k2(answer)) return 'near';
+      if (k2(answer)) return false;
+    }
+    const s = score(input, answer);
+    if (!s) return false;
+    const sw = Math.max(0, ...W.map(w => score(input, w)));
+    return s > sw;
+  }
+  window.grCheck = grCheck;
   function exBox(k, i, l) {
     return `<div class="gr-box gr-ex"><h3>${I('270d-fe0f')} تَمَارِينُ كِتَابِيَّةٌ</h3><p class=mut>${fm('اكْتُبِ', 'اكْتُبِي')} الْجَوَابَ ثُمَّ ${fm('اضْغَطْ', 'اضْغَطِي')} «تَحَقَّقْ».</p>
       ${exOf(l).map((e, j) => `<div class=gr-exq><p dir=auto>${N(j + 1)}. ${e[0]}</p><div class=gr-exrow><input dir=auto id="grx${j}" onkeydown="if(event.key==='Enter')grEx('${k}',${i},${j})"><button class=alt onclick="grEx('${k}',${i},${j})">تَحَقَّقْ</button></div><p class=gr-exa id="gra${j}"></p></div>`).join('')}</div>`;
@@ -137,8 +220,8 @@
   window.grEx = (k, i, j) => {
     const e = exOf(data(k).lessons[i])[j], inp = document.getElementById('grx' + j), out = document.getElementById('gra' + j);
     if (!inp || !out) return;
-    const v = norm(inp.value), a = norm(e[1]);
-    const ok = !!v && (v === a || (a.length > 3 && a.includes(v) && v.length >= a.length * 0.6));
+    const ok = grCheck(inp.value, e[1], e[3]);
+    if (ok === 'near') { out.className = 'gr-exa no'; out.innerHTML = '✏️ ' + fm('قَرِيبٌ جِدًّا! انْتَبِهْ', 'قَرِيبٌ جِدًّا! انْتَبِهِي') + ' لِلتَّشْكِيلِ وَعَلَامَاتِ التَّرْقِيمِ ثُمَّ ' + fm('حَاوِلْ', 'حَاوِلِي') + ' مَرَّةً أُخْرَى'; return; }
     out.className = 'gr-exa ' + (ok ? 'ok' : 'no');
     out.innerHTML = (ok ? '✅ ' + fm('أَحْسَنْتَ', 'أَحْسَنْتِ') : '💡 الْجَوَابُ: <b dir=auto>' + e[1] + '</b>') + (e[2] ? ' — ' + e[2] : '');
   };
