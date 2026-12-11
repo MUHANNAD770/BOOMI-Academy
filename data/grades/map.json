@@ -1418,9 +1418,16 @@
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 8/2/ict-g08-maharat-g8-classical.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g08-life_skills.js",
+       "note": "notes: tools/grades/g08/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
