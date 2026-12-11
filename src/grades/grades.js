@@ -41,7 +41,7 @@
   const data = k => (window.GradeData || {})[k];
   const isDone = id => !!(window.P && P.done && P.done[id]);
   const doneCount = d => d.lessons.filter(l => isDone(l.id)).length;
-  const isOpen = (d, i) => !!(i === 0 || (window.P && P.unlockAll) || isDone(d.lessons[i - 1].id));
+  const isOpen = (d, i) => !!(i === 0 || (window.P && P.unlockAll) || isDone(d.lessons[i].id) || isDone(d.lessons[i - 1].id));
   const passOf = n => Math.ceil(n * PASS_RATIO);
   const lt = l => l.short || l.t;
 
