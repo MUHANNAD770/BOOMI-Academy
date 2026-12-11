@@ -26,7 +26,10 @@
   const AUDIO = 'https://tanzil.net/res/audio/';
   /* آيات المنهج المحفوظة داخل الموقع بصوت الحصري: {سورة: [[من، إلى]…]} */
   const LOCAL = {"1":[[1,7]],"2":[[183,185]],"3":[[14,17],[190,195]],"5":[[110,115]],"6":[[95,99]],"7":[[55,58]],"12":[[94,101]],"14":[[35,41]],"15":[[87,99]],"17":[[23,30],[78,82],[105,111]],"18":[[60,70]],"19":[[1,35]],"20":[[9,36],[116,124]],"22":[[8,14]],"24":[[35,38]],"25":[[63,67]],"26":[[176,190]],"29":[[41,44]],"31":[[17,19]],"34":[[10,14]],"36":[[20,30]],"38":[[41,44]],"48":[[28,29]],"49":[[1,13]],"55":[[46,60]],"58":[[1,22]],"59":[[1,24]],"68":[[17,33]],"71":[[1,12]],"73":[[20,20]],"74":[[11,27]],"76":[[23,31]],"77":[[20,28]],"78":[[1,16],[31,40]],"79":[[15,26]],"80":[[1,16]],"81":[[1,29]],"82":[[1,19]],"83":[[1,36]],"84":[[1,25]],"85":[[1,22]],"86":[[1,17]],"87":[[1,19]],"88":[[1,26]],"89":[[1,30]],"90":[[1,20]],"91":[[1,15]],"92":[[1,21]],"93":[[1,11]],"94":[[1,8]],"95":[[1,8]],"96":[[1,19]],"97":[[1,5]],"99":[[1,8]],"106":[[1,4]],"107":[[1,7]],"108":[[1,3]],"111":[[1,5]],"112":[[1,4]],"113":[[1,5]],"114":[[1,6]]};
-  const isLocal = (s, a) => (LOCAL[s] || []).some(r => a >= r[0] && a <= r[1]);
+  /* وكذلك كل آية مقتبسة في نصوص الدروس (src/grades/quran-refs.js) محفوظة في الموقع */
+  let REFSET = null;
+  const refSet = () => REFSET || (REFSET = new Set([].concat(...Object.values(window.QuranRefs || {})).map(x => x[0] * 1000 + x[1])));
+  const isLocal = (s, a) => (LOCAL[s] || []).some(r => a >= r[0] && a <= r[1]) || refSet().has(s * 1000 + a);
   /* بداية كل جزء من الأجزاء الثلاثين [سورة، آية] — مصحف المدينة */
   const JUZ = [[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
   const JN = ['الْأَوَّلُ','الثَّانِي','الثَّالِثُ','الرَّابِعُ','الْخَامِسُ','السَّادِسُ','السَّابِعُ','الثَّامِنُ','التَّاسِعُ','الْعَاشِرُ','الْحَادِي عَشَرَ','الثَّانِي عَشَرَ','الثَّالِثَ عَشَرَ','الرَّابِعَ عَشَرَ','الْخَامِسَ عَشَرَ','السَّادِسَ عَشَرَ','السَّابِعَ عَشَرَ','الثَّامِنَ عَشَرَ','التَّاسِعَ عَشَرَ','الْعِشْرُونَ','الْحَادِي وَالْعِشْرُونَ','الثَّانِي وَالْعِشْرُونَ','الثَّالِثُ وَالْعِشْرُونَ','الرَّابِعُ وَالْعِشْرُونَ','الْخَامِسُ وَالْعِشْرُونَ','السَّادِسُ وَالْعِشْرُونَ','السَّابِعُ وَالْعِشْرُونَ','الثَّامِنُ وَالْعِشْرُونَ','التَّاسِعُ وَالْعِشْرُونَ','الثَّلَاثُونَ'];
@@ -96,7 +99,7 @@
     stop();
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (_) {}
     o = o || {};
-    QA.q = o.list ? o.list.map(x => ({ s, a: x })) : queue(s, a, b); QA.rep = Math.max(1, +o.rep || 1); QA.onAyah = o.onAyah || null; QA.onEnd = o.onEnd || null;
+    QA.q = o.items ? o.items.map(x => ({ s: x.s, a: x.a })) : o.list ? o.list.map(x => ({ s, a: x })) : queue(s, a, b); QA.rep = Math.max(1, +o.rep || 1); QA.onAyah = o.onAyah || null; QA.onEnd = o.onEnd || null;
     playAt(0);
   }
   function stop(keepMsg) {
@@ -261,13 +264,26 @@
 
   /* ---------- أزرار التلاوة في مربع «أقرأ / أستمع» لدرس سورة ----------
      يحل زر «استمع بصوت القارئ» محل «استمع إلى النص كاملًا» (القراءة الآلية)، والضغط على فقرة فيها آيات يتلوها القارئ */
-  function readCtl(title) {
+  function readCtl(title, paras) {
     const f = find(title);
-    if (!f) return '';
+    if (!f) {
+      /* درس غير درس سورة فيه آيات مقتبسة: زر لتلاوتها بصوت القارئ إلى جانب القراءة الآلية للنص */
+      if (!paras || !refsOf(paras.join(' ')).length) return '';
+      return `<div class="qr-btns qr-readctl"><button class=big onclick="quranRefsPlay(this)">🎧 ${fm('اسْتَمِعْ', 'اسْتَمِعِي')} إِلَى الْآيَاتِ بِصَوْتِ الْقَارِئِ</button><button class=alt onclick="QuranAudio.stop()">⏹ إِيقَافٌ</button></div><p id=qr-status class=qr-status aria-live=polite></p>`;
+    }
     return `<div class="qr-btns qr-readctl"><button class=big onclick="quranLessonPlay(${f.s},${f.a},${f.b})">▶ ${fm('اسْتَمِعْ', 'اسْتَمِعِي')} بِصَوْتِ الْقَارِئِ</button><button class=alt onclick="QuranAudio.stop()">⏹ إِيقَافٌ</button>
       <button class=alt onclick="quranSurah(${f.s},${f.a})">📖 ${fm('اقْرَأْهَا', 'اقْرَئِيهَا')} فِي الْمُصْحَفِ مَعَ التَّفْسِيرِ</button></div><p id=qr-status class=qr-status aria-live=polite></p>`;
   }
-  const SK = t => String(t).replace(/[ً-ٰٟۖ-ۭـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ء/g, '').replace(/[^ء-ي]/g, '');
+  /* بصمة النص للمطابقة: بلا تشكيل ولا همزات، والألفات واحدة (يتجاوز فروق الرسم مثل مسؤولا/مسئولا وداود/داوود) */
+  const SK = t => String(t).replace(/[ً-ٰٟۖ-ۭـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[ؤئء]/g, '').replace(/[^ء-ي]/g, '').replace(/وو/g, 'و');
+  const hash = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; return h.toString(36); };
+  /* آيات الاقتباسات ﴿…﴾ في نص (من src/grades/quran-refs.js) */
+  const refsOf = text => { const R = window.QuranRefs || {}, out = []; (String(text).match(/﴿[^﴾]*﴾/g) || []).forEach(q => (R[hash(SK(q))] || []).forEach(x => { if (!out.some(y => y.s === x[0] && y.a === x[1])) out.push({ s: x[0], a: x[1] }); })); return out; };
+  function playRefs(items, fallback) {
+    if (!items.length) return fallback && fallback();
+    const st = document.getElementById('qr-status');
+    play(0, 0, 0, { items, onAyah: it => { if (st && it && it.a) st.textContent = `🔊 سُورَةُ ${NAMES[it.s - 1]} — الْآيَةُ ${N(it.a)}`; }, onEnd: () => { if (st) st.textContent = '✓ انْتَهَتِ التِّلَاوَةُ'; } });
+  }
   /* يحدد آيات الفقرة: لكل اقتباس بين ﴿ ﴾ (أو للفقرة كلها إن لم يكن فيها اقتباس) الآياتُ التي يحتويها كاملة،
      أو الآية التي يكون الاقتباس جزءًا منها. يُعيد قائمة أرقام الآيات بالترتيب */
   async function paraAyat(title, text) {
@@ -292,7 +308,7 @@
   }
   async function playPara(title, text, fallback) {
     const r = await paraAyat(title, text);
-    if (!r) return fallback && fallback();
+    if (!r) return playRefs(refsOf(text), fallback);
     const st = document.getElementById('qr-status');
     play(r.s, 0, 0, { list: r.list, onAyah: it => { if (st && it && it.a) st.textContent = `🔊 سُورَةُ ${NAMES[r.s - 1]} — الْآيَةُ ${N(it.a)}`; }, onEnd: () => { if (st) st.textContent = '✓ انْتَهَتِ التِّلَاوَةُ'; } });
   }
@@ -310,7 +326,8 @@
     play(s, a, b, { onAyah: it => { if (st && it) st.textContent = it.a ? `🔊 سُورَةُ ${NAMES[s - 1]} — الْآيَةُ ${N(it.a)}` : '🔊 الْبَسْمَلَةُ'; }, onEnd: () => { if (st) st.textContent = '✓ انْتَهَتِ التِّلَاوَةُ'; } });
   };
 
-  window.Quran = { find, lessonBox, readCtl, playPara, paraAyat, NAMES, COUNTS, RECITERS, url: (s, a) => url(s, a) };
+  window.quranRefsPlay = btn => { const box = btn.closest('.gr-read'); playRefs(refsOf([...box.querySelectorAll('.gr-par')].map(p => p.textContent).join(' '))); };
+  window.Quran = { find, lessonBox, readCtl, playPara, paraAyat, refsOf, playRefs, SK, hash, NAMES, COUNTS, RECITERS, url: (s, a) => url(s, a) };
   window.quran = quran;
   window.quranSurah = quranSurah;
 })();
