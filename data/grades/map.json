@@ -1778,8 +1778,12 @@
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 12/8/ict-g12-cls12-muunis-p1.pdf",
+      "صف 12/8/ict-g12-cls12-muunis-p2.pdf",
+      "صف 12/8/ict-g12-cls12-almufeed.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 5",
@@ -1791,7 +1795,8 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g12-arabic.js"
     },
     {
      "id": "english",
