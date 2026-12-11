@@ -1019,7 +1019,14 @@
      "status": "built",
      "sources": [
       "صف 5/2/ict-g05-cls5-scistudent-p1.pdf",
-      "صف 5/2/ict-g05-cls5-sciactivity-p1.pdf"
+      "صف 5/2/ict-g05-cls5-sciactivity-p1.pdf",
+      {
+       "file": "ict-g05-cls5-f2-science-studentbook.pdf",
+       "type": "العلوم ٥ – كتاب الطالب، الفصل الثاني (الوحدات ٤–٦)",
+       "grades": "5",
+       "notes": "tools/grades/g05/science/notes.md",
+       "origin": "home.moe.gov.om/files/manaheg"
+      }
      ],
      "existing": [],
      "app": "src/grades/g05-science.js"
