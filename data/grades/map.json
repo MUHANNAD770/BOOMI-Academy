@@ -1966,9 +1966,16 @@
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/1/ict-g12-cls12-masarak.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g12-life_skills.js",
+       "note": "notes: tools/grades/g12/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
