@@ -1801,15 +1801,19 @@
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 12/7/ict-g12-cls12-cb-12a.pdf",
+      "صف 12/8/ict-g12-english-courseb-g12p2-classical.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g12-english.js"
     },
     {
      "id": "math",
