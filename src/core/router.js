@@ -34,6 +34,8 @@
     gradeLesson: { cs: 'les' },
     gradeAct: { cs: 'les' },
     gradeQuiz: { vol: 1, cs: 'les' },
+    quran: { cs: 'les' },
+    quranSurah: { cs: 'les' },
     video: { vol: 1, cs: 'les' },
     arTeach: { cs: 'ar' },
     enTeach: { cs: 'en' },
@@ -130,6 +132,7 @@
   function leaveCurrent() {
     try { window.Lazy && Lazy.cleanup(); } catch {}
     try { window.bmicStop && bmicStop(1); } catch {}
+    try { window.QuranAudio && QuranAudio.stop(); } catch {}
   }
 
   function commit(name, args) {

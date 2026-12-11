@@ -98,12 +98,11 @@
     if (a && b) { a.classList.toggle('on', !small); b.classList.toggle('on', !!small); }
     window.ArLetters && ArLetters.tracer && ArLetters.tracer(small ? lo(L[i][0]) : L[i][0]);
   }
-  window.enLetterTrace = (i, small) => { trace(+i, small); sayEn(small ? 'small ' + lo(L[i][0]) : 'capital ' + L[i][0]); };
+  window.enLetterTrace = (i, small) => { trace(+i, small); sayEn(L[i][0]); }; /* يُنطق اسم الحرف فقط (لا «capital»/«small») */
   window.enLetterSay = (i, kind, k) => {
     const U = L[i][0];
     if (kind === 'n') return sayEn(U + '. ' + forWord(i, L[i][1][0][0]));
-    if (kind === 'u') return sayEn('capital ' + U);
-    if (kind === 'l') return sayEn('small ' + lo(U));
+    if (kind === 'u' || kind === 'l') return sayEn(U);
     if (kind === 'f') return sayEn(forWord(i, L[i][1][k][0]));
     const w = words(i)[k];
     if (w) sayEn(w[0]);

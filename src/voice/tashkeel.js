@@ -55,7 +55,10 @@ function full(k){return fullAll(k)[0]||null}
 function merge(w,f){const a=units(w),b=units(f);if(a.length!==b.length)return null;const o=[];
  for(let i=0;i<a.length;i++){if(nk(a[i][0])!==nk(b[i][0]))return null;const m=[...a[i][1]],fm=b[i][1];
   if(i===a.length-1){o.push([b[i][0]===a[i][0]?a[i][0]:a[i][0],a[i][1]||fm]);continue}
-  if(!m.every(x=>fm.includes(x)))return null;o.push([a[i][0],fm.length>=a[i][1].length?fm:a[i][1]])}
+  if(!m.every(x=>fm.includes(x)))return null;
+  /* ألفٌ بلا حركة في كلمة مشكولة تبقى كما كُتبت (ألف مدّ أو همزة وصل): لا «كَاَنَ» ولا «بِاِسْمِ» */
+  if((a[i][0]==='ا'||a[i][0]==='ٱ')&&!a[i][1]){o.push(a[i]);continue}
+  o.push([a[i][0],fm.length>=a[i][1].length?fm:a[i][1]])}
  return join(o)}
 /* سكون لام «الْ» القمرية وشدّة الشمسية في كل كلمة (مكتوبة أو مولَّدة) */
 const LUN='ابجحخعغفقكمهويءأإآ';
