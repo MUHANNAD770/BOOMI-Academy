@@ -14,7 +14,8 @@
   const emo = c => c.split('-').map(x => String.fromCodePoint(parseInt(x, 16))).join('');
   const I = (c, alt) => (NOIMG.has(c) || !window.Quest ? `<span class=gr-emo aria-hidden=true>${emo(c)}</span>` : Quest.img(ALIAS[c] || c, alt));
   const plain = t => String(t).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/[«»()]/g, '').trim();
-  const sayAr = t => { try { window.say && say(plain(t), 'ar'); } catch (_) {} };
+  /* نصّ بلا أي حرف عربي (دروس الإنجليزية) يُنطق بالصوت الإنجليزي، وغيره بالعربي */
+  const sayAr = t => { try { const s = plain(t); window.say && say(s, /[؀-ۿ]/.test(s) ? 'ar' : 'en'); } catch (_) {} };
   const snd = k => { try { HurufiSound.play(k); } catch (_) {} };
   const save = () => { try { window.save && window.save(); } catch (_) {} };
 
@@ -28,19 +29,22 @@
     islamic: ['التَّرْبِيَةُ الْإِسْلَامِيَّةُ', '1f54c'], arabic: ['اللُّغَةُ الْعَرَبِيَّةُ', '1f4d6'], english: ['اللُّغَةُ الْإِنْجِلِيزِيَّةُ', '1f1ec-1f1e7'],
     math: ['الرِّيَاضِيَّاتُ', '1f522'], science: ['الْعُلُومُ', '1f52c'], identity: ['الْهُوِيَّةُ وَالْمُوَاطَنَةُ', '1f1f4-1f1f2'],
     social: ['الدِّرَاسَاتُ الِاجْتِمَاعِيَّةُ', '1f30d'], life_skills: ['الْمَهَارَاتُ الْحَيَاتِيَّةُ', '1f9e9'], ict: ['تَقْنِيَةُ الْمَعْلُومَاتِ', '1f4bb'],
-    physics: ['الْفِيزِيَاءُ', '1f9f2'], chemistry: ['الْكِيمْيَاءُ', '2697'], biology: ['الْأَحْيَاءُ', '1f9ec']
+    physics: ['الْفِيزِيَاءُ', '1f9f2'], chemistry: ['الْكِيمْيَاءُ', '2697'], biology: ['الْأَحْيَاءُ', '1f9ec'],
+    math_basic: ['الرِّيَاضِيَّاتُ الْأَسَاسِيَّةُ', '1f9ee'], env_science: ['الْعُلُومُ الْبِيئِيَّةُ', '1f33f'], geo_tech: ['الْجُغْرَافِيَا وَالتِّقَانَاتُ الْحَدِيثَةُ', '1f5fa-fe0f']
   };
-  /* مواد كل صف: «الهوية والمواطنة» هو اسم مادة الدراسات الاجتماعية في كتب الصف الأول */
+  /* مواد كل صف: «الهوية والمواطنة» هو اسم مادة الدراسات الاجتماعية في كتب الصفوف الأول إلى الرابع؛ والمهارات الحياتية لا تُدرَّس في الصفوف 1–4 فلا تظهر لها خانة */
+  /* مواد الصفين 11 و12 الإضافية تظهر فقط إن وُجد ملفها (ليست كل المواد في الصفين) */
+  const OPT = ['math_basic', 'env_science', 'geo_tech'];
   const subjectsOf = g => {
-    const base = ['islamic', 'arabic', 'english', 'math'];
-    const mid = g >= 11 ? ['physics', 'chemistry', 'biology'] : ['science'];
-    return [...base, ...mid, g === 1 ? 'identity' : 'social', 'life_skills', 'ict'];
+    const base = ['islamic', 'arabic', 'english', 'math', ...(g >= 11 ? ['math_basic'] : [])];
+    const mid = g >= 11 ? ['physics', 'chemistry', 'biology', 'env_science', 'geo_tech'] : ['science'];
+    return [...base, ...mid, g <= 4 ? 'identity' : 'social', ...(g >= 5 ? ['life_skills'] : []), 'ict'].filter(s => !OPT.includes(s) || data(key(g, s)));
   };
   const key = (g, s) => 'g' + String(g).padStart(2, '0') + '/' + s;
   const data = k => (window.GradeData || {})[k];
   const isDone = id => !!(window.P && P.done && P.done[id]);
   const doneCount = d => d.lessons.filter(l => isDone(l.id)).length;
-  const isOpen = (d, i) => !!(i === 0 || (window.P && P.unlockAll) || isDone(d.lessons[i - 1].id));
+  const isOpen = (d, i) => !!(i === 0 || (window.P && P.unlockAll) || isDone(d.lessons[i].id) || isDone(d.lessons[i - 1].id));
   const passOf = n => Math.ceil(n * PASS_RATIO);
   const lt = l => l.short || l.t;
 
@@ -62,7 +66,7 @@
     g = +g || 1;
     if (window.P && +P.grade !== g) { P.grade = g; save(); }
     const L = subjectsOf(g).map((s, i) => {
-      const d = data(key(g, s)), [t, ic] = SUBJ[s];
+      const d = data(key(g, s)), [t0, ic] = SUBJ[s], t = s === 'math' && g >= 11 ? 'الرِّيَاضِيَّاتُ الْمُتَقَدِّمَةُ' : t0;
       return d ? card({ c: i, ic: I(ic), t, s: `${N(d.lessons.length)} دَرْسًا • ${N(d.units.length)} وَحَدَاتٍ`, n: doneCount(d) || 0, go: `gradeSubject('${key(g, s)}')` })
                : card({ c: i, ic: I(ic), t, s: 'قَرِيبًا', locked: 1 });
     }).join('');
@@ -105,8 +109,8 @@
     const first = n === 1;
     const read = l.read ? `<div class="gr-box gr-read"><h3>${I('1f4d6')} أَقْرَأُ / أَسْتَمِعُ: ${l.read.t}</h3>
         <button class=alt onclick="grReadAll('${k}',${i})">🔊 ${fm('اسْتَمِعْ', 'اسْتَمِعِي')} إِلَى النَّصِّ كَامِلًا</button>
-        ${l.read.p.map((p, j) => `<p class=gr-par onclick="grSayPar('${k}',${i},${j})">${p} <span class=gr-spk>🔊</span></p>`).join('')}</div>` : '';
-    const learn = `<div class="gr-box gr-learn"><h3>${I('1f4a1')} أَتَعَلَّمُ</h3><ul>${l.learn.map(t => `<li onclick="grSay(this)">${t}</li>`).join('')}</ul></div>`;
+        ${l.read.p.map((p, j) => `<p class=gr-par dir=auto onclick="grSayPar('${k}',${i},${j})">${p} <span class=gr-spk>🔊</span></p>`).join('')}</div>` : '';
+    const learn = `<div class="gr-box gr-learn"><h3>${I('1f4a1')} أَتَعَلَّمُ</h3><ul>${l.learn.map(t => `<li dir=auto onclick="grSay(this)">${t}</li>`).join('')}</ul></div>`;
     const acts = `<div class="gr-box gr-acts"><h3>${I('270f')} الْأَنْشِطَةُ</h3><div class=gr-actlist>${l.acts.map((a, j) => `<button class=gr-act onclick="gradeAct('${k}',${i},${j})">${I(ACT_IC[a.k] || '2b50')}<span><small>النَّشَاطُ ${N(j + 1)}</small><b>${a.t}</b></span>${actDone(l, j) ? '<i>✓</i>' : ''}</button>`).join('')}</div></div>`;
     const unitBox = first ? `<div class="gr-box gr-unitbox"><h3>${I(u.ic)} الْوَحْدَةُ ${N(u.n)}: ${u.t}</h3>
         <p><b>${fm('بَعْدَ أَنْ أُنْهِيَ هَذِهِ الْوَحْدَةَ أَسْتَطِيعُ أَنْ:', 'بَعْدَ أَنْ أُنْهِيَ هَذِهِ الْوَحْدَةَ أَسْتَطِيعُ أَنْ:')}</b></p><ul>${u.goals.map(g => `<li>${g}</li>`).join('')}</ul>
@@ -114,10 +118,30 @@
     const sc = window.P && P.sc ? P.sc[l.id] : null;
     page('gr-lesson', `<button class=link onclick="gradeSubject('${k}')">← ${d.name}</button>
       <div class=gr-lhead>${I(l.ic)}<div><small>الْوَحْدَةُ ${N(u.n)}: ${u.t} • الدَّرْسُ ${N(n)}</small><h2>${l.t}</h2></div></div>
-      ${unitBox}${read}${learn}${acts}
+      ${unitBox}${read}${learn}${acts}${exBox(k, i, l)}
       <button class="big gr-go" onclick="gradeQuiz('${k}',${i})">${I('1f3c6')} ${fm('اخْتَبِرْ نَفْسَكَ', 'اخْتَبِرِي نَفْسَكِ')} (${N(l.quiz.length)} أَسْئِلَةٍ)${sc != null ? ` • ${fm('أَفْضَلُ نَتِيجَةٍ', 'أَفْضَلُ نَتِيجَةٍ')} ${N(sc)}/${N(l.quiz.length)}` : ''}</button>
-      <p class=gr-src>📘 كِتَابُ الطَّالِبِ: الْفَصْلُ الدِّرَاسِيُّ ${u.sem === 1 ? 'الْأَوَّلُ' : 'الثَّانِي'}، صَفْحَةُ ${N(l.page)}</p>`);
+      <p class=gr-src>📘 كِتَابُ الطَّالِبِ: الْفَصْلُ الدِّرَاسِيُّ ${u.sem === 1 ? 'الْأَوَّلُ' : 'الثَّانِي'}، صَفْحَةُ ${N(l.page)}</p>${bookBtns(k, u, l)}`);
   }
+  /* زر «افتح الكتاب»: يفتح نسخة الكتاب الأصلية (روابط عمان سكول في src/grades/books.js) ليحل الطالب تمارين الكتاب نفسها */
+  function bookBtns(k, u, l) {
+    const B = ((window.GradeBooks || {})[k] || {})[u.sem] || [];
+    return B.length ? `<div class=gr-books><p class=mut>${fm('حُلَّ', 'حُلِّي')} تَمَارِينَ الْكِتَابِ نَفْسِهِ: صَفْحَةُ ${N(l.page)} فِي كِتَابِ الطَّالِبِ</p>${B.map(b => `<a class="alt gr-book" href="${b.id[0] === '@' ? 'https://ict.moe.gov.om/book/PDF/' + b.id.slice(1) + '/index.html' : 'https://drive.google.com/file/d/' + b.id + '/view'}" target=_blank rel=noopener>📖 ${fm('افْتَحْ', 'افْتَحِي')}: ${b.t}</a>`).join('')}</div>` : '';
+  }
+  /* تمارين كتابية: يكتب الطالب الجواب بنفسه (من l.ex إن وُجدت، وإلا من أسئلة الدرس) ثم يتحقق */
+  const exOf = l => l.ex || l.quiz.map(q => [q[0], q[1][0], q[2]]);
+  const norm = t => String(t).replace(/[\u064B-\u0652\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\s.,،؛;:!?؟'’"«»()]/g, '').toLowerCase();
+  function exBox(k, i, l) {
+    return `<div class="gr-box gr-ex"><h3>${I('270d-fe0f')} تَمَارِينُ كِتَابِيَّةٌ</h3><p class=mut>${fm('اكْتُبِ', 'اكْتُبِي')} الْجَوَابَ ثُمَّ ${fm('اضْغَطْ', 'اضْغَطِي')} «تَحَقَّقْ».</p>
+      ${exOf(l).map((e, j) => `<div class=gr-exq><p dir=auto>${N(j + 1)}. ${e[0]}</p><div class=gr-exrow><input dir=auto id="grx${j}" onkeydown="if(event.key==='Enter')grEx('${k}',${i},${j})"><button class=alt onclick="grEx('${k}',${i},${j})">تَحَقَّقْ</button></div><p class=gr-exa id="gra${j}"></p></div>`).join('')}</div>`;
+  }
+  window.grEx = (k, i, j) => {
+    const e = exOf(data(k).lessons[i])[j], inp = document.getElementById('grx' + j), out = document.getElementById('gra' + j);
+    if (!inp || !out) return;
+    const v = norm(inp.value), a = norm(e[1]);
+    const ok = !!v && (v === a || (a.length > 3 && a.includes(v) && v.length >= a.length * 0.6));
+    out.className = 'gr-exa ' + (ok ? 'ok' : 'no');
+    out.innerHTML = (ok ? '✅ ' + fm('أَحْسَنْتَ', 'أَحْسَنْتِ') : '💡 الْجَوَابُ: <b dir=auto>' + e[1] + '</b>') + (e[2] ? ' — ' + e[2] : '');
+  };
   window.grSay = el => sayAr(el.textContent);
   window.grSayPar = (k, i, j) => sayAr(data(k).lessons[i].read.p[j]);
   window.grReadAll = (k, i) => { const r = data(k).lessons[i].read; sayAr(r.t + '. ' + r.p.join(' ')); };
@@ -135,6 +159,7 @@
       const pairs = a.k === 'feel' ? a.items.map(([q, f]) => [q, FEEL[f]]) : a.pairs;
       A.qs = shuf(pairs).map(([q, r]) => ({ q, a: r, opts: a.k === 'feel' ? FEEL.slice() : shuf(a.fixed || [...new Set(pairs.map(p => p[1]))]) }));
     }
+    if (a.k === 'order' && !a.words && a.items.some(it => String(it[1]).includes('|'))) a.words = 1; /* قطع مفصولة بـ| تُعامَل كلمات وإن نُسي العَلَم */
     if (a.k === 'order') A.qs = a.items.map(([q, s, show]) => ({ q, show, parts: a.words ? s.split('|') : [...s] })), A.pick = [];
     actStep();
   }
@@ -148,7 +173,7 @@
     }
     if (a.k === 'pick') {
       A.sel = A.sel || {};
-      return page('gr-actp', actTop() + `<div class=gr-pick>${a.items.map(([e, w], n) => `<button class="gr-pk${A.sel[n] ? ' on' : ''}" onclick="grPick(${n})"><span>${e}</span><b>${w}</b></button>`).join('')}</div>
+      return page('gr-actp', actTop() + `<div class=gr-pick>${a.items.map(([e, w], n) => `<button class="gr-pk${A.sel[n] ? ' on' : ''}" onclick="grPick(${n})"><span>${e}</span><b dir=auto>${w}</b></button>`).join('')}</div>
         <button class=big onclick="grActEnd()">✓ ${fm('انْتَهَيْتُ', 'انْتَهَيْتُ')}</button>`);
     }
     if (a.k === 'draw') {
@@ -169,12 +194,12 @@
     if (a.k === 'order') {
       const pool = A.pool || (A.pool = shuf(q.parts.map((p, n) => ({ p, n }))));
       return page('gr-actp', actTop() + `<p class=mut>${N(A.step + 1)} / ${N(A.qs.length)}</p><div class=gr-box><p class=gr-q>${q.q} …</p>
-        <div class="gr-slot${a.words ? ' w' : ''}">${A.pick.map(x => `<span>${E(x.p)}</span>`).join('') || '<em>اضْغَطْ عَلَى الْقِطَعِ بِالتَّرْتِيبِ</em>'}</div>
+        <div class="gr-slot${a.words ? ' w' : ''}" dir=auto>${A.pick.map(x => `<span>${E(x.p)}</span>`).join('') || '<em>اضْغَطْ عَلَى الْقِطَعِ بِالتَّرْتِيبِ</em>'}</div>
         <div class="gr-tiles${a.words ? ' w' : ''}">${pool.map((x, n) => `<button ${A.pick.includes(x) ? 'disabled' : ''} onclick="grTile(${n})">${E(x.p)}</button>`).join('')}</div>
         <p id=gr-fb class=mut aria-live=polite></p><button class=alt onclick="grUndo()">↩️ تَرَاجُعٌ</button></div>`);
     }
-    page('gr-actp', actTop() + `<p class=mut>${N(A.step + 1)} / ${N(A.qs.length)}</p><div class=gr-box><p class=gr-q onclick="grSay(this)">${q.q} 🔊</p>
-      <div class="ltr-opts gr-opts">${q.opts.map((o, n) => `<button class=ltr-opt data-n="${n}" onclick="grMatch(${n})">${o}</button>`).join('')}</div><p id=gr-fb class=mut aria-live=polite></p></div>`);
+    page('gr-actp', actTop() + `<p class=mut>${N(A.step + 1)} / ${N(A.qs.length)}</p><div class=gr-box><p class=gr-q dir=auto onclick="grSay(this)">${q.q} 🔊</p>
+      <div class="ltr-opts gr-opts">${q.opts.map((o, n) => `<button class=ltr-opt dir=auto data-n="${n}" onclick="grMatch(${n})">${o}</button>`).join('')}</div><p id=gr-fb class=mut aria-live=polite></p></div>`);
     sayAr(q.q);
   }
   window.grIdIn = el => { if (!window.P) return; P.idCard = P.idCard || {}; P.idCard[el.dataset.n] = el.value.slice(0, 60); save(); };
@@ -262,8 +287,8 @@
     if (!q) return quizEnd();
     page('gr-quiz', `<button class=link onclick="gradeLesson('${Q.k}',${Q.i})">← الدَّرْسُ</button>
       <p class=mut>سُؤَالٌ ${N(Q.k0 + 1)} مِنْ ${N(Q.qs.length)}</p><div class=gr-qbar><i style="width:${Math.round(Q.k0 * 100 / Q.qs.length)}%"></i></div>
-      <h2 class=gr-q onclick="grSay(this)">${q.q} <span class=gr-spk>🔊</span></h2>
-      <div class="ltr-opts gr-opts gr-col">${q.opts.map((o, n) => `<button class=ltr-opt data-n="${n}" onclick="grQ(${n})">${o}</button>`).join('')}</div>
+      <h2 class=gr-q dir=auto onclick="grSay(this)">${q.q} <span class=gr-spk>🔊</span></h2>
+      <div class="ltr-opts gr-opts gr-col">${q.opts.map((o, n) => `<button class=ltr-opt dir=auto data-n="${n}" onclick="grQ(${n})">${o}</button>`).join('')}</div>
       <p id=gr-fb class=gr-why aria-live=polite></p><div id=gr-nx></div>`);
     sayAr(q.q);
   }

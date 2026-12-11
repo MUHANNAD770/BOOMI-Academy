@@ -27,21 +27,75 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "official_name_g01": "ديني حياتي",
+     "sources": [
+      {
+       "file": "ict-g01-dini-hiati-cls1-p1-f1.pdf",
+       "type": "ديني حياتي ١ – الفصل الأول، الجزء الأول (الوحدتان ١–٢)",
+       "grades": "1",
+       "notes": "tools/grades/g01/islamic/notes-s1-f1.md"
+      },
+      {
+       "file": "ict-g01-dini-hiati-cls1-p1-f2.pdf",
+       "type": "ديني حياتي ١ – الفصل الأول، الجزء الثاني (الوحدتان ٣–٤)",
+       "grades": "1",
+       "notes": "tools/grades/g01/islamic/notes-s1-f2.md"
+      },
+      {
+       "file": "ict-g01-dini-hiati-cls1-p2-f1.pdf",
+       "type": "ديني حياتي ١ – الفصل الثاني، الجزء الأول (الوحدتان ٥–٦ في التطبيق)",
+       "grades": "1",
+       "notes": "tools/grades/g01/islamic/notes-s2-f1.md"
+      },
+      {
+       "file": "ict-g01-dini-hiati-cls1-p2-f2.pdf",
+       "type": "ديني حياتي ١ – الفصل الثاني، الجزء الثاني (الوحدتان ٧–٨ في التطبيق)",
+       "grades": "1",
+       "notes": "tools/grades/g01/islamic/notes-s2-f2.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g01-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
+     "status": "built",
+     "official_name_g01": "أحب لغتي",
      "sources": [
+      {
+       "file": "ict-g01-cls1-arabic-f1p1.pdf",
+       "type": "أحب لغتي ١ – الفصل الأول، الجزء الأول (التهيئة + ب ل م ر + د س ك ن) — معرّفات g01-ar-a-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/arabic/notes-s1-p1.md"
+      },
+      {
+       "file": "ict-g01-cls1-arabic-f1p2.pdf",
+       "type": "أحب لغتي ١ – الفصل الأول، الجزء الثاني (ف ت ح ق ز ط + ء ج و ش ع ظ) — معرّفات g01-ar-b-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/arabic/notes-s1-p2.md",
+       "origin": "ict.moe.gov.om/book/PDF/1/cls1_Arabic_F1P2"
+      },
+      {
+       "file": "ict-g01-cls1-arabic-f2p1.pdf",
+       "type": "أحب لغتي ١ – الفصل الثاني، الجزء الأول (خ ث ذ ص + هـ غ ض ي) — معرّفات g01-ar-c-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/arabic/notes-s2-p1.md"
+      },
+      {
+       "file": "ict-g01-cls1-arabic-f2p2.pdf",
+       "type": "أحب لغتي ١ – الفصل الثاني، الجزء الثاني (هواياتي + حكاياتي العجيبة) — معرّفات g01-ar-d-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/arabic/notes-s2-p2.md"
+      },
       {
        "file": "ict-g01-cls1-4-guide-arabic-for-parent.pdf",
        "type": "دليل ولي الأمر (1–4)",
        "grades": "1-4"
       }
      ],
+     "app": "src/grades/g01-arabic.js",
      "existing": [
       {
        "ref": "ar-bank stage 1",
@@ -58,8 +112,26 @@
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
+     "status": "built",
+     "official_name_g01": "Team Together Oman 1",
      "sources": [
+      {
+       "file": "ict-g01-cls1-class-book-1a.pdf",
+       "type": "Class Book 1A (Welcome + Units 1–4 + Learning Clubs 1–2) — معرّفات g01-en-a-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/english/notes-1a-1b.md"
+      },
+      {
+       "file": "ict-g01-cls1-classbook-1b.pdf",
+       "type": "Class Book 1B (Units 5–8 + Learning Clubs 3–4) — معرّفات g01-en-b-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/english/notes-1a-1b.md"
+      },
+      {
+       "file": "ict-g01-cls1-sounds-and-spelling-book-a1.pdf",
+       "type": "Sounds and Spelling 1A (s a t p n · i m h c r · o g b · d l v)",
+       "grades": "1"
+      },
       {
        "file": "ict-g01-cls1-activity-book-a1.pdf",
        "type": "Activity Book 1A",
@@ -67,15 +139,17 @@
       },
       {
        "file": "ict-g01-cls1-activitybook-1b.pdf",
-       "type": "Activity Book 1B",
-       "grades": "1"
-      },
-      {
-       "file": "ict-g01-cls1-1b-ss.pdf",
-       "type": "Sound & Spell 1B",
+       "type": "Activity Book 1B (في ملف zip، لم يُستخدم)",
        "grades": "1"
       }
      ],
+     "missing": [
+      {
+       "file": "ict-g01-cls1-1b-ss.pdf",
+       "type": "Sound & Spell 1B — غير موجود في مجلد المناهج؛ لذلك لا دروس أصوات للوحدات ٥–٨"
+      }
+     ],
+     "app": "src/grades/g01-english.js",
      "existing": [
       {
        "ref": "age-based stages",
@@ -87,7 +161,7 @@
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
+     "status": "built",
      "sources": [
       {
        "file": "ict-g01-cls1-4-guide-math-for-parent.pdf",
@@ -112,8 +186,15 @@
       },
       {
        "file": "ict-g01-cls1-mathstudent-s2.pdf",
-       "type": "كتاب التلميذ ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٦٧ صفحة)",
-       "grades": "1"
+       "type": "كتاب التلميذ ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٦٧ صفحة) — معرّفات g01-ma-b-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/math/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g01-math-telmith-class1-p1.pdf",
+       "type": "كتاب التلميذ ١ – الفصل الدراسي الأول (62 صفحة PDF؛ داخل ict-g01-cls1-activitybook-1b.zip) — معرّفات g01-ma-a-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/math/notes-s1-s2.md"
       }
      ],
      "existing": [
@@ -123,31 +204,36 @@
        "review": "pending"
       }
      ],
-     "missing": [
-      "كتاب التلميذ – الفصل الدراسي الأول"
-     ]
+     "app": "src/grades/g01-math.js"
     },
     {
      "id": "science",
      "name": "العلوم",
-     "status": "sources-received",
+     "status": "built",
      "sources": [
       {
        "file": "ict-g01-cls1-scistudent-p2.pdf",
-       "type": "كتاب التلميذ ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٥١ صفحة)",
-       "grades": "1"
+       "type": "كتاب التلميذ ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٥١ صفحة) — معرّفات g01-sc-b-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/science/notes-s1-s2.md"
       },
       {
        "file": "ict-g01-cls1-sciactiv-p2.pdf",
-       "type": "كتاب النشاط ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٧٧ صفحة)",
+       "type": "كتاب النشاط ١ – الفصل الدراسي الثاني (ط١ ١٤٤٢هـ/٢٠٢٠م، ٧٧ صفحة) — غير مستخدم (تمارين ورقية)",
        "grades": "1"
+      },
+      {
+       "file": "ict-g01-science-nashat-class1-p1.pdf",
+       "type": "كتاب النشاط ١ – الفصل الدراسي الأول (98 صفحة PDF؛ داخل ict-g01-cls1-activitybook-1b.zip) — معرّفات g01-sc-a-*",
+       "grades": "1",
+       "notes": "tools/grades/g01/science/notes-s1-s2.md"
       }
      ],
      "existing": [],
      "missing": [
-      "كتاب التلميذ – الفصل الدراسي الأول",
-      "كتاب النشاط – الفصل الدراسي الأول"
-     ]
+      "كتاب التلميذ – الفصل الدراسي الأول (دروس الفصل الأول مبنية من كتاب النشاط)"
+     ],
+     "app": "src/grades/g01-science.js"
     },
     {
      "id": "social",
@@ -172,25 +258,20 @@
      "app": "src/grades/g01-identity.js"
     },
     {
-     "id": "life_skills",
-     "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
-    },
-    {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
+     "status": "built",
      "sources": [
+      "oman-school-ict/g01a.pdf",
+      "oman-school-ict/g01b.pdf"
+     ],
+     "existing": [
       {
-       "file": "ict-g01-cls1-it-p1.pdf",
-       "type": "تقنية المعلومات – الجزء الأول",
-       "grades": "1",
-       "problem": "الملف المستلم صفحة واحدة فارغة؛ يلزم إعادة إرساله"
+       "ref": "src/grades/g01-ict.js",
+       "note": "notes: tools/grades/g01/ict/notes.md"
       }
      ],
-     "existing": []
+     "note": "ملف الوزارة المحلي فارغ؛ المصدر كتابا الفصلين من عمان سكول"
     }
    ]
   },
@@ -203,15 +284,67 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g02-dini-hiati-cls2-p1-f1.pdf",
+       "type": "ديني حياتي ٢ – الفصل الأول، الجزء الأول (الوحدتان ١–٢)",
+       "grades": "2",
+       "notes": "tools/grades/g02/islamic/notes-s1-f1.md"
+      },
+      {
+       "file": "ict-g02-dini-hiati-cls2-p1-f2.pdf",
+       "type": "ديني حياتي ٢ – الفصل الأول، الجزء الثاني (الوحدتان ٣–٤)",
+       "grades": "2",
+       "notes": "tools/grades/g02/islamic/notes-s1-f2.md"
+      },
+      {
+       "file": "ict-g02-cls2-p2-islamic-dinihiatif1.pdf",
+       "type": "ديني حياتي ٢ – الفصل الثاني، الجزء الأول (الوحدتان ٥–٦ في التطبيق)",
+       "grades": "2",
+       "notes": "tools/grades/g02/islamic/notes-s2-f1.md"
+      },
+      {
+       "file": "ict-g02-cls2-islamic-s2p2.pdf",
+       "type": "ديني حياتي ٢ – الفصل الثاني، الجزء الثاني (الوحدتان ٧–٨ في التطبيق)",
+       "grades": "2",
+       "notes": "tools/grades/g02/islamic/notes-s2-f2.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g02-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "app": "src/grades/g02-arabic.js",
+     "sources": [
+      {
+       "file": "ict-g02-cls2-uhboolughati-p1-f1.pdf",
+       "type": "أحب لغتي ٢ – الفصل الأول، الجزء الأول (محور حياتي)",
+       "grades": "2",
+       "notes": "tools/grades/g02/arabic/notes-s1-p1.md"
+      },
+      {
+       "file": "ict-g02-cls2-uhboolughati-p1-f2.pdf",
+       "type": "أحب لغتي ٢ – الفصل الأول، الجزء الثاني (محور وطني)",
+       "grades": "2",
+       "notes": "tools/grades/g02/arabic/notes-s1-p2.md"
+      },
+      {
+       "file": "ict-g02-cls2-s2-p1-arabic.pdf",
+       "type": "أحب لغتي ٢ – الفصل الثاني، الجزء الأول (محور سلامتي)",
+       "grades": "2",
+       "notes": "tools/grades/g02/arabic/notes-s2-p1.md"
+      },
+      {
+       "file": "ict-g02-cls2-s2-p2-arabic.pdf",
+       "type": "أحب لغتي ٢ – الفصل الثاني، الجزء الثاني (محور أحلامي)",
+       "grades": "2",
+       "notes": "tools/grades/g02/arabic/notes-s2-p2.md"
+      }
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 1",
@@ -228,8 +361,42 @@
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "app": "src/grades/g02-english.js",
+     "sources": [
+      {
+       "file": "ict-g02-cls2-class-book-2a.pdf",
+       "type": "Class Book 2A (الوحدات ١–٤ + Language boosters 1–2)",
+       "grades": "2",
+       "notes": "tools/grades/g02/english/notes-2a-2b.md"
+      },
+      {
+       "file": "ict-g02-cls2-class-book-2b.pdf",
+       "type": "Class Book 2B (الوحدات ٥–٨ + Language boosters 3–4) — صور بلا طبقة نص",
+       "grades": "2",
+       "notes": "tools/grades/g02/english/notes-2a-2b.md"
+      },
+      {
+       "file": "ict-g02-cls2-activity-book-2a.pdf",
+       "type": "Activity Book 2A",
+       "grades": "2"
+      },
+      {
+       "file": "ict-g02-cls2-activitybook-2b.pdf",
+       "type": "Activity Book 2B",
+       "grades": "2"
+      },
+      {
+       "file": "ict-g02-cls2-sounds-and-spelling-book-2a.pdf",
+       "type": "Sounds and Spelling 2A (ai oa ie a-e · or ng oo · ou oi ue i-e · ee er ar o-e)",
+       "grades": "2"
+      },
+      {
+       "file": "ict-g02-cls2-sounds-and-spelling-book-2b.pdf",
+       "type": "Sounds and Spelling 2B (ir ea · air igh · a-e ai ay oi oy · ou ow)",
+       "grades": "2"
+      }
+     ],
      "existing": [
       {
        "ref": "age-based stages",
@@ -241,8 +408,32 @@
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "app": "src/grades/g02-math.js",
+     "sources": [
+      {
+       "file": "ict-g02-math-telmith-class2-p1.pdf",
+       "type": "كتاب التلميذ – الفصل الأول (1أ، 1ب، 1ج، 2أ)",
+       "grades": "2",
+       "notes": "tools/grades/g02/math/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g02-cls2-mathstudent-p2.pdf",
+       "type": "كتاب التلميذ – الفصل الثاني (2ب، 2ج، 3أ، 3ب، 3ج)",
+       "grades": "2",
+       "notes": "tools/grades/g02/math/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g02-cls2-math-nashat-p1.pdf",
+       "type": "كتاب النشاط – الفصل الأول",
+       "grades": "2"
+      },
+      {
+       "file": "ict-g02-cls2-mathactiv-p2.pdf",
+       "type": "كتاب النشاط – الفصل الثاني",
+       "grades": "2"
+      }
+     ],
      "existing": [
       {
        "ref": "age-based stages",
@@ -254,30 +445,71 @@
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
+     "status": "built",
+     "app": "src/grades/g02-science.js",
+     "sources": [
+      {
+       "file": "ict-g02-science-talmith-class2-p1.pdf",
+       "type": "كتاب التلميذ – الفصل الأول (الوحدات 1–3)",
+       "grades": "2",
+       "notes": "tools/grades/g02/science/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g02-cls2-scistudent-p2.pdf",
+       "type": "كتاب التلميذ – الفصل الثاني (الوحدات 4–6)",
+       "grades": "2",
+       "notes": "tools/grades/g02/science/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g02-science-nashat-class2-p1.pdf",
+       "type": "كتاب النشاط – الفصل الأول",
+       "grades": "2"
+      },
+      {
+       "file": "ict-g02-cls2-sciactiv-p2.pdf",
+       "type": "كتاب النشاط – الفصل الثاني",
+       "grades": "2"
+      }
+     ],
      "existing": []
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
-    },
-    {
-     "id": "life_skills",
-     "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g02-cls2-identity-citizenship-p1.pdf",
+       "type": "الهوية والمواطنة – الفصل الدراسي الأول (الوحدات 1–3)",
+       "grades": "2",
+       "notes": "tools/grades/g02/identity/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g02-cls2-hm-p2.pdf",
+       "type": "الهوية والمواطنة – الفصل الدراسي الثاني (الوحدات 4–5)",
+       "grades": "2",
+       "notes": "tools/grades/g02/identity/notes-s1-s2.md"
+      }
+     ],
+     "existing": [],
+     "official_name_g02": "الهوية والمواطنة",
+     "app": "src/grades/g02-identity.js"
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "oman-school-ict/g02a.pdf",
+      "oman-school-ict/g02b.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g02-ict.js",
+       "note": "notes: tools/grades/g02/ict/notes.md"
+      }
+     ],
+     "note": "ملف الوزارة المحلي فارغ؛ المصدر كتابا الفصلين من عمان سكول"
     }
    ]
   },
@@ -290,15 +522,67 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g03-cls3-dinihiati-p1-f1.pdf",
+       "type": "ديني حياتي ٣ – الفصل الأول، الجزء الأول (الوحدتان ١–٢)",
+       "grades": "3",
+       "notes": "tools/grades/g03/islamic/notes-s1-f1.md"
+      },
+      {
+       "file": "ict-g03-cls3-dinihiati-p1-f2.pdf",
+       "type": "ديني حياتي ٣ – الفصل الأول، الجزء الثاني (الوحدتان ٣–٤)",
+       "grades": "3",
+       "notes": "tools/grades/g03/islamic/notes-s1-f2.md"
+      },
+      {
+       "file": "ict-g03-cls3-s2-p1-islamic.pdf",
+       "type": "ديني حياتي ٣ – الفصل الثاني، الجزء الأول (الوحدتان ٥–٦ في التطبيق)",
+       "grades": "3",
+       "notes": "tools/grades/g03/islamic/notes-s2-f1.md",
+       "origin": "oman-school.com (Google Drive) — لا رابط تنزيل له في مكتبة الوزارة"
+      },
+      {
+       "file": "ict-g03-cls3-s2-p2-islamic.pdf",
+       "type": "ديني حياتي ٣ – الفصل الثاني، الجزء الثاني (الوحدتان ٧–٨ في التطبيق)",
+       "grades": "3",
+       "notes": "tools/grades/g03/islamic/notes-s2-f2.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g03-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g03-cls3-arabic-s1p1.pdf",
+       "type": "أحب لغتي ٣ – الفصل الأول، الجزء الأول (محور: الحياة من حولي)",
+       "grades": "3",
+       "notes": "tools/grades/g03/arabic/notes-s1-p1.md"
+      },
+      {
+       "file": "ict-g03-cls3-arabic-s1p2.pdf",
+       "type": "أحب لغتي ٣ – الفصل الأول، الجزء الثاني (محور: علوم واكتشافات)",
+       "grades": "3",
+       "notes": "tools/grades/g03/arabic/notes-s1-p2.md"
+      },
+      {
+       "file": "ict-g03-cls3-arabic-s2p1.pdf",
+       "type": "أحب لغتي ٣ – الفصل الثاني، الجزء الأول (محور: ألوان من بيئتي)",
+       "grades": "3",
+       "notes": "tools/grades/g03/arabic/notes-s2-p1.md"
+      },
+      {
+       "file": "ict-g03-cls3-arabic-s2p2.pdf",
+       "type": "أحب لغتي ٣ – الفصل الثاني، الجزء الثاني (محور: طرائف ولطائف)",
+       "grades": "3",
+       "notes": "tools/grades/g03/arabic/notes-s2-p2.md"
+      }
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 2",
@@ -310,61 +594,131 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g03-arabic.js"
     },
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g03-cls3-3a-cb.pdf",
+       "type": "Class Book 3A (Welcome + الوحدات ١–٤ + Learning Club 1–2)",
+       "grades": "3",
+       "notes": "tools/grades/g03/english/notes-3a-3b.md"
+      },
+      {
+       "file": "ict-g03-cls3-3b-cb.pdf",
+       "type": "Class Book 3B (الوحدات ٥–٨ + Learning Club 3–4)",
+       "grades": "3",
+       "notes": "tools/grades/g03/english/notes-3a-3b.md"
+      },
+      {
+       "file": "ict-g03-cls3-3a-ab.pdf",
+       "type": "Activity Book 3A",
+       "grades": "3"
+      },
+      {
+       "file": "ict-g03-cls3-3b-ab.pdf",
+       "type": "Activity Book 3B",
+       "grades": "3"
+      }
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g03-english.js"
     },
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g03-cls3-math-s1-book.pdf",
+       "type": "كتاب الرياضيات – الفصل الأول (الوحدات ١–٦)",
+       "grades": "3",
+       "notes": "tools/grades/g03/math/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g03-cls3-math-s2-book.pdf",
+       "type": "كتاب الرياضيات – الفصل الثاني (الوحدات ٧–١٢)",
+       "grades": "3",
+       "notes": "tools/grades/g03/math/notes-s1-s2.md"
+      }
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g03-math.js"
     },
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g03-science-talmith-class3-p1.pdf",
+       "type": "كتاب التلميذ – العلوم، الفصل الأول (الوحدات ١–٣)",
+       "grades": "3",
+       "notes": "tools/grades/g03/science/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g03-cls3-scistudent-p2.pdf",
+       "type": "كتاب التلميذ – العلوم، الفصل الثاني (الوحدات ٤–٦)",
+       "grades": "3",
+       "notes": "tools/grades/g03/science/notes-s1-s2.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g03-science.js"
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
-    },
-    {
-     "id": "life_skills",
-     "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "ict-g03-cls3-identity-citizenship-p1.pdf",
+       "type": "الهوية والمواطنة – الفصل الدراسي الأول (الوحدات 1–3)",
+       "grades": "3",
+       "notes": "tools/grades/g03/identity/notes-s1-s2.md"
+      },
+      {
+       "file": "ict-g03-cls3-hm-p2.pdf",
+       "type": "الهوية والمواطنة – الفصل الدراسي الثاني (الوحدات 4–5)",
+       "grades": "3",
+       "notes": "tools/grades/g03/identity/notes-s1-s2.md"
+      }
+     ],
+     "existing": [],
+     "official_name_g03": "الهوية والمواطنة",
+     "app": "src/grades/g03-identity.js"
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "oman-school-ict/g03a.pdf",
+      "oman-school-ict/g03b.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g03-ict.js",
+       "note": "notes: tools/grades/g03/ict/notes.md"
+      }
+     ],
+     "note": "ملف الوزارة المحلي فارغ؛ المصدر كتابا الفصلين من عمان سكول"
     }
    ]
   },
@@ -377,15 +731,82 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "صف 4/5/ict-g04-cls4-s1p1-dinihyati.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الأول ج١: الوحدتان ١–٢"
+      },
+      {
+       "file": "صف 4/5/ict-g04-cls4-s1p2-dinihyati.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الأول ج٢: الوحدتان ٣–٤"
+      },
+      {
+       "file": "صف 4/5/ict-g04-cls4-islamic-s2p1.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الثاني ج١: الوحدتان ٥–٦"
+      },
+      {
+       "file": "صف 4/5/ict-g04-cls4-islamic-s2p2.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الثاني ج٢: الوحدتان ٧–٨"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g04-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      {
+       "file": "صف 4/4/ict-g04-cls4-arabic-s1p1.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الأول ج١ (a): المحور الأول «في ربوع وطني»"
+      },
+      {
+       "file": "صف 4/4/ict-g04-cls4-arabic-s1p2.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الأول ج٢ (b): المحور الثاني «قصص وعبر»"
+      },
+      {
+       "file": "صف 4/4/ict-g04-cls4-arabic-s2p1.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الثاني ج١ (c): المحور الثالث «آفاق علمية»"
+      },
+      {
+       "file": "صف 4/4/ict-g04-cls4-arabic-s2p2.pdf",
+       "type": "student",
+       "grades": [
+        4
+       ],
+       "notes": "الفصل الثاني ج٢ (d): المحور الرابع «لعب وترفيه»"
+      }
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 2",
@@ -397,61 +818,104 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g04-arabic.js"
     },
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 4/4/ict-g04-cls4-4a-cb.pdf",
+      "صف 4/2/ict-g04-cls4-4b-cb.pdf",
+      "صف 4/2/ict-g04-cls4-4a-ab.pdf",
+      "صف 4/2/ict-g04-cls4-4b-ab.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g04-english.js"
     },
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 4/2/ict-g04-cls4-math-talmith-p1.pdf",
+      "صف 4/3/ict-g04-cls4-math-talmith-p2.pdf",
+      "صف 4/2/ict-g04-cls4-math-nashat-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g04-math.js"
     },
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "صف 4/3/ict-g04-science-talmith-class-4-p1.pdf",
+       "type": "كتاب التلميذ – العلوم، الفصل الأول (الوحدات ١–٣)",
+       "grades": "4",
+       "notes": "tools/grades/g04/science/notes.md"
+      },
+      {
+       "file": "صف 4/1/ict-g04-cls4-scistudent-p2.pdf",
+       "type": "كتاب التلميذ – العلوم، الفصل الثاني (الوحدتان ٤–٥)",
+       "grades": "4",
+       "notes": "tools/grades/g04/science/notes.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g04-science.js"
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
-    },
-    {
-     "id": "life_skills",
-     "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      {
+       "file": "صف 4/1/ict-g04-cls4-identity-citizenship-p1.pdf",
+       "type": "الهوية والمواطنة – الفصل الدراسي الأول (الوحدات 1–3)",
+       "grades": "4",
+       "notes": "tools/grades/g04/identity/notes.md"
+      },
+      {
+       "file": "صف 4/1/ict-g04-cls4-hm-p2.pdf",
+       "type": "الهوية والمواطنة – الفصل الدراسي الثاني (الوحدات 4–5)",
+       "grades": "4",
+       "notes": "tools/grades/g04/identity/notes.md"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g04-identity.js",
+     "official_name_g04": "الهوية والمواطنة"
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "oman-school-ict/g04a.pdf",
+      "oman-school-ict/g04b.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g04-ict.js",
+       "note": "notes: tools/grades/g04/ict/notes.md"
+      }
+     ],
+     "note": "ملف الوزارة المحلي فارغ؛ المصدر كتابا الفصلين من عمان سكول"
     }
    ]
   },
@@ -464,15 +928,36 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 5/4/ict-g05-cls5-islamic-p1.pdf",
+      "صف 5/4/ict-g05-cls5-islamic-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g05-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      {
+       "file": "صف 5/3/ict-g05-cls5-arabic-p1.pdf",
+       "type": "student",
+       "grades": [
+        5
+       ],
+       "notes": "الفصل الأول (a): المحاور ١–٣"
+      },
+      {
+       "file": "صف 5/3/ict-g05-cls5-arabic-p2.pdf",
+       "type": "student",
+       "grades": [
+        5
+       ],
+       "notes": "الفصل الثاني (b): المحاور ٤–٦"
+      }
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 3",
@@ -484,61 +969,105 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g05-arabic.js"
     },
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 5/3/ict-g05-cls5-cb-5a.pdf",
+      "صف 5/3/ict-g05-cls5-activity-5a.pdf",
+      "صف 5/4/ict-g05-cls5-cb-5b.pdf",
+      "صف 5/4/ict-g05-cls5-cls5b-ab.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g05-english.js"
     },
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 5/3/ict-g05-math-talib-cls5-p1.pdf",
+      "صف 5/1/ict-g05-cls5-math-ab-p1.pdf",
+      "صف 5/2/ict-g05-cls5-math-sb-p2.pdf",
+      "صف 5/2/ict-g05-cls5-math-ab-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g05-math.js"
     },
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 5/2/ict-g05-cls5-scistudent-p1.pdf",
+      "صف 5/2/ict-g05-cls5-sciactivity-p1.pdf",
+      {
+       "file": "ict-g05-cls5-f2-science-studentbook.pdf",
+       "type": "العلوم ٥ – كتاب الطالب، الفصل الثاني (الوحدات ٤–٦)",
+       "grades": "5",
+       "notes": "tools/grades/g05/science/notes.md",
+       "origin": "home.moe.gov.om/files/manaheg"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g05-science.js"
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 5/1/ict-g05-cls5-social-p1.pdf",
+      "صف 5/1/ict-g05-cls5-social-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g05-social.js"
     },
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 5/1/ict-g05-maharat-g5-classical.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g05-life_skills.js",
+       "note": "notes: tools/grades/g05/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "oman-school-ict/g05a.pdf",
+      "oman-school-ict/g05b.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g05-ict.js",
+       "note": "5 وحدات · 25 درسًا (ف1: 14، ف2: 11)"
+      }
+     ],
+     "note": "ملف الوزارة المحلي فارغ؛ المصدر كتابا الفصلين من عمان سكول"
     }
    ]
   },
@@ -551,15 +1080,22 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 6/4/ict-g06-cls6-islamic-p1.pdf",
+      "صف 6/4/ict-g06-cls6-islamicp2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g06-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 6/4/ict-g06-cls6-arabic-p1.pdf",
+      "صف 6/4/ict-g06-cls6-arabic-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 3",
@@ -571,61 +1107,100 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g06-arabic.js"
     },
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 6/4/ict-g06-cls6-cb-6a.pdf",
+      "صف 6/3/ict-g06-cls6-activity-book-6a.pdf",
+      "صف 6/3/ict-g06-cls2b-cb.pdf",
+      "صف 6/3/ict-g06-cls6b-wb.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g06-english.js"
     },
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 6/2/ict-g06-cls6-mathstudent-p1.pdf",
+      "صف 6/3/ict-g06-math-nashat-cls6-p1.pdf",
+      "صف 6/1/ict-g06-cls6-f2-math-studentbook.pdf",
+      "صف 6/1/ict-g06-cls6-f2-math-exbook.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g06-math.js"
     },
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 6/2/ict-g06-cls6-scistudent-p1.pdf",
+      "صف 6/1/ict-g06-science-nashat-cls6-p1.pdf",
+      "صف 6/1/ict-g06-cls6-f2-science-studentbook.pdf",
+      "صف 6/1/ict-g06-cls6-f2-science-exbook.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g06-science.js"
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 6/2/ict-g06-cls6-social-p1.pdf",
+      "صف 6/2/ict-g06-cls6-social-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g06-social.js"
     },
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 6/3/ict-g06-maharat-g6-classical.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g06-life_skills.js",
+       "note": "notes: tools/grades/g06/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "oman-school-ict/g06a.pdf",
+      "oman-school-ict/g06b.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g06-ict.js",
+       "note": "5 وحدات · 26 درسًا (ف1: 13، ف2: 13)"
+      }
+     ],
+     "note": "ملف الوزارة المحلي فارغ؛ المصدر كتابا الفصلين من عمان سكول"
     }
    ]
   },
@@ -638,15 +1213,22 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 7/4/ict-g07-cls7-islamic-p1.pdf",
+      "صف 7/4/ict-g07-cls7-islamic-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g07-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 7/4/ict-g07-lugati-jamila-g7p1-classical.pdf",
+      "صف 7/4/ict-g07-cls7-arabic-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 4",
@@ -658,61 +1240,97 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g07-arabic.js"
     },
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 7/3/ict-g07-cls7-cb-7a.pdf",
+      "صف 7/4/ict-g07-cls7-sb-7a.pdf",
+      "oman-school.com: Class Book Oman 7B (الفصل الثاني)"
+     ],
      "existing": [
       {
-       "ref": "age-based stages",
-       "note": "يُربط درسًا درسًا بعد المراجعة",
-       "review": "pending"
+       "ref": "src/grades/g07-english.js",
+       "note": "6 وحدات، 39 درسًا (7A: 20، 7B: 19)"
       }
-     ]
+     ],
+     "app": "src/grades/g07-english.js"
     },
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 7/2/ict-g07-cls7-math-talib-p1.pdf",
+      "صف 7/2/ict-g07-cls7-math-hearingp2.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g07-math.js"
     },
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 7/2/ict-g07-cls7-science-talib-p1.pdf",
+      "صف 7/3/ict-g07-cls7-science-nashat-p1.pdf",
+      "صف 7/1/ict-g07-cls7-p2-sciencestudent.pdf",
+      "صف 7/2/ict-g07-cls7-p2-scienceskills.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g07-science.js"
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 7/3/ict-g07-cls7-social-studies-p1.pdf",
+      "صف 7/3/ict-g07-cls7-social-studies-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g07-social.js"
     },
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 7/3/ict-g07-maharat-g7-classical.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g07-life_skills.js",
+       "note": "notes: tools/grades/g07/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 7/1/ict-g07-it-g7p2-classical.pdf",
+      "oman-school.com: كتاب تقنية المعلومات للصف السابع الفصل الأول"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g07-ict.js",
+       "note": "5 وحدات، 25 درسًا (ف1: 12، ف2: 13)"
+      }
+     ],
+     "app": "src/grades/g07-ict.js",
+     "note": "ملف الجزء الأول المحلي فارغ؛ الفصل الأول من عمان سكول"
     }
    ]
   },
@@ -725,15 +1343,22 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 8/4/ict-g08-cls8-islamic-p1.pdf",
+      "صف 8/4/ict-g08-cls8-islamic-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g08-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 8/3/ict-g08-cls8-arabic-p1.pdf",
+      "صف 8/4/ict-g08-cls8-arabic-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 4",
@@ -745,61 +1370,100 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g08-arabic.js"
     },
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 8/4/ict-g08-cls8-cb-8a.pdf",
+      "صف 8/4/ict-g08-team-together-oman-8a-activity-book.pdf",
+      "oman-school.com: Class Book Oman 8B (الفصل الثاني)"
+     ],
      "existing": [
       {
-       "ref": "age-based stages",
-       "note": "يُربط درسًا درسًا بعد المراجعة",
-       "review": "pending"
+       "ref": "src/grades/g08-english.js",
+       "note": "6 وحدات، 39 درسًا (8A: 20، 8B: 19)"
       }
-     ]
+     ],
+     "app": "src/grades/g08-english.js"
     },
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 8/3/ict-g08-cls8-math-talib-p1.pdf",
+      "صف 8/3/ict-g08-cls8-math-nashat-p1.pdf",
+      "صف 8/3/ict-g08-cls8-p2-mathstudent.pdf",
+      "صف 8/3/ict-g08-cls8-p2-mathskills.pdf",
+      "صف 8/1/ict-g08-cls8-math-hearingp2.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g08-math.js"
     },
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 8/1/ict-g08-cls8-sci-sb-p1.pdf",
+      "صف 8/1/ict-g08-cls8-sci-sb-p2.pdf",
+      "صف 8/1/ict-g08-cls8-science-nashat-p1.pdf",
+      "صف 8/2/ict-g08-cls8-sciskills-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g08-science.js"
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 8/2/ict-g08-cls8-social-studies-p1.pdf",
+      "صف 8/2/ict-g08-cls8-social-studies-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g08-social.js"
     },
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 8/2/ict-g08-maharat-g8-classical.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g08-life_skills.js",
+       "note": "notes: tools/grades/g08/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 8/1/ict-g08-cls8-it-p2.pdf",
+      "oman-school.com: كتاب تقنية المعلومات للصف الثامن الفصل الأول"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g08-ict.js",
+       "note": "4 وحدات، 18 درسًا (ف1: 9، ف2: 9)"
+      }
+     ],
+     "app": "src/grades/g08-ict.js",
+     "note": "ملف الجزء الأول المحلي فارغ؛ الفصل الأول من عمان سكول"
     }
    ]
   },
@@ -812,15 +1476,22 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 9/7/ict-g09-cls9-islamic-s1-book.pdf",
+      "صف 9/7/ict-g09-cls9-islamic-s2-book.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g09-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 9/7/ict-g09-lugati-jamila-g9p1-classical.pdf",
+      "صف 9/6/ict-g09-lugati-jamila-g9p2-classical.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 4",
@@ -832,61 +1503,109 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g09-arabic.js"
     },
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 9/7/ict-g09-gold-gxperience-oman-studentbook-9a.pdf",
+      "صف 9/6/ict-g09-gold-gxperience-oman-workbook-9a.pdf",
+      "صف 9/7/ict-g09-cls9-cb-9b.pdf",
+      "صف 9/6/ict-g09-cls9-sb-9b.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g09-english.js"
     },
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 9/5/ict-g09-cls9-math-student-s1-book.pdf",
+      "صف 9/5/ict-g09-cls9-math-student-s2-book.pdf",
+      "صف 9/6/ict-g09-cls9-math-activitybook-s1.pdf",
+      "صف 9/6/ict-g09-cls9-mathskills-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g09-math.js"
     },
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 9/3/ict-g09-cls9-student-p1-bio.pdf",
+      "صف 9/3/ict-g09-cls9-student-p1-chemistry.pdf",
+      "صف 9/3/ict-g09-cls9-student-p1-physics.pdf",
+      "صف 9/1/ict-g09-cls9-bio-p2-student.pdf",
+      "صف 9/2/ict-g09-cls9-chem-p2-student.pdf",
+      "صف 9/2/ict-g09-cls9-phys-p2-student.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g09-science.js"
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 9/3/ict-g09-cls9-social-studies-p1.pdf",
+      {
+       "file": "ict-g09-cls9-social-studies-p2.pdf",
+       "type": "الدراسات الاجتماعية ٩ – الفصل الثاني (الوحدات ٤–٦)",
+       "grades": "9",
+       "notes": "tools/grades/g09/social/notes-s2.md",
+       "origin": "oman-school.com (Google Drive) — لا رابط تنزيل له في مكتبة الوزارة"
+      }
+     ],
+     "existing": [],
+     "app": "src/grades/g09-social.js"
     },
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 9/ict-g09-maharat-g9.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g09-life_skills.js",
+       "note": "notes: tools/grades/g09/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 9/2/ict-g09-cls9-it-p1.pdf",
+      "oman-school.com: كتاب تقنية المعلومات للصف التاسع الفصل الأول"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g09-ict.js",
+       "note": "4 وحدات، 19 درسًا (ف1: 10، ف2: 9)"
+      }
+     ],
+     "app": "src/grades/g09-ict.js",
+     "note": "ملف الفصل الأول المحلي فارغ؛ الفصل الأول من عمان سكول"
     }
    ]
   },
@@ -899,15 +1618,22 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 10/Islamic_g10p1_Classical(2).pdf",
+      "صف 10/7/ict-g10-islamic-g10p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g10-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 10/ict-g10-lugati-jamila-g10p1-classical.pdf",
+      "صف 10/7/ict-g10-lugati-jamila-g10p2-classical.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 5",
@@ -919,61 +1645,104 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g10-arabic.js"
     },
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 10/7/ict-g10-cls10-cb-10a.pdf",
+      "صف 10/7/ict-g10-cls10-sb-10a.pdf",
+      "صف 10/7/ict-g10-classbook-cls10b.pdf",
+      "صف 10/6/ict-g10-english-sb-g10p2-classical.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g10-english.js"
     },
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 10/6/ict-g10-cls10-math-s1-book.pdf",
+      "صف 10/6/ict-g10-cls10-math-sb-p2.pdf",
+      "صف 10/5/ict-g10-cls10-math-ab-p1.pdf",
+      "صف 10/5/ict-g10-cls10-math-ab-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g10-math.js"
     },
     {
      "id": "science",
      "name": "العلوم",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 10/4/ict-g10-cls10-bio-sb-p1.pdf",
+      "صف 10/4/ict-g10-cls10-bio-talib-p2.pdf",
+      "صف 10/4/ict-g10-cls10-chem-sb-p1.pdf",
+      "صف 10/3/ict-g10-cls10-chem-sb-p2.pdf",
+      "صف 10/5/ict-g10-cls10-phys-sb-p1.pdf",
+      "صف 10/3/ict-g10-cls10-physics-talib-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g10-science.js"
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 10/3/ict-g10-cls10-social-p1.pdf",
+      "صف 10/2/ict-g10-cls10-social-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g10-social.js"
     },
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 10/1/ict-g10-cls10-skills-sb.pdf",
+      "صف 10/2/ict-g10-cls10-skills.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g10-life_skills.js",
+       "note": "notes: tools/grades/g10/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 10/1/ict-g10-cls10-it-p2.pdf",
+      "oman-school.com: كتاب تقنية المعلومات للصف العاشر الفصل الأول"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g10-ict.js",
+       "note": "وحدتان، 9 دروس (ف1: 5، ف2: 4)"
+      }
+     ],
+     "app": "src/grades/g10-ict.js",
+     "note": "ملف الفصل الأول المحلي فارغ؛ الفصل الأول من عمان سكول"
     }
    ]
   },
@@ -986,15 +1755,23 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 11/9/ict-g11-cls11-p1-islamic.pdf",
+      "صف 11/9/ict-g11-islamic-g11p2-classical.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g11-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 11/ict-g11-muunis-g11p1-vol1-classical.pdf",
+      "صف 11/8/ict-g11-cls11-arabicmunes-p2.pdf",
+      "صف 11/9/ict-g11-mufeed-g11-classical.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 5",
@@ -1006,75 +1783,145 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g11-arabic.js"
     },
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 11/8/ict-g11-english-courseb-g11p1-classical.pdf",
+      "صف 11/9/ict-g11-english-courseb-g11p2-classical.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g11-english.js"
     },
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "ict-g11-cls11-mathadvancestd-p1.pdf",
+      "ict-g11-cls11-mathadvancestd-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g11-math.js"
     },
     {
      "id": "physics",
      "name": "الفيزياء",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "ict-g11-cls11-phys-p1.pdf",
+      "ict-g11-cls11-phys-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g11-physics.js"
     },
     {
      "id": "chemistry",
      "name": "الكيمياء",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "ict-g11-cls11-chemcb-p1.pdf",
+      "ict-g11-cls11-chemcb-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g11-chemistry.js"
     },
     {
      "id": "biology",
      "name": "الأحياء",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "ict-g11-cls11-bio-p1.pdf",
+      "ict-g11-cls11-bio-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g11-biology.js"
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 11/4/ict-g11-cls11-watani.pdf",
+      "صف 11/1/ict-g11-cls11-hadhara-alislamia.pdf",
+      "صف 11/5/ict-g11-geograp-iktisad-g11-classical.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g11-social.js"
     },
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 11/1/ict-g11-cls11-msarakalmehani.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g11-life_skills.js",
+       "note": "notes: tools/grades/g11/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "oman-school-ict/g11a.pdf",
+      "oman-school-ict/g11b.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g11-ict.js",
+       "note": "6 وحدات · 37 درسًا (ف1: 20، ف2: 17)"
+      }
+     ],
+     "note": "ملف الوزارة المحلي فارغ؛ المصدر كتابا عمان سكول"
+    },
+    {
+     "id": "math_basic",
+     "name": "الرياضيات الأساسية",
+     "status": "built",
+     "sources": [
+      "oman-school.com: كتاب الطالب «الرياضيات الأساسية» للصف 11 (الفصلان)"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g11-math_basic.js",
+       "note": "9 وحدات، 35 درسًا"
+      }
+     ]
+    },
+    {
+     "id": "env_science",
+     "name": "العلوم البيئية",
+     "status": "built",
+     "sources": [
+      "كتاب الطالب العلوم البيئية ص11 ف1+ف2"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g11-env_science.js",
+       "note": ""
+      }
+     ]
     }
    ]
   },
@@ -1087,15 +1934,23 @@
     {
      "id": "islamic",
      "name": "التربية الإسلامية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/9/ict-g12-cls12-islamiya-p1.pdf",
+      "صف 12/9/ict-g12-islamic-g12p2-classical.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-islamic.js"
     },
     {
      "id": "arabic",
      "name": "اللغة العربية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 12/8/ict-g12-cls12-muunis-p1.pdf",
+      "صف 12/8/ict-g12-cls12-muunis-p2.pdf",
+      "صف 12/8/ict-g12-cls12-almufeed.pdf"
+     ],
      "existing": [
       {
        "ref": "ar-bank stage 5",
@@ -1107,75 +1962,159 @@
        "note": "حسب حقل grades لكل درس",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g12-arabic.js"
     },
     {
      "id": "english",
      "name": "اللغة الإنجليزية",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 12/7/ict-g12-cls12-cb-12a.pdf",
+      "صف 12/8/ict-g12-english-courseb-g12p2-classical.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g12-english.js"
     },
     {
      "id": "math",
      "name": "الرياضيات",
-     "status": "partial",
-     "sources": [],
+     "status": "built",
+     "sources": [
+      "صف 12/7/ict-g12-cls12-mathadvancestd-p1.pdf",
+      "صف 12/6/ict-g12-cls12-mathadvancecb-p2.pdf"
+     ],
      "existing": [
       {
        "ref": "age-based stages",
        "note": "يُربط درسًا درسًا بعد المراجعة",
        "review": "pending"
       }
-     ]
+     ],
+     "app": "src/grades/g12-math.js"
     },
     {
      "id": "physics",
      "name": "الفيزياء",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/4/ict-g12-cls12-phys-p1.pdf",
+      "صف 12/5/ict-g12-cls12-phys-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-physics.js"
     },
     {
      "id": "chemistry",
      "name": "الكيمياء",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/5/ict-g12-cls12-chem-p1.pdf",
+      "صف 12/4/ict-g12-cls12-chem-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-chemistry.js"
     },
     {
      "id": "biology",
      "name": "الأحياء",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/3/ict-g12-cls12-bio-p1.pdf",
+      "صف 12/3/ict-g12-cls12-bio-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-biology.js"
     },
     {
      "id": "social",
      "name": "الدراسات الاجتماعية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/3/ict-g12-cls12-watani.pdf",
+      "صف 12/2/ict-g12-cls12-alaalm-hawli.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g12-social.js"
     },
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/1/ict-g12-cls12-masarak.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g12-life_skills.js",
+       "note": "notes: tools/grades/g12/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 12/1/ict-g12-cls12-it-p2.pdf",
+      "oman-school.com: كتاب تقنية المعلومات للصف الثاني عشر الفصل الأول"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g12-ict.js",
+       "note": "6 وحدات، 22 درسًا (ف1: 11، ف2: 11)"
+      }
+     ],
+     "app": "src/grades/g12-ict.js",
+     "note": "ملف الفصل الأول المحلي فارغ؛ الفصل الأول من عمان سكول"
+    },
+    {
+     "id": "env_science",
+     "name": "العلوم البيئية",
+     "status": "built",
+     "sources": [
+      "كتاب الطالب العلوم البيئية ص12 ف1 (ف2 غير متوفر)"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g12-env_science.js",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "id": "math_basic",
+     "name": "الرياضيات الأساسية",
+     "status": "built",
+     "sources": [
+      "كتاب الطالب الرياضيات الأساسية ص12 ف1+ف2"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g12-math_basic.js",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "id": "geo_tech",
+     "name": "الجغرافيا والتقانات الحديثة",
+     "status": "built",
+     "sources": [
+      "كتاب الطالب «الجغرافيا والتقنيات الحديثة» ص12 — ict.moe.gov.om (cls12_Social_It، 1445هـ/2023م)"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g12-geo_tech.js",
+       "note": "4 وحدات، 16 درسًا (الفصل الأول: الوحدتان 1–2، الثاني: 3–4)"
+      }
+     ]
     }
    ]
   }
