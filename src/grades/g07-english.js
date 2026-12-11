@@ -1,5 +1,5 @@
-/* src/grades/g07-english.js — الصف السابع · اللغة الإنجليزية «WOW! Oman 7A»
-   المصدر: Class Book WOW! Oman 7A + Activity Book (الفصل الأول a)، وزارة التعليم – سلطنة عُمان.
+/* src/grades/g07-english.js — الصف السابع · اللغة الإنجليزية «WOW! Oman 7A / 7B»
+   المصدر: Class Book WOW! Oman 7A + Activity Book (الفصل الأول a)، وClass Book Oman 7B (الفصل الثاني b، من نسخة مرفوعة على oman-school.com) — وزارة التعليم، سلطنة عُمان.
    ملاحظات النقل: tools/grades/g07/english/notes.md
    المعرّف = g07-en-<رمز الكتاب>-<رقم الدرس داخل الكتاب>.
    أنواع الأنشطة: pick · match · order · draw */
@@ -23,7 +23,25 @@
       goals: ['أُسَمِّي أَغْرَاضَ السَّفَرِ: passport, guidebook, charger, suitcase, washbag.', 'أُمَيِّزُ going to (خُطَّةٌ) وَ will (قَرَارٌ فَوْرِيٌّ).', 'أَسْتَخْدِمُ أَفْعَالَ السَّفَرِ وَالْمُضَارِعَ الْبَسِيطَ لِلْجَدَاوِلِ الزَّمَنِيَّةِ.', 'أَكْتُبُ رِسَالَةً رَسْمِيَّةً عَنْ رِحْلَةٍ.'],
       concepts: ['travel items', 'going to vs will', 'travel verbs', 'present simple for timetables', 'formal letters'],
       skills: ['reading a science fiction story', 'talking about plans', 'writing a formal letter'],
-      values: ['Be a responsible traveller · مُسَافِرٌ مَسْؤُولٌ'] }
+      values: ['Be a responsible traveller · مُسَافِرٌ مَسْؤُولٌ'] },
+    { n: 4, sem: 2, bk: 'b', t: 'City life · حَيَاةُ الْمَدِينَةِ', ic: '1f3d9-fe0f', page: 10,
+      ask: 'What makes a good city for visitors? How do you get around a big city?',
+      goals: ['أُسَمِّي أَمَاكِنَ الْمَدِينَةِ وَوَسَائِلَ النَّقْلِ: monument, statue, fountain, roundabout, crossroads, traffic lights.', 'أَسْتَخْدِمُ used to لِلْمَاضِي الْمُعْتَادِ.', 'أَسْتَخْدِمُ الْمُضَارِعَ الْمُسْتَمِرَّ لِلْخُطَطِ وَالْمُضَارِعَ الْبَسِيطَ لِلْجَدَاوِلِ.', 'أَسْأَلُ عَنْ مَعْلُومَاتِ السَّفَرِ وَأَكْتُبُ مَقَالَةً عَنْ مَدِينَتِي.'],
+      concepts: ['city tourism', 'travel and transport', 'used to', 'present continuous for future plans', 'present simple for timetables'],
+      skills: ['reading an article', 'asking for travel information', 'writing an article about where you live'],
+      values: ['Be a helpful guide in your city · أُرْشِدُ الزَّائِرَ بِلُطْفٍ'] },
+    { n: 5, sem: 2, bk: 'b', t: 'Our future · مُسْتَقْبَلُنَا', ic: '1f393', page: 36,
+      ask: 'What job would you like to do when you grow up?',
+      goals: ['أُسَمِّي الْمِهَنَ وَأَحْدَاثَ الْحَيَاةِ: architect, journalist, inventor; get a degree, retire, start a business.', 'أَتَوَقَّعُ بِـ will وَبِـ might / may / could.', 'أَعْرِضُ الْمُسَاعَدَةَ وَأَقْبَلُهَا.', 'أَرْبِطُ الْأَفْكَارَ بِـ so وَ because.'],
+      concepts: ['jobs', 'life events', 'will for predictions', 'might, may, could', 'so and because'],
+      skills: ['reading a blog', 'offering help', 'writing a blog post'],
+      values: ['Work hard for your dream · أَجْتَهِدُ لِحُلْمِي'] },
+    { n: 6, sem: 2, bk: 'b', t: 'Let’s read · هَيَّا نَقْرَأُ', ic: '1f4d6', page: 62,
+      ask: 'What type of book do you enjoy reading and why?',
+      goals: ['أُسَمِّي أَنْوَاعَ الْكُتُبِ وَأَصِفُهَا بِصِفَاتٍ: biography, graphic novel, mystery story; tiny, gorgeous, secret.', 'أَنْقُلُ الْكَلَامَ بِالْكَلَامِ الْمَنْقُولِ.', 'أَسْتَخْدِمُ الْمَبْنِيَّ لِلْمَجْهُولِ فِي الْمُضَارِعِ وَالْمَاضِي.', 'أَكْتُبُ قِصَّةً بُولِيسِيَّةً بِعَلَامَاتِ الْحِوَارِ الصَّحِيحَةِ.'],
+      concepts: ['types of books', 'adjectives', 'reported speech', 'present and past simple passive', 'speech punctuation'],
+      skills: ['reading a detective story', 'talking about preferences', 'writing a detective story'],
+      values: ['Read every day · أَقْرَأُ كُلَّ يَوْمٍ'] }
   ];
 
   const L = [
@@ -332,6 +350,294 @@
         ['When it’s 9 a.m. in Muscat, it’s ___ in London.', ['5 a.m.', '1 p.m.', '9 p.m.'], 'Time zones.'],
         ['Shihab is wearing his dressing gown because ___.', ['it’s very early there', 'it’s hot', 'he is ill'], 'Learning Club.'],
         ['The four seasons are spring, summer, autumn and ___.', ['winter', 'rain', 'holiday'], 'Vocabulary.']
+      ] },
+    /* ============ Class Book 7B · Unit 4 ============ */
+    { u: 4, t: 'City tourism · سِيَاحَةُ الْمُدُنِ', page: 11, ic: '1f3d9-fe0f',
+      read: { t: 'Welcome to the city', p: ['A capital city is the most important city in a country, like Muscat in Oman. Many tourists visit capital cities. A backpacker travels cheaply with a bag on their back. A tour guide shows visitors around and tells them about the city.', 'At the tourist information centre, you can get maps and find accommodation (hotels and places to stay). Tourists go to see statues, monuments, fountains and clock towers, and they carry their luggage. If you lose something, you can go to the police station.'] },
+      learn: ['Words: capital city · backpacker · tour guide · tourist information centre · accommodation · luggage · statue · monument · police station · fountain · tourist · clock tower.', 'People: backpacker, tour guide, tourist. Buildings: police station, tourist information centre.', 'Things tourists need: accommodation, luggage, maps.'],
+      acts: [
+        { k: 'match', t: 'Word → meaning', pairs: [['tour guide', 'shows visitors around a city'], ['accommodation', 'a place to stay'], ['luggage', 'bags and suitcases for a trip'], ['monument', 'a building to remember a person or event'], ['backpacker', 'travels cheaply with a bag on their back']] },
+        { k: 'match', t: 'Person, building or thing?', fixed: ['person', 'building', 'thing'], pairs: [['tourist', 'person'], ['police station', 'building'], ['luggage', 'thing'], ['tour guide', 'person'], ['tourist information centre', 'building']] }
+      ],
+      quiz: [
+        ['Muscat is the ___ of Oman.', ['capital city', 'clock tower', 'fountain'], 'Vocabulary.'],
+        ['A ___ shows visitors around a city.', ['tour guide', 'backpacker', 'statue'], 'Vocabulary.'],
+        ['Hotels are a type of ___.', ['accommodation', 'luggage', 'monument'], 'Vocabulary.'],
+        ['You can get a free map at the ___.', ['tourist information centre', 'police station', 'fountain'], 'Places.'],
+        ['Suitcases and bags are your ___.', ['luggage', 'accommodation', 'statue'], 'Vocabulary.'],
+        ['Ruwi in Muscat has a famous ___ tower.', ['clock', 'fire', 'bus'], 'clock tower.']
+      ] },
+    { u: 4, t: 'used to · الْعَادَاتُ فِي الْمَاضِي', page: 13, ic: '23f0',
+      read: { t: 'The Great Fire of London', p: ['Bayan visited The Monument in London. It is a tall tower with a gold ball at the top. It reminds people of the Great Fire of London in 1666. The fire started in a bakery and spread quickly because the houses were made of wood and were very close together.', 'Life was very different then. People didn’t use to have fire engines. They used to throw buckets of water over fires. There didn’t use to be a fire service, so neighbours used to help each other.'] },
+      learn: ['used to + verb: a habit or state in the past that is not true now. They used to throw buckets of water.', 'Negative: didn’t use to (no d). We didn’t use to call firefighters.', 'Question: Did you use to …? — Yes, I did. / No, I didn’t.'],
+      acts: [
+        { k: 'order', t: 'أُرَتِّبُ الْجُمْلَةَ', items: [['رَتِّبْ', 'People|used|to|throw|buckets|of|water', 'People used to throw buckets of water'], ['رَتِّبْ', 'We|didn’t|use|to|have|fire|engines', 'We didn’t use to have fire engines']] },
+        { k: 'match', t: 'Then → now', pairs: [['People used to carry water in buckets.', 'Now we have fire engines.'], ['Houses used to be made of wood.', 'Now many houses are made of stone and concrete.'], ['People used to travel by horse.', 'Now they travel by car and train.']] }
+      ],
+      quiz: [
+        ['People ___ throw water over fires.', ['used to', 'use to', 'using to'], 'used to + verb.'],
+        ['We didn’t ___ have a fire service.', ['use to', 'used to', 'uses to'], 'Negative: didn’t use to.'],
+        ['___ you use to live in a small village?', ['Did', 'Do', 'Were'], 'Question with Did.'],
+        ['The Great Fire of London started in a ___.', ['bakery', 'school', 'hotel'], 'The dialogue.'],
+        ['The fire spread quickly because the houses were made of ___.', ['wood', 'stone', 'glass'], 'The dialogue.'],
+        ['used to talks about ___.', ['past habits', 'future plans', 'timetables'], 'Grammar.']
+      ] },
+    { u: 4, t: 'Book club: A treasure hunt · Getting around · Plans and timetables', page: 16, ic: '1f9ed',
+      read: { t: 'The city treasure hunt', p: ['Today’s Book Club text is a picture story with speech bubbles. Basil’s friends are doing a city treasure hunt. Dad drives through the city, but there is a big traffic jam and a fire engine can’t get through. They follow the clues past the roundabout, the railway station and the traffic lights to find the treasure.', 'Getting around a city: taxi, coach, lorry, fire engine; roundabout, crossroads, traffic lights, road sign, pavement, railway station, neighbourhood, traffic jam. We use the present continuous for plans: I’m meeting Saleh tomorrow. We use the present simple for timetables: The bus leaves at 9.30 a.m.'] },
+      learn: ['Transport words: taxi · lorry · coach · fire engine · roundabout · crossroads · traffic lights · road sign · pavement · railway station · traffic jam · neighbourhood.', 'Future plans: present continuous — We’re doing a treasure hunt tomorrow.', 'Timetables: present simple — The train leaves at 10.36.'],
+      acts: [
+        { k: 'match', t: 'Plan or timetable?', fixed: ['plan', 'timetable'], pairs: [['I’m visiting my grandma on Friday.', 'plan'], ['The coach leaves at 7 a.m.', 'timetable'], ['We’re having a picnic tomorrow.', 'plan'], ['The museum opens at 9 o’clock.', 'timetable']] },
+        { k: 'match', t: 'Word → meaning', pairs: [['pavement', 'the path for people next to a road'], ['roundabout', 'a round place where roads meet'], ['traffic jam', 'many cars that can’t move'], ['coach', 'a big comfortable bus for long trips'], ['crossroads', 'where two roads cross']] }
+      ],
+      quiz: [
+        ['The train ___ at 10.36.', ['leaves', 'is leaving', 'leave'], 'Timetables: present simple.'],
+        ['I ___ my friends tomorrow at 4 p.m.', ['am meeting', 'meet', 'met'], 'Plans: present continuous.'],
+        ['We walk on the ___, not on the road.', ['pavement', 'roundabout', 'lorry'], 'Vocabulary.'],
+        ['Red, yellow and green lights at a junction are ___.', ['traffic lights', 'road signs', 'fountains'], 'Vocabulary.'],
+        ['A ___ carries heavy things on roads.', ['lorry', 'taxi', 'coach'], 'Vocabulary.'],
+        ['The fire engine couldn’t get through because of a ___.', ['traffic jam', 'statue', 'fountain'], 'The story.']
+      ] },
+    { u: 4, t: 'Culture: Big city, small city · English in action: Travel information', page: 20, ic: '1f68c',
+      read: { t: 'Tokyo and Djibouti City', p: ['Both Tokyo and Djibouti City are capital cities, but they are very different. About 37 million people live in Tokyo, but only about 623,000 people live in Djibouti City. Big cities have more transport and attractions; small cities are often quieter and easier to get around.', 'At a station, Anna asks for travel information: Excuse me, how much is a return ticket to Fez? What time is the next train? Is that a direct train or do I need to change? Which platform does it leave from? A single ticket is one way; a return ticket is there and back.'] },
+      learn: ['Compare cities: population, transport, things to do, noise.', 'Ask for travel information: How much is a single / return ticket to …? What time is the next train? Which platform does it leave from?', 'direct train = no change · single = one way · return = there and back.'],
+      acts: [
+        { k: 'order', t: 'أُرَتِّبُ الْحِوَارَ', items: [['رَتِّبْ', 'Excuse me, how much is a return ticket to Fez?|That’ll be 300 dirhams.|What time is the next train?|It leaves at 10.36.', 'Excuse me, how much is a return ticket to Fez? That’ll be 300 dirhams. What time is the next train? It leaves at 10.36.']] },
+        { k: 'match', t: 'Word → meaning', pairs: [['single ticket', 'one way only'], ['return ticket', 'there and back'], ['direct train', 'you don’t need to change'], ['platform', 'where you get on the train']] }
+      ],
+      quiz: [
+        ['Which city has more people?', ['Tokyo', 'Djibouti City', 'They are the same.'], 'Culture.'],
+        ['A ticket there and back is a ___ ticket.', ['return', 'single', 'direct'], 'English in action.'],
+        ['___ platform does it leave from?', ['Which', 'Who', 'How'], 'Asking for information.'],
+        ['A direct train means you ___ change.', ['don’t need to', 'must', 'always'], 'Vocabulary.'],
+        ['Excuse me, ___ much is a ticket?', ['how', 'what', 'which'], 'How much …?'],
+        ['Both Tokyo and Djibouti City are ___ cities.', ['capital', 'small', 'new'], 'Culture.']
+      ] },
+    { u: 4, t: 'Reading & writing: Green spaces in cities · An article', page: 24, ic: '1f4dd',
+      read: { t: 'Parks in unusual places', p: ['Green spaces are very important for people who live in cities. There isn’t a lot of space in New York City, so people have put parks in new places, such as an old railway line above the streets. Now people can walk, relax and enjoy plants high above the traffic.', 'Reading tip: the first paragraph of an article often gives a useful summary. Writing an article about where you live: write a plan with questions (Where is it? What can you see and do? How do people travel? Why do you like it?), answer them in paragraphs, add interesting details, then read and check.'] },
+      learn: ['The first paragraph of an article gives a summary.', 'Plan your article with questions; one paragraph for each idea.', 'Add a title, interesting facts and your opinion; check spelling and punctuation.'],
+      acts: [
+        { k: 'order', t: 'أُرَتِّبُ خُطُوَاتِ كِتَابَةِ الْمَقَالَةِ', items: [['رَتِّبْ', 'Write a plan|Write your answers|Add more information|Read and check', 'Write a plan Write your answers Add more information Read and check']] },
+        { k: 'draw', t: 'Draw your favourite place in your city and write three sentences about it.' }
+      ],
+      quiz: [
+        ['Green spaces are important for people who live in ___.', ['cities', 'deserts', 'oceans'], 'The article.'],
+        ['In New York, people put a park on an old ___.', ['railway line', 'ship', 'mountain'], 'The article.'],
+        ['The ___ paragraph often gives a summary.', ['first', 'last', 'middle'], 'Reading tip.'],
+        ['What should you do first when you write an article?', ['Write a plan.', 'Check spelling.', 'Draw pictures.'], 'How to write.'],
+        ['Each new idea goes in a new ___.', ['paragraph', 'title', 'picture'], 'Writing.'],
+        ['The last step is to ___.', ['read and check', 'write a plan', 'choose a title'], 'How to write.']
+      ] },
+    { u: 4, t: 'Graded readers: I Want to Be a Tour Guide · A New City, a New Experience', page: 28, ic: '1f4da',
+      read: { t: 'Two city stories', p: ['Mali sees an old photo and asks, ‘Dad, did you use to be a tour guide?’ Dad used to tell tourists about Muscat. Mali studies guidebooks and then takes his parents on a special tour of Muscat, ending at Ruwi Clock Tower. He helps a backpacker find the bus to the airport. Dad says he could open his own tourist information centre one day!', 'Alice moved from London to Muscat. In London she used to walk to the railway station and catch a busy train. Now her mum drives her to school. She sees a fire engine, a lorry and orange and white taxis. At school a friendly girl helps her: some things are different, but you can find friendly people everywhere.'] },
+      learn: ['Story 1: Mali learns about Muscat and becomes a tour guide for a day.', 'Story 2: Alice compares life in London and Muscat with used to.', 'Message: be helpful and welcoming to visitors and new people.'],
+      acts: [
+        { k: 'match', t: 'Character → fact', pairs: [['Mali', 'took his parents on a tour of Muscat'], ['Mali’s dad', 'used to be a tour guide'], ['Alice', 'moved from London to Muscat'], ['the backpacker', 'needed the bus to the airport']] },
+        { k: 'match', t: 'London or Muscat? (Alice)', fixed: ['London', 'Muscat'], pairs: [['black taxis', 'London'], ['orange and white taxis', 'Muscat'], ['walked to the railway station', 'London'], ['mum drives her to school', 'Muscat']] }
+      ],
+      quiz: [
+        ['Mali’s dad used to be a ___.', ['tour guide', 'pilot', 'dentist'], 'Graded reader 1.'],
+        ['The tour finished at Ruwi ___.', ['Clock Tower', 'airport', 'school'], 'Graded reader 1.'],
+        ['The A1 bus goes to the ___.', ['airport', 'beach', 'museum'], 'Graded reader 1.'],
+        ['Alice moved from ___.', ['London', 'Fez', 'Tokyo'], 'Graded reader 2.'],
+        ['Taxis in Muscat are ___.', ['orange and white', 'black', 'blue'], 'Graded reader 2.'],
+        ['What does Alice learn?', ['You can find friendly people everywhere.', 'Muscat has no schools.', 'London is better.'], 'The message.']
+      ] },
+    /* ============ Unit 5 ============ */
+    { u: 5, t: 'Jobs · الْمِهَنُ', page: 37, ic: '1f393',
+      read: { t: 'What will you be?', p: ['An architect designs buildings. A journalist writes news. A novelist writes long stories. A game designer creates video games and a graphic designer makes pictures and logos on a computer. An inventor makes new things.', 'A dentist looks after our teeth and a hairdresser cuts hair. A manager runs a team or a business. A diver works under the water, a professional footballer plays for a team, and an electric vehicle technician repairs electric cars.'] },
+      learn: ['Jobs: hairdresser · manager · dentist · game designer · inventor · architect · novelist · graphic designer · electric vehicle technician · diver · professional footballer · journalist.', 'Describe a job: An architect is a person who designs buildings.', 'Talk about skills: You need to be good at drawing / maths / swimming.'],
+      acts: [
+        { k: 'match', t: 'Job → what they do', pairs: [['architect', 'designs buildings'], ['journalist', 'writes news stories'], ['dentist', 'looks after teeth'], ['inventor', 'makes new things'], ['novelist', 'writes long stories']] },
+        { k: 'match', t: 'Skill → job', pairs: [['good at swimming', 'diver'], ['good at computer art', 'graphic designer'], ['good at football', 'professional footballer'], ['good at fixing electric cars', 'electric vehicle technician']] }
+      ],
+      quiz: [
+        ['A person who designs buildings is an ___.', ['architect', 'inventor', 'diver'], 'Vocabulary.'],
+        ['A ___ looks after your teeth.', ['dentist', 'manager', 'journalist'], 'Vocabulary.'],
+        ['A ___ writes novels.', ['novelist', 'hairdresser', 'diver'], 'Vocabulary.'],
+        ['A ___ creates video games.', ['game designer', 'dentist', 'architect'], 'Vocabulary.'],
+        ['A ___ runs a team or business.', ['manager', 'diver', 'novelist'], 'Vocabulary.'],
+        ['A journalist is a person ___ writes news.', ['who', 'which', 'where'], 'who for people.']
+      ] },
+    { u: 5, t: 'will for predictions · التَّوَقُّعُ', page: 39, ic: '1f3af',
+      read: { t: 'Frank’s future', p: ['Majid watches Frank play football. ‘I think you’ll be a brilliant footballer for one of the big teams!’ he says. Frank isn’t sure: ‘I don’t think that will happen.’ They talk about what they will do when they grow up.', 'We use will + verb to predict the future, often with I think / I don’t think. I think you’ll be a chef. I don’t think it will rain. Questions: What will you do when you grow up? Will you go to university? — Yes, I will. / No, I won’t.'] },
+      learn: ['will + verb for predictions: You’ll be a great footballer.', 'Negative: won’t (= will not). I don’t think I’ll be a chef.', 'Question: What will you do when you grow up?'],
+      acts: [
+        { k: 'order', t: 'أُرَتِّبُ الْجُمْلَةَ', items: [['رَتِّبْ', 'I|think|you’ll|be|a|brilliant|footballer', 'I think you’ll be a brilliant footballer'], ['رَتِّبْ', 'What|will|you|do|when|you|grow|up?', 'What will you do when you grow up?']] },
+        { k: 'match', t: 'Question → answer', pairs: [['Will you go to university?', 'Yes, I will.'], ['Will it be easy?', 'No, it won’t.'], ['What will you be?', 'I think I’ll be a pilot.']] }
+      ],
+      quiz: [
+        ['I think you ___ a great teacher.', ['will be', 'be', 'are being'], 'will + verb.'],
+        ['won’t means ___.', ['will not', 'want not', 'was not'], 'Short form.'],
+        ['What ___ you do when you grow up?', ['will', 'do', 'are'], 'Question.'],
+        ['I don’t think it ___ rain tomorrow.', ['will', 'won’t', 'is'], 'I don’t think + will.'],
+        ['Majid thinks Frank will be a brilliant ___.', ['footballer', 'chef', 'dentist'], 'The dialogue.'],
+        ['We use will for ___.', ['predictions', 'past habits', 'timetables'], 'Grammar.']
+      ] },
+    { u: 5, t: 'Book club: A poem · Life events · might, may, could', page: 42, ic: '1f389',
+      read: { t: 'My future life', p: ['Today’s Book Club text is a poem. Poems usually have verses, and in this poem each verse has four lines. The poem asks the reader questions about growing up and the future.', 'Life events: be born, go to school, grow up, learn a new language, get a degree, go to university, find a job, save money, move house, travel abroad, start a business, retire. When we are not sure, we use might, may or could + verb: I might get a good degree. I may save money. I could find a job as a teacher.'] },
+      learn: ['Life events in order: be born → go to school → grow up → go to university → get a degree → find a job → retire.', 'might / may / could + verb = it is possible (not sure).', 'will = we are more sure.'],
+      acts: [
+        { k: 'order', t: 'أُرَتِّبُ أَحْدَاثَ الْحَيَاةِ', words: 1, items: [['رَتِّبْ', 'be born|go to school|go to university|get a degree|find a job|retire', 'be born go to school go to university get a degree find a job retire']] },
+        { k: 'match', t: 'Sure or not sure?', fixed: ['sure', 'not sure'], pairs: [['I will finish school.', 'sure'], ['I might travel abroad.', 'not sure'], ['I may start a business.', 'not sure'], ['I could learn Chinese.', 'not sure']] }
+      ],
+      quiz: [
+        ['I ___ get a good degree. (not sure)', ['might', 'will', 'did'], 'might for possibility.'],
+        ['After school, many people go to ___.', ['university', 'retire', 'born'], 'Life events.'],
+        ['When you stop working because you are old, you ___.', ['retire', 'grow up', 'move house'], 'Vocabulary.'],
+        ['To keep money for later is to ___ money.', ['save', 'spend', 'find'], 'Vocabulary.'],
+        ['Poems usually have ___.', ['verses', 'chapters', 'tables'], 'Book club.'],
+        ['could + verb here means ___.', ['it is possible', 'it happened', 'it is certain'], 'Grammar.']
+      ] },
+    { u: 5, t: 'Culture: Celebrating life events · English in action: Offering help', page: 46, ic: '1f381',
+      read: { t: 'Special days', p: ['Around the world, people celebrate important life events: a new baby, the first day at school, graduation from university, a wedding and retirement. In Oman, families often gather, share food and visit relatives on happy occasions.', 'After a family gathering, the living room is messy. The girl offers to help: ‘Would you like a hand?’ ‘Let me help you.’ Mum accepts: ‘Yes, please! That would be great.’ We can also refuse politely: ‘No, thanks. I’m fine.’'] },
+      learn: ['Life events people celebrate: birth, graduation, wedding, retirement.', 'Offering help: I’ll help you. · Let me help you. · Can I help you? · Would you like a hand? · Do you need any help?', 'Accepting: Yes, please! / That would be great. Refusing: No, thanks. I’m fine.'],
+      acts: [
+        { k: 'match', t: 'Offer or reply?', fixed: ['offer', 'reply'], pairs: [['Would you like a hand?', 'offer'], ['Yes, please! That would be great.', 'reply'], ['Let me help you.', 'offer'], ['No, thanks. I’m fine.', 'reply'], ['Do you need any help?', 'offer']] },
+        { k: 'pick', t: 'Ways to help at home after a gathering', items: [['🧹', 'tidy the room'], ['🍽️', 'wash the dishes'], ['🤝', 'help Mum'], ['📦', 'put things away']] }
+      ],
+      quiz: [
+        ['___ you like a hand?', ['Would', 'Will', 'Do'], 'Offering help.'],
+        ['A polite way to accept help:', ['Yes, please! That would be great.', 'Go away.', 'I don’t know.'], 'Accepting.'],
+        ['Finishing university is called ___.', ['graduation', 'retirement', 'birth'], 'Life events.'],
+        ['Let me ___ you.', ['help', 'helping', 'to help'], 'Let me + verb.'],
+        ['No, thanks. I’m ___.', ['fine', 'help', 'hand'], 'Refusing politely.'],
+        ['Why should Mum sit down?', ['She is tired after the gathering.', 'She is late.', 'She is cooking.'], 'English in action.']
+      ] },
+    { u: 5, t: 'Reading & writing: A blog about robots · so and because', page: 50, ic: '1f916',
+      read: { t: 'Just saying — Budoor’s blog', p: ['Budoor writes a blog: will robots do our jobs in the future? Some readers agree that robots can never take the place of people, because people are creative and kind. Others think robots will help us with dangerous or boring work, so people will have more time for other things.', 'Writing tip: we use so to show a result, with a comma before it: Robots are strong, so they can lift heavy things. We use because to give a reason, without a comma: Teachers are important because they understand students.'] },
+      learn: ['A blog: a title, an opinion, reasons and readers’ comments.', 'so = result (comma before so).', 'because = reason (no comma).'],
+      acts: [
+        { k: 'match', t: 'so or because?', fixed: ['so', 'because'], pairs: [['It was raining, ___ we stayed at home.', 'so'], ['I was happy ___ I passed my test.', 'because'], ['Robots don’t get tired, ___ they can work all night.', 'so'], ['We need teachers ___ they help us learn.', 'because']] },
+        { k: 'draw', t: 'Draw a robot of the future and write what it will do.' }
+      ],
+      quiz: [
+        ['I was hungry, ___ I made a sandwich.', ['so', 'because', 'but'], 'so = result.'],
+        ['She stayed at home ___ she was ill.', ['because', 'so', 'and'], 'because = reason.'],
+        ['We put a comma before ___.', ['so', 'because', 'and always'], 'Writing tip.'],
+        ['Thuriya thinks robots can never take the place of ___.', ['people', 'computers', 'cars'], 'The blog.'],
+        ['A blog post usually gives the writer’s ___.', ['opinion', 'timetable', 'address'], 'Reading.'],
+        ['Robots can help with ___ work.', ['dangerous', 'no', 'happy'], 'The blog.']
+      ] },
+    { u: 5, t: 'Graded readers: The Jobs Fair · Our Grandparents’ Attic', page: 54, ic: '1f4da',
+      read: { t: 'Two future stories', p: ['At a school jobs fair, Arwa, Bushra and Samira meet an architect and a diver. Arwa tells Samira she will be an amazing architect because she draws well, and tells Bushra she will become a diver because she loves ocean animals. Then Arwa feels sad: what about her? Her friends say she is great at helping people discover their perfect jobs.', 'Harry and Alex help their grandparents clear the attic before they move house. They find old photos: when Grandpa started a tourism business, when Dad was born and went to school. The boys talk about their futures: Harry might start a business and travel abroad; Alex will go to university because he might become a game designer.'] },
+      learn: ['Story 1 uses will for predictions: I think you’ll be an architect.', 'Story 2 uses might / may / could: I may learn a new language.', 'Message: everyone has special talents.'],
+      acts: [
+        { k: 'match', t: 'Character → future', pairs: [['Samira', 'architect'], ['Bushra', 'diver'], ['Alex', 'game designer'], ['Harry', 'start a business and travel']] },
+        { k: 'match', t: 'Character → fact', pairs: [['Grandpa', 'was the manager of a tourism business'], ['Noora', 'is an architect at the fair'], ['Arwa', 'helps her friends find their jobs']] }
+      ],
+      quiz: [
+        ['Samira is good at ___.', ['drawing', 'swimming', 'football'], 'Graded reader 1.'],
+        ['Bushra loves ___.', ['ocean animals', 'cars', 'robots'], 'Graded reader 1.'],
+        ['Why is Arwa sad at first?', ['She doesn’t know her future job.', 'She lost her bag.', 'She is ill.'], 'Graded reader 1.'],
+        ['The boys clear out their grandparents’ ___.', ['attic', 'garden', 'car'], 'Graded reader 2.'],
+        ['Alex wants to be a ___.', ['game designer', 'diver', 'dentist'], 'Graded reader 2.'],
+        ['Grandpa was the ___ of a tourism business.', ['manager', 'diver', 'novelist'], 'Graded reader 2.']
+      ] },
+    /* ============ Unit 6 ============ */
+    { u: 6, t: 'Types of books · أَنْوَاعُ الْكُتُبِ', page: 63, ic: '1f4d6',
+      read: { t: 'What are you reading?', p: ['A biography is the true story of a person’s life. A graphic novel tells a story in pictures and speech bubbles. A recipe book teaches cooking. Science fiction is about the future, space and technology. Drama is written to be acted.', 'An adventure story is full of exciting journeys. Poetry uses verses. A mystery story and a detective story have a puzzle to solve. A horror story is frightening, a fantasy story has magic, and a classic novel is an old, famous book that people still read.'] },
+      learn: ['Books: fantasy story · graphic novel · recipe book · biography · science fiction · drama · adventure story · poetry · mystery story · horror story · classic novel · detective story.', 'Fiction (made up) vs non-fiction (true): biography and recipe book are non-fiction.', 'Talk about books: My favourite type of book is … because …'],
+      acts: [
+        { k: 'match', t: 'Book → description', pairs: [['biography', 'the true story of a person’s life'], ['graphic novel', 'a story told in pictures'], ['recipe book', 'teaches you how to cook'], ['science fiction', 'about space and the future'], ['detective story', 'someone solves a crime']] },
+        { k: 'match', t: 'Fiction or non-fiction?', fixed: ['fiction', 'non-fiction'], pairs: [['fantasy story', 'fiction'], ['biography', 'non-fiction'], ['recipe book', 'non-fiction'], ['adventure story', 'fiction']] }
+      ],
+      quiz: [
+        ['A true story of a person’s life is a ___.', ['biography', 'fantasy story', 'drama'], 'Vocabulary.'],
+        ['A story told in pictures and speech bubbles is a ___.', ['graphic novel', 'recipe book', 'poem'], 'Vocabulary.'],
+        ['A book with magic and dragons is a ___ story.', ['fantasy', 'detective', 'recipe'], 'Vocabulary.'],
+        ['You learn to cook from a ___.', ['recipe book', 'biography', 'mystery story'], 'Vocabulary.'],
+        ['A ___ story is frightening.', ['horror', 'recipe', 'biography'], 'Vocabulary.'],
+        ['Which is non-fiction?', ['biography', 'science fiction', 'fantasy story'], 'True or made up.']
+      ] },
+    { u: 6, t: 'Reported speech: statements · الْكَلَامُ الْمَنْقُولُ', page: 65, ic: '1f4ac',
+      read: { t: 'The book survey', p: ['Bayan has the results of the school book survey. Over 100 students answered. ‘Everyone said that they enjoyed reading,’ she tells Emily. ‘Muna told me that graphic novels were her favourite type of book.’', 'In reported speech, the verb usually moves one step back into the past: “I enjoy reading.” → She said that she enjoyed reading. “It is my favourite book.” → He told me that it was his favourite book. We use say (that) …, and tell + person (that) ….'] },
+      learn: ['Present → past: “I like poetry.” → She said (that) she liked poetry.', 'is / are → was / were: “It is great.” → He said it was great.', 'say that … · tell someone that … (tell needs a person).'],
+      acts: [
+        { k: 'match', t: 'Direct → reported', pairs: [['“I enjoy reading.”', 'She said that she enjoyed reading.'], ['“It is my favourite book.”', 'He said that it was his favourite book.'], ['“We like comics.”', 'They said that they liked comics.'], ['“I am tired.”', 'He said that he was tired.']] },
+        { k: 'order', t: 'أُرَتِّبُ الْجُمْلَةَ', items: [['رَتِّبْ', 'She|told|me|that|it|was|her|favourite|book', 'She told me that it was her favourite book']] }
+      ],
+      quiz: [
+        ['“I like mysteries.” → She said that she ___ mysteries.', ['liked', 'likes', 'like'], 'One step back.'],
+        ['“It is exciting.” → He said that it ___ exciting.', ['was', 'is', 'were'], 'is → was.'],
+        ['She ___ me that she enjoyed the book.', ['told', 'said', 'says'], 'tell + person.'],
+        ['They ___ that they were happy.', ['said', 'told', 'tell'], 'say that …'],
+        ['How many students answered the survey?', ['over 100', '10', '1,000'], 'The dialogue.'],
+        ['In reported speech, present tense usually becomes ___.', ['past', 'future', 'present continuous'], 'Grammar.']
+      ] },
+    { u: 6, t: 'Book club: A mystery story · Describing adjectives · The passive', page: 68, ic: '1f3f0',
+      read: { t: 'Suspense!', p: ['Today’s Book Club text is a mystery story. A good mystery has a lot of suspense, which means you want to read to the end. A question is asked at the start and answered at the end. Describing adjectives help us imagine the place: a tiny key, a dark corridor, an empty room, steep stairs, a strange noise, a gorgeous garden, a terrible storm, a secret door, a huge castle, a bright light.', 'The passive focuses on the thing, not the person who does the action. Present simple passive: The castle is visited by many tourists every year. Past simple passive: The castle was built a long time ago. Form: am / is / are or was / were + past participle.'] },
+      learn: ['Adjectives: tiny · dark · empty · steep · strange · gorgeous · terrible · secret · huge · bright · popular · charming.', 'Present passive: is / are + past participle — It is visited every year.', 'Past passive: was / were + past participle — It was built in 1650.'],
+      acts: [
+        { k: 'match', t: 'Opposites', pairs: [['tiny', 'huge'], ['dark', 'bright'], ['empty', 'full'], ['gorgeous', 'terrible']] },
+        { k: 'match', t: 'Active → passive', pairs: [['Many tourists visit the castle.', 'The castle is visited by many tourists.'], ['They built the fort long ago.', 'The fort was built long ago.'], ['People read this book everywhere.', 'This book is read everywhere.']] }
+      ],
+      quiz: [
+        ['The castle ___ a long time ago.', ['was built', 'is built', 'built'], 'Past passive.'],
+        ['The museum ___ by thousands of people every year.', ['is visited', 'was visited', 'visits'], 'Present passive.'],
+        ['Very small = ___.', ['tiny', 'huge', 'steep'], 'Adjectives.'],
+        ['A room with nothing in it is ___.', ['empty', 'bright', 'popular'], 'Adjectives.'],
+        ['Suspense makes you want to ___.', ['read to the end', 'stop reading', 'sleep'], 'Mystery stories.'],
+        ['Passive form: was / were + ___.', ['past participle', '-ing', 'base verb'], 'Grammar.']
+      ] },
+    { u: 6, t: 'Culture: Famous mysteries · English in action: Talking about preferences', page: 72, ic: '2753',
+      read: { t: 'Unsolved!', p: ['People love mysteries because they make us think and ask questions. Some famous mysteries are about places, strange objects or events that nobody can explain completely. Students choose a mystery, find out about the place, and discuss possible answers to explain it.', 'Ryan and Lewis talk about books and films. ‘Do you prefer reading a book or watching a film, Lewis?’ ‘I prefer reading books. The pictures we see in our heads are better.’ We can agree (Me too! / I agree.) or disagree politely (I see what you mean, but …).'] },
+      learn: ['Preferences: Do you prefer … or …? · I prefer … to … · I’d rather …', 'Agree: Me too! · I agree. · So do I.', 'Disagree politely: I see what you mean, but … · I’m not sure about that.'],
+      acts: [
+        { k: 'match', t: 'Agree or disagree?', fixed: ['agree', 'disagree'], pairs: [['Me too!', 'agree'], ['I see what you mean, but I prefer films.', 'disagree'], ['So do I.', 'agree'], ['I’m not sure about that.', 'disagree']] },
+        { k: 'order', t: 'أُرَتِّبُ السُّؤَالَ', items: [['رَتِّبْ', 'Do|you|prefer|reading|a|book|or|watching|a|film?', 'Do you prefer reading a book or watching a film?']] }
+      ],
+      quiz: [
+        ['Do you ___ books or films?', ['prefer', 'agree', 'tell'], 'Preferences.'],
+        ['Who prefers reading?', ['Lewis', 'Ryan', 'Nobody'], 'English in action.'],
+        ['A polite way to disagree:', ['I see what you mean, but …', 'You are wrong!', 'No way!'], 'Disagreeing.'],
+        ['I like mysteries. — ___', ['So do I.', 'So I do.', 'I do so.'], 'Agreeing.'],
+        ['I prefer books ___ films.', ['to', 'than', 'from'], 'prefer … to …'],
+        ['Why do people like mysteries?', ['They make us think.', 'They are short.', 'They are boring.'], 'Culture.']
+      ] },
+    { u: 6, t: 'Reading & writing: A detective story · Punctuation for speech', page: 76, ic: '1f50d',
+      read: { t: 'The red-headed man', p: ['In a classic detective story, Mr Wilson, a man with red hair, had a small shop in London. His new assistant spent a lot of time in the cellar. Mr Wilson was offered strange, easy work far from his shop. The detective noticed the clues and discovered that the assistant was digging a tunnel to a bank!', 'Writing a good detective story: a crime or mystery at the start, a clever detective, clues and suspects, and the answer at the end. Punctuation for speech: put the words spoken inside quotation marks, use a comma before the closing mark, and start a new line for each speaker. ‘Where were you last night?’ he asked.'] },
+      learn: ['Detective story: crime → clues → suspects → solution.', 'Speech: ‘Where were you?’ he asked. · ‘I was at home,’ she said.', 'New speaker = new line.'],
+      acts: [
+        { k: 'order', t: 'أُرَتِّبُ أَجْزَاءَ الْقِصَّةِ الْبُولِيسِيَّةِ', words: 1, items: [['رَتِّبْ', 'a crime happens|the detective finds clues|the detective talks to suspects|the mystery is solved', 'a crime happens the detective finds clues the detective talks to suspects the mystery is solved']] },
+        { k: 'match', t: 'Correct punctuation?', fixed: ['correct', 'wrong'], pairs: [['‘I was at home,’ she said.', 'correct'], ['I was at home she said.', 'wrong'], ['‘Where were you?’ he asked.', 'correct'], ['‘Where were you he asked?’', 'wrong']] }
+      ],
+      quiz: [
+        ['Mr Wilson had ___ hair.', ['red', 'black', 'no'], 'The story.'],
+        ['The assistant was digging a tunnel to a ___.', ['bank', 'school', 'park'], 'The story.'],
+        ['We put spoken words inside ___.', ['quotation marks', 'brackets', 'full stops'], 'Punctuation.'],
+        ['For each new speaker, start a new ___.', ['line', 'book', 'chapter'], 'Writing tip.'],
+        ['Small pieces of information that help solve a mystery are ___.', ['clues', 'verses', 'recipes'], 'Vocabulary.'],
+        ['Where does the solution usually come?', ['at the end', 'at the start', 'in the title'], 'Detective stories.']
+      ] },
+    { u: 6, t: 'Graded readers: The Summer Reading Challenge · The Detective House', page: 80, ic: '1f4da',
+      read: { t: 'Two reading stories', p: ['The library holds a Summer Reading Challenge: read six books in six weeks. Bushra says biographies are terrible and plans to read graphic novels, fantasy and mystery stories. Hanan disagrees: biographies are really interesting, and one was given an award last year. In the end both girls enjoy each other’s favourite books.', 'After reading a detective story, a class visits a modern house that was built for mysteries. ‘This house is visited by many people,’ Mr Nasser says. ‘Today some precious jewellery is missing!’ Abdullah and Faisal look for clues in an empty cabinet and around the house until they solve the mystery.'] },
+      learn: ['Story 1 uses reported speech: The librarian said that we had to read six books.', 'Story 2 uses the passive: The house was built for mysteries.', 'Message: try new types of books and work together.'],
+      acts: [
+        { k: 'match', t: 'Character → fact', pairs: [['Hanan', 'thinks biographies are interesting'], ['Bushra', 'likes graphic novels and fantasy'], ['Mr Nasser', 'tells the boys about the missing jewellery'], ['Abdullah and Faisal', 'look for clues in the house']] },
+        { k: 'pick', t: 'Books in Bushra’s challenge plan', items: [['📚', 'two graphic novels'], ['✨', 'two fantasy stories'], ['🔍', 'two mystery stories'], ['📖', 'six books in six weeks']] }
+      ],
+      quiz: [
+        ['The challenge is to read six books in ___ weeks.', ['six', 'two', 'ten'], 'Graded reader 1.'],
+        ['Who thinks biographies are interesting?', ['Hanan', 'Bushra', 'the librarian'], 'Graded reader 1.'],
+        ['The biography ___ an award last year.', ['was given', 'gives', 'is giving'], 'Passive.'],
+        ['What is missing in the house?', ['precious jewellery', 'a book', 'a key'], 'Graded reader 2.'],
+        ['The house was built for ___.', ['mysteries', 'tourists only', 'cars'], 'Graded reader 2.'],
+        ['The boys first look in an empty ___.', ['cabinet', 'car', 'garden'], 'Graded reader 2.']
+      ] },
+    { u: 6, t: 'WOW! Learning Club 2: Tourist tips · Science: Comparing and contrasting', page: 88, ic: '1f4a1',
+      read: { t: 'Compare like a scientist', p: ['In the Learning Club, students write tourist tips for their city: If you visit my city, you must see the old fort and try the local food. Sara, Maryam and Eliza play roles at the weekend: a tourist, a photographer and a tour guide, and they make suggestions: Why don’t we …? Let’s …', 'Think like a scientist: how can we compare and contrast things? We can use a T-chart: two columns, one for each thing, with the same topics in the same order (location, population, climate, transport). Samar compares two mountain cities in South America, such as La Rinconada, writing about location first, then population and climate.'] },
+      learn: ['Tourist tips: You must see … · Don’t miss … · Try …', 'Suggestions: Why don’t we …? · Let’s … · How about …?', 'A T-chart compares two things side by side, topic by topic.'],
+      acts: [
+        { k: 'match', t: 'Geography word → meaning', pairs: [['population', 'how many people live in a place'], ['climate', 'the usual weather of a place'], ['peak', 'the top of a mountain'], ['glacier', 'a huge, slow river of ice'], ['slope', 'the side of a hill or mountain']] },
+        { k: 'draw', t: 'Make a T-chart comparing two cities in Oman (location, population, climate, transport).' }
+      ],
+      quiz: [
+        ['A T-chart has ___ columns.', ['two', 'four', 'ten'], 'Think like a scientist.'],
+        ['How many people live in a place = ___.', ['population', 'climate', 'location'], 'Vocabulary.'],
+        ['The top of a mountain is the ___.', ['peak', 'foot', 'slope'], 'Vocabulary.'],
+        ['The bottom of a mountain is the ___.', ['foot', 'peak', 'glacier'], 'Vocabulary.'],
+        ['___ don’t we visit the museum?', ['Why', 'What', 'Who'], 'Suggestions.'],
+        ['When we compare, we look for things that are the same and ___.', ['different', 'bigger', 'older'], 'Compare and contrast.']
       ] }
   ];
 
@@ -344,6 +650,6 @@
   window.GradeData = window.GradeData || {};
   window.GradeData['g07/english'] = {
     grade: 7, subject: 'english', name: 'اللُّغَةُ الْإِنْجِلِيزِيَّةُ', units: U, lessons: L,
-    source: 'Class Book WOW! Oman 7A with Activity Book — Ministry of Education, Sultanate of Oman'
+    source: 'Class Books WOW! Oman 7A and 7B with Activity Book — Ministry of Education, Sultanate of Oman'
   };
 })();
