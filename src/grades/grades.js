@@ -136,6 +136,7 @@
       const pairs = a.k === 'feel' ? a.items.map(([q, f]) => [q, FEEL[f]]) : a.pairs;
       A.qs = shuf(pairs).map(([q, r]) => ({ q, a: r, opts: a.k === 'feel' ? FEEL.slice() : shuf(a.fixed || [...new Set(pairs.map(p => p[1]))]) }));
     }
+    if (a.k === 'order' && !a.words && a.items.some(it => String(it[1]).includes('|'))) a.words = 1; /* قطع مفصولة بـ| تُعامَل كلمات وإن نُسي العَلَم */
     if (a.k === 'order') A.qs = a.items.map(([q, s, show]) => ({ q, show, parts: a.words ? s.split('|') : [...s] })), A.pick = [];
     actStep();
   }
