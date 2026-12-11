@@ -258,13 +258,6 @@
      "app": "src/grades/g01-identity.js"
     },
     {
-     "id": "life_skills",
-     "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
-    },
-    {
      "id": "ict",
      "name": "تقنية المعلومات",
      "status": "built",
@@ -503,13 +496,6 @@
      "app": "src/grades/g02-identity.js"
     },
     {
-     "id": "life_skills",
-     "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
-    },
-    {
      "id": "ict",
      "name": "تقنية المعلومات",
      "status": "built",
@@ -719,13 +705,6 @@
      "app": "src/grades/g03-identity.js"
     },
     {
-     "id": "life_skills",
-     "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
-    },
-    {
      "id": "ict",
      "name": "تقنية المعلومات",
      "status": "built",
@@ -921,13 +900,6 @@
      "existing": [],
      "app": "src/grades/g04-identity.js",
      "official_name_g04": "الهوية والمواطنة"
-    },
-    {
-     "id": "life_skills",
-     "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
     },
     {
      "id": "ict",
