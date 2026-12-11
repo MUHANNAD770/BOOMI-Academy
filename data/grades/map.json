@@ -1384,9 +1384,13 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 8/1/ict-g08-cls8-it-p2.pdf"
+     ],
+     "existing": [],
+     "app": "src/grades/g08-ict.js",
+     "note": "ملف الجزء الأول (صف 8/2/ict-g08-it-cls8-p1.pdf) صفحة واحدة فارغة؛ بُني الفصل الثاني فقط."
     }
    ]
   },
