@@ -117,7 +117,7 @@
         <div class=gr-tri><div><b>مَفَاهِيمُ أَتَعَلَّمُهَا</b>${u.concepts.map(x => `<span>${x}</span>`).join('')}</div><div><b>مَهَارَاتٌ أُمَارِسُهَا</b>${u.skills.map(x => `<span>${x}</span>`).join('')}</div><div><b>قِيَمٌ أَكْتَسِبُهَا</b>${u.values.map(x => `<span>${x}</span>`).join('')}</div></div></div>` : '';
     const sc = window.P && P.sc ? P.sc[l.id] : null;
     page('gr-lesson', `<button class=link onclick="gradeSubject('${k}')">← ${d.name}</button>
-      <div class=gr-lhead>${I(l.ic)}<div><small>الْوَحْدَةُ ${N(u.n)}: ${u.t} • الدَّرْسُ ${N(n)}</small><h2>${l.t}</h2></div></div>
+      <div class="gr-lhead gr-panel">${I(l.ic)}<div><small>الْوَحْدَةُ ${N(u.n)}: ${u.t} • الدَّرْسُ ${N(n)}</small><h2>${l.t}</h2></div></div>
       ${unitBox}${read}${learn}${acts}
       <button class="big gr-go" onclick="gradeQuiz('${k}',${i})">${I('1f3c6')} ${fm('اخْتَبِرْ نَفْسَكَ', 'اخْتَبِرِي نَفْسَكِ')} (${N(l.quiz.length)} أَسْئِلَةٍ)${sc != null ? ` • ${fm('أَفْضَلُ نَتِيجَةٍ', 'أَفْضَلُ نَتِيجَةٍ')} ${N(sc)}/${N(l.quiz.length)}` : ''}</button>
       <p class=gr-src>📘 ${l.src || 'كِتَابُ الطَّالِبِ'}: الْفَصْلُ الدِّرَاسِيُّ ${u.sem === 1 ? 'الْأَوَّلُ' : 'الثَّانِي'}، صَفْحَةُ ${N(l.page)}</p>${bookBtns(k, u, l)}`);
@@ -148,7 +148,7 @@
     if (a.k === 'order') A.qs = a.items.map(([q, s, show]) => ({ q, show, parts: a.words ? s.split('|') : [...s] })), A.pick = [];
     actStep();
   }
-  const actTop = () => `<button class=link onclick="gradeLesson('${A.k}',${A.i})">← الدَّرْسُ</button><p class=mut>النَّشَاطُ ${N(A.j + 1)}</p><h2 class=gr-at>${A.a.t}</h2>`;
+  const actTop = () => `<button class=link onclick="gradeLesson('${A.k}',${A.i})">← الدَّرْسُ</button><div class=gr-panel><p class=mut>النَّشَاطُ ${N(A.j + 1)}</p><h2 class=gr-at>${A.a.t}</h2></div>`;
   function actStep() {
     const a = A.a;
     if (a.k === 'form') {
@@ -178,12 +178,12 @@
     if (!q) return actResult();
     if (a.k === 'order') {
       const pool = A.pool || (A.pool = shuf(q.parts.map((p, n) => ({ p, n }))));
-      return page('gr-actp', actTop() + `<p class=mut>${N(A.step + 1)} / ${N(A.qs.length)}</p><div class=gr-box><p class=gr-q>${q.q} …</p>
+      return page('gr-actp', actTop() + `<div class=gr-box><p class=mut>${N(A.step + 1)} / ${N(A.qs.length)}</p><p class=gr-q>${q.q} …</p>
         <div class="gr-slot${a.words ? ' w' : ''}" dir=auto>${A.pick.map(x => `<span>${E(x.p)}</span>`).join('') || '<em>اضْغَطْ عَلَى الْقِطَعِ بِالتَّرْتِيبِ</em>'}</div>
         <div class="gr-tiles${a.words ? ' w' : ''}">${pool.map((x, n) => `<button ${A.pick.includes(x) ? 'disabled' : ''} onclick="grTile(${n})">${E(x.p)}</button>`).join('')}</div>
         <p id=gr-fb class=mut aria-live=polite></p><button class=alt onclick="grUndo()">↩️ تَرَاجُعٌ</button></div>`);
     }
-    page('gr-actp', actTop() + `<p class=mut>${N(A.step + 1)} / ${N(A.qs.length)}</p><div class=gr-box><p class=gr-q dir=auto onclick="grSay(this)">${q.q} 🔊</p>
+    page('gr-actp', actTop() + `<div class=gr-box><p class=mut>${N(A.step + 1)} / ${N(A.qs.length)}</p><p class=gr-q dir=auto onclick="grSay(this)">${q.q} 🔊</p>
       <div class="ltr-opts gr-opts">${q.opts.map((o, n) => `<button class=ltr-opt dir=auto data-n="${n}" onclick="grMatch(${n})">${o}</button>`).join('')}</div><p id=gr-fb class=mut aria-live=polite></p></div>`);
     sayAr(q.q);
   }
@@ -271,8 +271,8 @@
     const q = Q.qs[Q.k0];
     if (!q) return quizEnd();
     page('gr-quiz', `<button class=link onclick="gradeLesson('${Q.k}',${Q.i})">← الدَّرْسُ</button>
-      <p class=mut>سُؤَالٌ ${N(Q.k0 + 1)} مِنْ ${N(Q.qs.length)}</p><div class=gr-qbar><i style="width:${Math.round(Q.k0 * 100 / Q.qs.length)}%"></i></div>
-      <h2 class=gr-q dir=auto onclick="grSay(this)">${q.q} <span class=gr-spk>🔊</span></h2>
+      <div class=gr-panel><p class=mut>سُؤَالٌ ${N(Q.k0 + 1)} مِنْ ${N(Q.qs.length)}</p><div class=gr-qbar><i style="width:${Math.round(Q.k0 * 100 / Q.qs.length)}%"></i></div>
+      <h2 class=gr-q dir=auto onclick="grSay(this)">${q.q} <span class=gr-spk>🔊</span></h2></div>
       <div class="ltr-opts gr-opts gr-col">${q.opts.map((o, n) => `<button class=ltr-opt dir=auto data-n="${n}" onclick="grQ(${n})">${o}</button>`).join('')}</div>
       <p id=gr-fb class=gr-why aria-live=polite></p><div id=gr-nx></div>`);
     sayAr(q.q);
