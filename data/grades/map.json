@@ -267,16 +267,17 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
+     "status": "built",
      "sources": [
+      "oman-school-ict/g01a.pdf",
+      "oman-school-ict/g01b.pdf"
+     ],
+     "existing": [
       {
-       "file": "ict-g01-cls1-it-p1.pdf",
-       "type": "تقنية المعلومات – الجزء الأول",
-       "grades": "1",
-       "problem": "الملف المستلم صفحة واحدة فارغة؛ يلزم إعادة إرساله"
+       "ref": "src/grades/g01-ict.js",
+       "note": "notes: tools/grades/g01/ict/notes.md"
       }
      ],
-     "existing": [],
      "note": "ملف الكتاب في مجلد المناهج صفحة واحدة فارغة: صف 1/ict-g01-cls1-it-p1.zip (داخله ict-g01-cls1-it-p1.pdf)"
     }
    ]
