@@ -11,6 +11,8 @@ const EXT = /\.(js|css|json|webp|png|jpe?g|svg|gif|wav|mp3|woff2?)$/i;
 const out = ['./', './index.html', './manifest.webmanifest'];
 const walk = d => { for (const n of fs.readdirSync(path.join(ROOT, d)).sort()) {
   const r = d + '/' + n, st = fs.statSync(path.join(ROOT, r));
+  /* نص القرآن والتفسير (٤ ميغابايت): يُحفظ عند فتح كل سورة أول مرة بدل تنزيله كله مع كل إصدار */
+  if (r === 'data/quran') continue;
   if (st.isDirectory()) walk(r); else if (EXT.test(n)) out.push('./' + r);
 } };
 DIRS.forEach(walk);

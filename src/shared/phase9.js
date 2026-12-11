@@ -67,6 +67,10 @@
       const mk = pf + v;
       let t = VC.get(mk);
       if (t === undefined) {
+        /* نصوص القرآن بين ﴿ ﴾ تُعرض كما كُتبت حرفيًّا: لا تشكيل آلي ولا تحويل إلى خطاب المؤنث */
+        const QS = /(\uFD3F[^\uFD3E]*\uFD3E)/;
+        t = QS.test(v) ? v.split(QS).map((s, j) => (j % 2 ? s : (s && /[\u0621-\u064A]/.test(s) ? (window.Pron ? Pron.display(window.Tashkeel.apply(narr ? s : feminine(s)), false) : window.Tashkeel.apply(narr ? s : feminine(s))) : s))).join('') : null;
+        if (t !== null) { VC.set(mk, t); x.nodeValue !== t && (x.nodeValue = t); return; }
         t = window.Tashkeel.apply(narr ? v : feminine(v));
         if (window.Tashkeel.nunWord && /^\s*[\u0621-\u064A][\u0621-\u064A\u064B-\u0652\u0670]*\s*$/.test(t) && x.parentElement && x.parentElement.textContent.trim() === v.trim()) {
           const w = t.trim(), nw = Tashkeel.nunWord(w);
