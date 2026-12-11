@@ -1,5 +1,5 @@
-/* src/grades/g08-english.js — الصف الثامن · اللغة الإنجليزية «Team Together Oman 8A»
-   المصدر: Class Book Oman 8A + Activity Book (الفصل الأول a)، وزارة التعليم – سلطنة عُمان.
+/* src/grades/g08-english.js — الصف الثامن · اللغة الإنجليزية «Team Together Oman 8A / 8B»
+   المصدر: Class Book Oman 8A + Activity Book (الفصل الأول a)، وClass Book Oman 8B (الفصل الثاني b، من نسخة مرفوعة على oman-school.com) — وزارة التعليم، سلطنة عُمان.
    ملاحظات النقل: tools/grades/g08/english/notes.md
    المعرّف = g08-en-<رمز الكتاب>-<رقم الدرس داخل الكتاب>.
    أنواع الأنشطة: pick · match · order · draw */
@@ -23,7 +23,25 @@
       goals: ['أُسَمِّي مُفْرَدَاتِ التَّسَوُّقِ: receipt, refund, queue, till, second-hand…', 'أُرَاجِعُ الْجُمْلَةَ الشَّرْطِيَّةَ الصِّفْرِيَّةَ وَالْأُولَى.', 'أَسْتَخْدِمُ الشَّرْطِيَّةَ الثَّانِيَةَ لِلْمَوَاقِفِ الْخَيَالِيَّةِ: If I could…, I’d….', 'أُقَدِّمُ شَكْوَى بِأَدَبٍ، وَأَكْتُبُ رَدًّا عَلَى رِسَالَةٍ إِلِكْتِرُونِيَّةٍ غَيْرِ رَسْمِيَّةٍ.'],
       concepts: ['shopping', 'zero and first conditionals', 'imaginary situations', 'second conditional', 'large numbers', 'cause and effect'],
       skills: ['reading an informal email', 'making a complaint', 'writing an email reply', 'explaining cause and effect'],
-      values: ['Spend wisely · أُنْفِقُ بِحِكْمَةٍ'] }
+      values: ['Spend wisely · أُنْفِقُ بِحِكْمَةٍ'] },
+    { n: 4, sem: 2, bk: 'b', t: 'Let’s talk! · هَيَّا نَتَحَدَّثُ', ic: '1f4ac', page: 10,
+      ask: 'What is the best way to communicate with your friends?',
+      goals: ['أُسَمِّي طُرُقَ التَّوَاصُلِ وَالْمَشَاعِرَ: send a text message, listen to a podcast; embarrassed, jealous, curious, proud.', 'أُقَارِنُ بِـ as … as وَ not as … as.', 'أَسْتَخْدِمُ أَسْئِلَةَ التَّأْكِيدِ (question tags).', 'أَكْتُبُ مَقَالًا يُعَبِّرُ عَنْ رَأْيِي.'],
+      concepts: ['communication', 'feelings', '(not) as … as', 'question tags', 'opinion essay'],
+      skills: ['reading an opinion essay', 'talking about feelings', 'writing an opinion essay'],
+      values: ['Keep your promises · أَفِي بِوَعْدِي'] },
+    { n: 5, sem: 2, bk: 'b', t: 'Inventions · الِاخْتِرَاعَاتُ', ic: '1f4a1', page: 36,
+      ask: 'Which invention do you think changed the world the most?',
+      goals: ['أُسَمِّي الِاخْتِرَاعَاتِ وَكَلِمَاتِ الصِّحَّةِ وَالطِّبِّ: light bulb, steam engine, vaccination; get a prescription, have an X-ray.', 'أَسْتَخْدِمُ ضَمَائِرَ الْوَصْلِ: who, which, that, where.', 'أَسْأَلُ بِأَدَبٍ بِالْأَسْئِلَةِ الْمُضَمَّنَةِ: Can you tell me …? Do you know if …?', 'أَكْتُبُ قِصَّةً عَنْ حَدَثٍ مُثِيرٍ.'],
+      concepts: ['inventions', 'health and medicine', 'relative pronouns', 'embedded questions'],
+      skills: ['reading a story about a time capsule', 'talking about inventors', 'writing a story'],
+      values: ['Respect scientists and doctors · أُقَدِّرُ الْعُلَمَاءَ وَالْأَطِبَّاءَ'] },
+    { n: 6, sem: 2, bk: 'b', t: 'Celebrating learning · نَحْتَفِلُ بِالتَّعَلُّمِ', ic: '1f3c6', page: 62,
+      ask: 'How does your school celebrate the end of the year?',
+      goals: ['أُسَمِّي كَلِمَاتِ الدِّرَاسَةِ وَنِهَايَةِ الْعَامِ: revise, concentrate, pass a test; prizegiving, certificate, trophy.', 'أَسْتَخْدِمُ أَنْمَاطَ الْأَفْعَالِ: enjoy + -ing، hope + to، want + object + to.', 'أَشْكُرُ وَأَرُدُّ عَلَى الشُّكْرِ.', 'أَكْتُبُ رِسَالَةً عَنْ أَجْمَلِ ذِكْرَيَاتِ الْعَامِ.'],
+      concepts: ['working hard at school', 'the end of the school year', 'verb + -ing / infinitive', 'verb + object + infinitive'],
+      skills: ['reading about an end-of-year event', 'saying thank you', 'writing a letter'],
+      values: ['Be grateful to your teachers · أَشْكُرُ مُعَلِّمِيَّ'] }
   ];
 
   const L = [
@@ -331,6 +349,294 @@
         ['“This happens ___ global warming.”', ['because of', 'so', 'by myself'], 'Cause.'],
         ['I can’t do it by ___. I need help.', ['myself', 'me', 'my'], 'by + reflexive.'],
         ['Scientists explain ___ something happens.', ['how or why', 'who or whose', 'when only'], 'Think like a scientist.']
+      ] },
+    /* ============ Class Book 8B · Unit 4 ============ */
+    { u: 4, t: 'Communication · طُرُقُ التَّوَاصُلِ', page: 11, ic: '1f4f1',
+      read: { t: 'How do you keep in touch?', p: ['There are many ways to communicate: receive a text message, chat to friends, give someone a call, insert an emoji, listen to a podcast or watch a vlog. A vlog is a video blog and a podcast is a recorded talk you can listen to.', 'Good friends tell the truth, they don’t tell a lie, they keep a secret and they keep a promise. Friends who get on well usually like the same things. Sometimes friends have an argument, but they can talk and make up.'] },
+      learn: ['Phrases: receive a text message · chat to friends · give someone a call · insert an emoji · listen to a podcast · watch a vlog.', 'Friendship: tell the truth · tell a lie · keep a secret · keep a promise · get on well · have an argument.', 'verb + noun collocations: keep a promise (not do a promise).'],
+      acts: [
+        { k: 'match', t: 'Verb → phrase', pairs: [['give', 'someone a call'], ['insert', 'an emoji'], ['keep', 'a secret'], ['tell', 'the truth'], ['have', 'an argument']] },
+        { k: 'match', t: 'Good friend or not?', fixed: ['good friend', 'not a good friend'], pairs: [['keeps your secret', 'good friend'], ['tells lies about you', 'not a good friend'], ['keeps a promise', 'good friend'], ['never listens to you', 'not a good friend']] }
+      ],
+      quiz: [
+        ['A video blog is a ___.', ['vlog', 'podcast', 'text'], 'Vocabulary.'],
+        ['You listen to a ___.', ['podcast', 'vlog', 'emoji'], 'Vocabulary.'],
+        ['I always ___ my promises.', ['keep', 'do', 'make up'], 'Collocations.'],
+        ['My best friend and I ___ well.', ['get on', 'get up', 'get in'], 'get on well.'],
+        ['Please ___ me a call later.', ['give', 'insert', 'keep'], 'give someone a call.'],
+        ['A good friend tells the ___.', ['truth', 'lie', 'argument'], 'Friendship.']
+      ] },
+    { u: 4, t: 'Feelings · (not) as … as · الْمَشَاعِرُ وَالْمُقَارَنَةُ', page: 13, ic: '1f4ac',
+      read: { t: 'Podcasts or vlogs?', p: ['Feelings: embarrassed (you feel silly), disappointed (things weren’t as good as you hoped), jealous (you want what someone else has), upset, confused, curious (you want to know), delighted (very happy), nervous, calm, serious, proud and miserable (very sad).', 'We compare two things that are equal with as + adjective + as: Podcasts can be as good as vlogs. When they are not equal we use not as … as: Podcasts aren’t as interesting as vlogs. I think emojis are as good as words.'] },
+      learn: ['Feelings: embarrassed · disappointed · jealous · upset · confused · curious · delighted · nervous · calm · serious · proud · miserable.', 'as + adjective + as = the same: A tablet is as good as a phone.', 'not as + adjective + as = less: Letters aren’t as fast as emails.'],
+      acts: [
+        { k: 'match', t: 'Situation → feeling', pairs: [['You won first prize.', 'proud'], ['You fell over in front of the class.', 'embarrassed'], ['You don’t understand the question.', 'confused'], ['You have an exam in five minutes.', 'nervous'], ['Your trip was cancelled.', 'disappointed']] },
+        { k: 'order', t: 'أُرَتِّبُ الْجُمْلَةَ', items: [['رَتِّبْ', 'Letters|aren’t|as|fast|as|emails', 'Letters aren’t as fast as emails'], ['رَتِّبْ', 'Podcasts|can|be|as|good|as|vlogs', 'Podcasts can be as good as vlogs']] }
+      ],
+      quiz: [
+        ['Very happy = ___.', ['delighted', 'miserable', 'jealous'], 'Feelings.'],
+        ['You want to know something: you are ___.', ['curious', 'calm', 'upset'], 'Feelings.'],
+        ['A bike isn’t ___ fast as a car.', ['as', 'than', 'so'], 'not as … as.'],
+        ['Emojis are as good ___ words.', ['as', 'than', 'like'], 'as … as.'],
+        ['You want what your friend has: you feel ___.', ['jealous', 'proud', 'calm'], 'Feelings.'],
+        ['Very sad = ___.', ['miserable', 'curious', 'delighted'], 'Feelings.']
+      ] },
+    { u: 4, t: 'Book Club: A playscript · Question tags', page: 16, ic: '1f4dd',
+      read: { t: 'Nothing to say?', p: ['Today’s Book Club text is a playscript. A playscript has a number of characters, and the words each character says come after their name. Stage directions in brackets tell actors what to do. In the play, some children sit in silence on the sofa, looking at their phones, and find it difficult to think of things to say until they play a game together.', 'Question tags check information or ask someone to agree. A positive sentence has a negative tag: Your name is Laith, isn’t it? You’re 13 years old, aren’t you? A negative sentence has a positive tag: You don’t like blogging, do you? We haven’t checked the box yet, have we?'] },
+      learn: ['Playscript: characters’ names, their words, stage directions.', 'Positive sentence → negative tag: It’s a puzzle, isn’t it?', 'Negative sentence → positive tag: You don’t like vlogs, do you?'],
+      acts: [
+        { k: 'match', t: 'Sentence → tag', pairs: [['Your name is Laith,', 'isn’t it?'], ['You’re 13 years old,', 'aren’t you?'], ['You don’t like blogging,', 'do you?'], ['We haven’t checked the box,', 'have we?'], ['She can swim,', 'can’t she?']] },
+        { k: 'pick', t: 'Parts of a playscript', items: [['🤝', 'characters'], ['💬', 'dialogue'], ['📝', 'stage directions'], ['📋', 'scenes']] }
+      ],
+      quiz: [
+        ['It’s cold today, ___?', ['isn’t it', 'is it', 'doesn’t it'], 'Positive → negative tag.'],
+        ['You don’t like podcasts, ___?', ['do you', 'don’t you', 'are you'], 'Negative → positive tag.'],
+        ['They’re your friends, ___?', ['aren’t they', 'are they', 'don’t they'], 'Question tags.'],
+        ['He can’t come, ___?', ['can he', 'can’t he', 'does he'], 'Question tags.'],
+        ['Instructions for actors in a play are ___.', ['stage directions', 'verses', 'chapters'], 'Playscript.'],
+        ['In the play, the children at first are ___.', ['silent, looking at their phones', 'playing football', 'asleep'], 'Book Club.']
+      ] },
+    { u: 4, t: 'Culture: Without words · English in action: Talking about feelings', page: 20, ic: '1f30d',
+      read: { t: 'Languages around the world', p: ['People communicate in many languages, and also without words: with body language, facial expressions, sign language and gestures. Some languages started in one place and are now spoken differently around the world. Students research a language: where it started, how it is different in different countries and how to learn it.', 'Cara is upset because she had an argument with Molly. Her friend asks, ‘Are you OK, Cara? What’s wrong?’ Cara explains and her friend gives advice: ‘Why don’t you talk to her? I’m sure she’ll understand.’ Expressing feelings helps us solve problems.'] },
+      learn: ['Communicating without words: body language, gestures, facial expressions, sign language.', 'Asking: Are you OK? · What’s wrong? · What happened?', 'Answering: I’m upset because … · Advising: Why don’t you …? · I’m sure …'],
+      acts: [
+        { k: 'match', t: 'Question → answer', pairs: [['Are you OK?', 'Not really. I’m upset.'], ['What’s wrong?', 'I had an argument with Molly.'], ['What should I do?', 'Why don’t you talk to her?']] },
+        { k: 'pick', t: 'Ways to communicate without words', items: [['✋', 'gestures'], ['👁️', 'eye contact'], ['🙂', 'facial expressions'], ['🤝', 'a handshake']] }
+      ],
+      quiz: [
+        ['Why is Cara upset?', ['She had an argument with Molly.', 'She lost her phone.', 'She failed a test.'], 'English in action.'],
+        ['A polite question for a sad friend:', ['What’s wrong?', 'Go away.', 'Who cares?'], 'Asking about feelings.'],
+        ['Why ___ you talk to her?', ['don’t', 'aren’t', 'didn’t'], 'Giving advice.'],
+        ['Using hands to communicate = ___.', ['gestures', 'podcasts', 'emails'], 'Culture.'],
+        ['A language for people who can’t hear: ___ language.', ['sign', 'body', 'computer'], 'Culture.'],
+        ['I’m upset ___ we had an argument.', ['because', 'so', 'but'], 'Giving reasons.']
+      ] },
+    { u: 4, t: 'Reading & writing: Is chatting face to face the best way? · An opinion essay', page: 24, ic: '1f4dd',
+      read: { t: 'An opinion essay by Razan Saleh', p: ['Razan asks: is chatting face to face the best way to communicate? She thinks it is, because we can see people’s faces and hear their voices, so it is easier to understand their feelings. On the other hand, text messages and video calls help us talk to people who live far away.', 'An opinion essay has an introduction that asks the question, paragraphs with reasons and examples (Firstly, … Secondly, … On the other hand, …) and a conclusion with your opinion (In my opinion, … / To sum up, …). Students write an essay about why it is important to have friends.'] },
+      learn: ['Structure: introduction → reasons with examples → the other side → conclusion.', 'Linkers: Firstly · Secondly · On the other hand · In my opinion · To sum up.', 'Give reasons with because and examples with for example.'],
+      acts: [
+        { k: 'order', t: 'أُرَتِّبُ أَجْزَاءَ الْمَقَالِ', words: 1, items: [['رَتِّبْ', 'introduction|first reason|second reason|the other side|conclusion', 'introduction first reason second reason the other side conclusion']] },
+        { k: 'match', t: 'Linker → use', pairs: [['Firstly,', 'the first reason'], ['On the other hand,', 'the opposite idea'], ['For example,', 'an example'], ['To sum up,', 'the conclusion']] }
+      ],
+      quiz: [
+        ['Razan thinks chatting face to face is ___.', ['the best way', 'a bad way', 'impossible'], 'The essay.'],
+        ['Video calls help us talk to people who are ___.', ['far away', 'next to us', 'asleep'], 'The essay.'],
+        ['The last paragraph of an essay is the ___.', ['conclusion', 'introduction', 'title'], 'Structure.'],
+        ['We use ___ to give the opposite idea.', ['On the other hand', 'Firstly', 'For example'], 'Linkers.'],
+        ['In my ___, friends are very important.', ['opinion', 'option', 'idea of'], 'Giving an opinion.'],
+        ['An opinion essay gives ___ for your opinion.', ['reasons', 'recipes', 'timetables'], 'Writing.']
+      ] },
+    { u: 4, t: 'Graded readers: The Puzzle Box · Saeed’s Vlog', page: 28, ic: '1f4da',
+      read: { t: 'Two communication stories', p: ['Nawal and Muna work in pairs and get a puzzle box with a four-digit lock. They find clues on each side: a QR code with a photo of the number 7, more digits, and under the box a vlog address. They pause the vlog at 1:23 and the presenter says ‘eight’. The code is 7 1 2 8 and they open the box. ‘We always get on well, don’t we?’', 'Saeed has broken his leg and can’t play football. He feels miserable, so he decides to make a vlog about his team: he asks friends what they do when they’re nervous before a match and films the game. Basil says, ‘You’re very clever, aren’t you?’ Saeed promises to make vlogs until his leg is better — and he always keeps his promises.'] },
+      learn: ['Story 1 uses question tags and as … as: A tablet is as good as a phone, isn’t it?', 'Story 2 uses feelings: miserable, nervous, delighted, disappointed.', 'Message: teamwork and keeping promises.'],
+      acts: [
+        { k: 'match', t: 'Character → fact', pairs: [['Nawal and Muna', 'open a puzzle box'], ['Saeed', 'broke his leg and made a vlog'], ['Basil', 'is the goalkeeper'], ['Issa', 'gives his grandparents a call before a match']] },
+        { k: 'order', t: 'The lock code', words: 1, items: [['رَتِّبْ', '7|1|2|8', '7 1 2 8']] }
+      ],
+      quiz: [
+        ['The puzzle box has a ___-digit lock.', ['four', 'two', 'ten'], 'Graded reader 1.'],
+        ['The girls read the QR code with a ___.', ['tablet', 'book', 'radio'], 'Graded reader 1.'],
+        ['Why can’t Saeed play?', ['He has broken his leg.', 'He is late.', 'He lost his boots.'], 'Graded reader 2.'],
+        ['Saeed feels ___ when his team wins.', ['delighted', 'miserable', 'jealous'], 'Graded reader 2.'],
+        ['What does Saeed make?', ['a vlog', 'a cake', 'a podcast only'], 'Graded reader 2.'],
+        ['Saeed always keeps his ___.', ['promises', 'secrets only', 'boots'], 'Graded reader 2.']
+      ] },
+    /* ============ Unit 5 ============ */
+    { u: 5, t: 'Inventions · الِاخْتِرَاعَاتُ', page: 37, ic: '1f4a1',
+      read: { t: 'Ideas that changed the world', p: ['Some inventions changed the world: the wheel, the steam engine, electricity, the light bulb, the battery, photography, the radio, the aeroplane and the spacecraft. In medicine, the X-ray lets doctors see inside the body, vaccinations protect us from diseases, and antibiotics fight infections.', 'In a museum, Ali tells Eric that the word camera comes from the Arabic word qomrah, which means ‘dark place’, like a darkroom where photos were made. The scientist Ibn al-Haytham studied light and how we see, which helped later inventors.'] },
+      learn: ['Inventions: electricity · light bulb · spacecraft · battery · photography · radio · wheel · steam engine · aeroplane · X-ray · vaccination · antibiotics.', 'camera ← Arabic qomrah (dark place).', 'Talk about inventions: It was invented in … · It changed …'],
+      acts: [
+        { k: 'match', t: 'Invention → use', pairs: [['light bulb', 'gives light'], ['X-ray', 'shows the inside of the body'], ['vaccination', 'protects us from diseases'], ['steam engine', 'moved early trains'], ['battery', 'stores electricity']] },
+        { k: 'pick', t: 'Medical inventions', items: [['💡', 'vaccination'], ['💊', 'antibiotics'], ['👁️', 'X-ray'], ['🔬', 'microscope']] }
+      ],
+      quiz: [
+        ['The word camera comes from the Arabic word ___.', ['qomrah', 'kitab', 'qalam'], 'The dialogue.'],
+        ['___ fight infections.', ['Antibiotics', 'Batteries', 'Radios'], 'Vocabulary.'],
+        ['Doctors use an ___ to see bones.', ['X-ray', 'aeroplane', 'engine'], 'Vocabulary.'],
+        ['A ___ travels into space.', ['spacecraft', 'wheel', 'radio'], 'Vocabulary.'],
+        ['Early trains used a ___ engine.', ['steam', 'light', 'battery'], 'Vocabulary.'],
+        ['Which is the oldest invention?', ['the wheel', 'the radio', 'the spacecraft'], 'History.']
+      ] },
+    { u: 5, t: 'Relative pronouns · ضَمَائِرُ الْوَصْلِ', page: 39, ic: '1f3db-fe0f',
+      read: { t: 'In the museum', p: ['Eric loves the museum: ‘This is the room where you can see lots of old inventions.’ Ali points to an old radio: ‘Marconi is the person who invented the radio. That’s the radio that my great-grandmother told me about.’', 'We use who for people, which or that for things, and where for places. The relative clause gives more information: A pilot is a person who flies a plane. A battery is a thing which stores electricity. A lab is a place where scientists do experiments.'] },
+      learn: ['who → people: the person who invented it.', 'which / that → things: the radio which / that she told me about.', 'where → places: the room where you can see old inventions.'],
+      acts: [
+        { k: 'match', t: 'who, which or where?', fixed: ['who', 'which', 'where'], pairs: [['A doctor is a person ___ helps sick people.', 'who'], ['A hospital is a place ___ doctors work.', 'where'], ['A light bulb is a thing ___ gives light.', 'which'], ['An inventor is someone ___ makes new things.', 'who'], ['A museum is a place ___ you see old things.', 'where']] },
+        { k: 'order', t: 'أُرَتِّبُ الْجُمْلَةَ', items: [['رَتِّبْ', 'Marconi|is|the|person|who|invented|the|radio', 'Marconi is the person who invented the radio']] }
+      ],
+      quiz: [
+        ['Marconi is the person ___ invented the radio.', ['who', 'which', 'where'], 'who for people.'],
+        ['This is the room ___ you can see old inventions.', ['where', 'who', 'which'], 'where for places.'],
+        ['A battery is a thing ___ stores electricity.', ['which', 'who', 'where'], 'which for things.'],
+        ['That’s the camera ___ my grandpa used.', ['that', 'who', 'where'], 'that for things.'],
+        ['A lab is a place ___ scientists work.', ['where', 'who', 'which'], 'where for places.'],
+        ['We use who for ___.', ['people', 'things', 'places'], 'Grammar.']
+      ] },
+    { u: 5, t: 'Book Club: A story about an invention · Health and medicine · Embedded questions', page: 42, ic: '1f9ee',
+      read: { t: 'Plot, characters and setting', p: ['Today’s Book Club text is a story about an invention. The plot is what the story is about, the characters are the people in the story, and the setting is where and when it happens. Inventors, scientists and doctors are important because they make our lives better and help sick people.', 'Health and medicine: feel ill, feel better, get a prescription, take some pills, have an injection, have a temperature, have an X-ray, have an operation, do some research, carry out an experiment, make a discovery, win a prize. Embedded questions are polite: Can you tell us what we should do? Do you know if / whether it’s a new discovery? I wonder if you like Science.'] },
+      learn: ['Story parts: plot · characters · setting.', 'Health: have a temperature → get a prescription → take some pills → feel better.', 'Embedded questions: Can you tell me where the lab is? (not where is the lab) · Do you know if it’s new?'],
+      acts: [
+        { k: 'match', t: 'Direct → polite question', pairs: [['Where is the lab?', 'Can you tell me where the lab is?'], ['Is it a new discovery?', 'Do you know if it’s a new discovery?'], ['What should we do?', 'Can you tell us what we should do?'], ['When does it open?', 'Do you know when it opens?']] },
+        { k: 'order', t: 'أُرَتِّبُ خُطُوَاتِ زِيَارَةِ الطَّبِيبِ', words: 1, items: [['رَتِّبْ', 'feel ill|see the doctor|get a prescription|take some pills|feel better', 'feel ill see the doctor get a prescription take some pills feel better']] }
+      ],
+      quiz: [
+        ['Can you tell me where the station ___?', ['is', 'is it', 'does'], 'Embedded questions: normal word order.'],
+        ['Do you know ___ it’s a new discovery?', ['if', 'what', 'who'], 'if / whether.'],
+        ['The doctor gives you a ___ for medicine.', ['prescription', 'trophy', 'battery'], 'Health.'],
+        ['When your body is hot, you have a ___.', ['temperature', 'promise', 'vlog'], 'Health.'],
+        ['Where and when a story happens is the ___.', ['setting', 'plot', 'character'], 'Book Club.'],
+        ['Scientists ___ experiments.', ['carry out', 'carry on', 'take'], 'Collocations.']
+      ] },
+    { u: 5, t: 'Culture: Great inventors · English in action: Giving opinions', page: 46, ic: '1f30d',
+      read: { t: 'Who was the most important inventor?', p: ['Inventions from many countries and times have changed our lives, from early writing and paper to printing, electricity and modern medicine. Students choose an inventor and research key dates, education, important people in the inventor’s life and the most important invention, then write a description.', 'After a History lesson, Kyle and William discuss: who was the most important inventor? Kyle thinks it was the person who invented electricity, because everything uses it. William disagrees: vaccinations save millions of lives. They use phrases to give and ask for opinions.'] },
+      learn: ['Research an inventor: key dates · education · important people · main invention.', 'Opinions: I think … · In my opinion … · For me, … · What do you think?', 'Agreeing / disagreeing: You’re right. · I’m not sure about that.'],
+      acts: [
+        { k: 'match', t: 'Phrase → use', pairs: [['In my opinion, …', 'giving an opinion'], ['What do you think?', 'asking for an opinion'], ['You’re right.', 'agreeing'], ['I’m not sure about that.', 'disagreeing']] },
+        { k: 'draw', t: 'Draw a timeline of an inventor’s life with four key dates.' }
+      ],
+      quiz: [
+        ['William thinks ___ are the most important.', ['vaccinations', 'radios', 'cameras'], 'English in action.'],
+        ['___ do you think?', ['What', 'Who', 'Where'], 'Asking for opinions.'],
+        ['A polite way to disagree:', ['I’m not sure about that.', 'You’re wrong!', 'Stop!'], 'Disagreeing.'],
+        ['When we research an inventor, we find key ___.', ['dates', 'recipes', 'songs'], 'Culture project.'],
+        ['In my ___, electricity changed everything.', ['opinion', 'option', 'invention'], 'Opinions.'],
+        ['Vaccinations ___ millions of lives.', ['save', 'lose', 'spend'], 'The dialogue.']
+      ] },
+    { u: 5, t: 'Reading & writing: The time capsule · A story about something exciting', page: 50, ic: '1f4e6',
+      read: { t: 'Messages from the past', p: ['A time capsule is a box of objects and messages that people bury or hide for people in the future to open. In the story, students at a school open a time capsule from many years ago. Inside, they find letters, photos and objects from the past, and they learn how life and technology have changed.', 'Writing a story about something exciting that happened to you: set the scene (when, where, who), describe what happened in order using time words (First, Then, Suddenly, Finally), say how you felt with feeling words, and end with what you learned.'] },
+      learn: ['Time capsule: a box of things from the past for the future.', 'Story order: First · Then · After that · Suddenly · Finally.', 'Use feelings: I was nervous / delighted / surprised.'],
+      acts: [
+        { k: 'order', t: 'أُرَتِّبُ أَحْدَاثَ الْقِصَّةِ بِكَلِمَاتِ الزَّمَنِ', words: 1, items: [['رَتِّبْ', 'First|Then|Suddenly|Finally', 'First Then Suddenly Finally']] },
+        { k: 'pick', t: 'Things to put in a time capsule today', items: [['📷', 'a photo'], ['✉️', 'a letter'], ['📱', 'an old phone'], ['📄', 'a newspaper']] }
+      ],
+      quiz: [
+        ['A time capsule is opened ___.', ['in the future', 'the next minute', 'never'], 'Reading.'],
+        ['A story starts by setting the ___.', ['scene', 'table', 'alarm'], 'Writing.'],
+        ['Which word shows something unexpected?', ['Suddenly', 'Firstly', 'Usually'], 'Time words.'],
+        ['The last event begins with ___.', ['Finally', 'First', 'Then'], 'Time words.'],
+        ['In the capsule, the students found ___.', ['letters and photos', 'food', 'animals'], 'The story.'],
+        ['A time capsule shows how life has ___.', ['changed', 'stopped', 'started'], 'The story.']
+      ] },
+    { u: 5, t: 'Graded readers: The Science Fair · Health Research', page: 54, ic: '1f4da',
+      read: { t: 'Two science stories', p: ['At a science fair there are stands about electricity, light bulbs, batteries and robots, and about X-rays, vaccinations and antibiotics. Omar sees the man who wrote his favourite book about aeroplanes, but feels too shy to ask him to sign it. Later Omar helps the man, who asks how he can say thank you — and Omar asks him to sign his book!', 'Azza and Maryam do health research for homework. They visit a health centre where people have vaccinations, and a nurse shows them the room where people have injections. At the hospital a surgeon shows them an X-ray: is it a knee or a finger? ‘It’s an elbow!’ Their research is so good they might win the teacher’s prize.'] },
+      learn: ['Story 1 uses relative pronouns: the man who wrote this book.', 'Story 2 uses places with where: the room where people have injections.', 'Message: be brave and curious.'],
+      acts: [
+        { k: 'match', t: 'Character → fact', pairs: [['Omar', 'wants the writer to sign his book'], ['Hamed', 'is Omar’s friend at the fair'], ['Azza and Maryam', 'do health research'], ['the surgeon', 'shows the girls an X-ray']] },
+        { k: 'match', t: 'Place → what happens there', pairs: [['health centre', 'people have vaccinations'], ['hospital', 'people have operations and X-rays'], ['science fair', 'you find out about inventions']] }
+      ],
+      quiz: [
+        ['Omar’s favourite book is about ___.', ['aeroplanes', 'robots', 'animals'], 'Graded reader 1.'],
+        ['Why doesn’t Omar ask at first?', ['He feels shy.', 'He is angry.', 'He is ill.'], 'Graded reader 1.'],
+        ['In the end the man ___ Omar’s book.', ['signs', 'buys', 'loses'], 'Graded reader 1.'],
+        ['The girls first visit a ___.', ['health centre', 'museum', 'school'], 'Graded reader 2.'],
+        ['The X-ray shows an ___.', ['elbow', 'knee', 'finger'], 'Graded reader 2.'],
+        ['The girls might win the teacher’s ___.', ['prize', 'car', 'phone'], 'Graded reader 2.']
+      ] },
+    /* ============ Unit 6 ============ */
+    { u: 6, t: 'Working hard at school · الِاجْتِهَادُ فِي الدِّرَاسَةِ', page: 63, ic: '1f393',
+      read: { t: 'Study smart', p: ['To do well at school, work hard, concentrate in lessons and revise before a test. When you take a test, stay calm and do your best. If you pass a test, you feel proud; if you fail a test, you can learn from your mistakes and try again.', 'Students who achieve good grades often plan their time, ask questions and give a presentation confidently. Some students hope to study abroad one day. It is normal to feel nervous, but being organised helps.'] },
+      learn: ['Phrases: work hard · achieve good grades · concentrate · revise · take a test · pass a test · fail a test · do your best · feel nervous · stay calm · give a presentation · study abroad.', 'Advice: You should revise every day. · Try to stay calm.', 'Opposites: pass ↔ fail · nervous ↔ calm.'],
+      acts: [
+        { k: 'match', t: 'Verb → phrase', pairs: [['achieve', 'good grades'], ['give', 'a presentation'], ['stay', 'calm'], ['study', 'abroad'], ['do', 'your best']] },
+        { k: 'order', t: 'أُرَتِّبُ خُطُوَاتِ الِاسْتِعْدَادِ لِلِاخْتِبَارِ', words: 1, items: [['رَتِّبْ', 'concentrate in lessons|revise at home|stay calm|take the test|pass the test', 'concentrate in lessons revise at home stay calm take the test pass the test']] }
+      ],
+      quiz: [
+        ['Before a test, you should ___.', ['revise', 'retire', 'forget'], 'Vocabulary.'],
+        ['The opposite of pass a test is ___ a test.', ['fail', 'take', 'do'], 'Opposites.'],
+        ['Try to stay ___ in an exam.', ['calm', 'nervous', 'miserable'], 'Vocabulary.'],
+        ['To study in another country is to study ___.', ['abroad', 'aboard', 'around'], 'Vocabulary.'],
+        ['She ___ a presentation about inventions.', ['gave', 'made up', 'kept'], 'give a presentation.'],
+        ['Always do your ___.', ['best', 'good', 'well'], 'do your best.']
+      ] },
+    { u: 6, t: 'Verb patterns: -ing or infinitive · أَنْمَاطُ الْأَفْعَالِ', page: 65, ic: '1f4d6',
+      read: { t: 'Healthy habits', p: ['Rosie is reading an article about healthy eating habits. ‘I keep reading articles about science! It’s so interesting!’ Manar agrees: ‘I always enjoy working hard in Science lessons. I hope to study Science at university one day.’', 'Some verbs are followed by -ing: enjoy, finish, keep, like, love, hate, don’t mind. When we finish making notes, we create quiz questions. Some verbs are followed by to + infinitive: hope, want, decide, learn, plan, need. I learned to make quizzes at my old school. Some verbs take an object + to: I asked Basma to make the cakes. Do you want me to make the dumplings?'] },
+      learn: ['verb + -ing: enjoy, finish, keep, don’t mind — I enjoy reading.', 'verb + to: hope, want, decide, learn, plan — I hope to study Science.', 'verb + object + to: ask / want / tell someone to … — I asked Basma to make the cakes.'],
+      acts: [
+        { k: 'match', t: '-ing or to?', fixed: ['-ing', 'to'], pairs: [['I enjoy ___ (read).', '-ing'], ['I hope ___ (study) abroad.', 'to'], ['She finished ___ (write).', '-ing'], ['We decided ___ (go) home.', 'to'], ['He keeps ___ (ask) questions.', '-ing']] },
+        { k: 'order', t: 'أُرَتِّبُ الْجُمْلَةَ', items: [['رَتِّبْ', 'I|asked|Basma|to|make|the|cakes', 'I asked Basma to make the cakes']] }
+      ],
+      quiz: [
+        ['I enjoy ___ in Science lessons.', ['working', 'to work', 'work'], 'enjoy + -ing.'],
+        ['I hope ___ Science at university.', ['to study', 'studying', 'study'], 'hope + to.'],
+        ['When we finish ___ notes, we make a quiz.', ['making', 'to make', 'make'], 'finish + -ing.'],
+        ['Do you want me ___ the dumplings?', ['to make', 'making', 'make'], 'want + object + to.'],
+        ['I learned ___ quizzes at my old school.', ['to make', 'making', 'made'], 'learn + to.'],
+        ['Rosie keeps ___ articles about science.', ['reading', 'to read', 'read'], 'keep + -ing.']
+      ] },
+    { u: 6, t: 'Book Club: A comedy story · The end of the school year', page: 68, ic: '1f3c6',
+      read: { t: 'Prizegiving day', p: ['Today’s Book Club text is a comedy story. A comedy is funny, and something funny usually happens at the end. The story is about a school’s end-of-year celebration where things don’t go exactly as planned.', 'The end of the school year: prizegiving, speech, certificate, report card, prize, trophy, achievement. Feelings: grateful (you want to say thank you), enthusiastic (very interested and excited), optimistic (you think good things will happen), relieved (you stop worrying). How does your school celebrate? Do students get certificates, prizes and trophies?'] },
+      learn: ['End of year: prizegiving · speech · certificate · report card · prize · trophy · achievement.', 'Feelings: grateful · enthusiastic · optimistic · relieved · thrilled.', 'Comedy story: funny, with a funny ending.'],
+      acts: [
+        { k: 'match', t: 'Word → meaning', pairs: [['trophy', 'a cup you win'], ['certificate', 'a paper that shows your achievement'], ['report card', 'shows your grades for the year'], ['speech', 'a formal talk to an audience'], ['prizegiving', 'a ceremony where students get prizes']] },
+        { k: 'match', t: 'Situation → feeling', pairs: [['The test is over and you passed.', 'relieved'], ['Your teacher helped you a lot.', 'grateful'], ['You think next year will be great.', 'optimistic'], ['You can’t wait to start the project.', 'enthusiastic']] }
+      ],
+      quiz: [
+        ['A cup you win in a competition is a ___.', ['trophy', 'speech', 'report card'], 'Vocabulary.'],
+        ['Your grades for the year are on your ___.', ['report card', 'trophy', 'certificate only'], 'Vocabulary.'],
+        ['You stop worrying: you feel ___.', ['relieved', 'jealous', 'confused'], 'Feelings.'],
+        ['You want to say thank you: you feel ___.', ['grateful', 'miserable', 'nervous'], 'Feelings.'],
+        ['A comedy story is ___.', ['funny', 'frightening', 'sad'], 'Book Club.'],
+        ['The headteacher gives a ___ at prizegiving.', ['speech', 'trophy', 'pill'], 'Vocabulary.']
+      ] },
+    { u: 6, t: 'Culture: Learning around the world · English in action: Saying thank you', page: 72, ic: '1f30d',
+      read: { t: 'Different ways to learn', p: ['Students learn in different ways around the world: learning through nature outdoors, learning by doing projects, learning with technology, and learning by teaching others. Students research a learning technique: where it is used, how it works, and the benefits for students and teachers.', 'The girls give Mrs Brown a thank you card before a special event. ‘Thanks a lot for my thank you card, girls!’ ‘You’re welcome, Mrs Brown!’ We say thank you with Thanks a lot · Thanks so much · Thanks a million · I’m really grateful · Many thanks, and respond with It’s a pleasure · Don’t mention it · You’re welcome · No problem · No worries.'] },
+      learn: ['Learning techniques: outdoor learning · projects · technology · peer teaching.', 'Saying thank you: Thanks a lot / so much / a million · I’m really grateful · Many thanks.', 'Responding: It’s a pleasure · Don’t mention it · You’re welcome · No problem.'],
+      acts: [
+        { k: 'match', t: 'Thanks or response?', fixed: ['saying thanks', 'responding'], pairs: [['Thanks a million!', 'saying thanks'], ['It’s a pleasure.', 'responding'], ['I’m really grateful.', 'saying thanks'], ['Don’t mention it.', 'responding'], ['No worries.', 'responding']] },
+        { k: 'pick', t: 'Ways to learn', items: [['🌍', 'learning through nature'], ['💻', 'learning with technology'], ['🤝', 'teaching each other'], ['🧩', 'projects and puzzles']] }
+      ],
+      quiz: [
+        ['Who gets a thank you card?', ['Mrs Brown', 'Cara', 'Saeed'], 'English in action.'],
+        ['A reply to “Thank you so much!”:', ['You’re welcome.', 'Thanks a lot.', 'Sorry.'], 'Responding.'],
+        ['I’m really ___ for your help.', ['grateful', 'jealous', 'curious'], 'Saying thank you.'],
+        ['Thanks a ___!', ['million', 'hundred', 'pleasure'], 'Expressions.'],
+        ['Learning outside among plants is learning through ___.', ['nature', 'technology', 'tests'], 'Culture.'],
+        ['Don’t ___ it.', ['mention', 'say', 'thank'], 'Responding.']
+      ] },
+    { u: 6, t: 'Reading & writing: Prizegiving · A letter about my favourite memory', page: 76, ic: '2709-fe0f',
+      read: { t: 'The end-of-year event', p: ['The school prizegiving begins with a speech, and then students receive certificates, prizes and trophies for their achievements. Parents and teachers clap and everyone feels proud. Students also thank their teachers for a great year.', 'Writing a letter about your favourite memory of the school year: start with Dear …, say why you are writing, describe the memory (what happened, who was there, how you felt), thank the reader, and finish with Best wishes, / Yours, and your name.'] },
+      learn: ['Letter: Dear … → why you are writing → your memory → thanks → Best wishes, + name.', 'Describe feelings: I was thrilled / proud / grateful.', 'Use past simple to tell what happened.'],
+      acts: [
+        { k: 'order', t: 'أُرَتِّبُ أَجْزَاءَ الرِّسَالَةِ', words: 1, items: [['رَتِّبْ', 'Dear Mrs Ruba,|I am writing to tell you about my favourite memory.|It was the science trip in March.|Thank you for a wonderful year.|Best wishes, Halima', 'Dear Mrs Ruba, I am writing to tell you about my favourite memory. It was the science trip in March. Thank you for a wonderful year. Best wishes, Halima']] },
+        { k: 'draw', t: 'Draw your favourite memory of this school year and write two sentences about it.' }
+      ],
+      quiz: [
+        ['A letter starts with ___.', ['Dear …', 'Best wishes', 'The end'], 'Letter writing.'],
+        ['A friendly letter can end with ___.', ['Best wishes,', 'Dear,', 'Hello,'], 'Letter writing.'],
+        ['To tell what happened, we use the ___.', ['past simple', 'future', 'imperative'], 'Grammar.'],
+        ['At prizegiving, students receive ___.', ['certificates and prizes', 'pills', 'tickets'], 'Reading.'],
+        ['The reason for writing comes ___.', ['at the start', 'at the end only', 'in the address'], 'Structure.'],
+        ['I was ___ when I won the trophy.', ['thrilled', 'miserable', 'confused'], 'Feelings.']
+      ] },
+    { u: 6, t: 'Graded readers: Open Day · Thank You, Mrs Ruba!', page: 80, ic: '1f4da',
+      read: { t: 'Two school stories', p: ['At Elliot’s school Open Day, he shows a family around. Their young boy Alfie watches experiments in the science lab and takes notes on his tablet. During the headteacher’s speech, the microphone and laptop stop working. ‘Don’t worry! Alfie can fix them,’ Elliot says. Alfie fixes them and the headteacher thanks him.', 'Mrs Ruba is a great teacher, and Zainab and Halima want to thank her. They love baking, so they make sweet treats: Zainab makes sweet dumplings and Halima asked Basma to make the cakes. In the classroom they say, ‘Thank you for being the best teacher ever!’ Mrs Ruba is thrilled: ‘It’s a pleasure, girls!’'] },
+      learn: ['Story 1 uses would like + to: Would you like me to show you?', 'Story 2 uses want / ask + object + to: I asked Basma to make the cakes.', 'Message: help others and thank your teachers.'],
+      acts: [
+        { k: 'match', t: 'Character → fact', pairs: [['Elliot', 'shows a family around the school'], ['Alfie', 'fixes the microphone and laptop'], ['Zainab and Halima', 'bake treats for their teacher'], ['Mrs Ruba', 'is thrilled with the surprise']] },
+        { k: 'order', t: 'أُرَتِّبُ أَحْدَاثَ الْقِصَّةِ الثَّانِيَةِ', words: 1, items: [['رَتِّبْ', 'they decide to thank Mrs Ruba|they bake sweet treats|they take them to class|they say thank you|Mrs Ruba is thrilled', 'they decide to thank Mrs Ruba they bake sweet treats they take them to class they say thank you Mrs Ruba is thrilled']] }
+      ],
+      quiz: [
+        ['Open Day is for ___.', ['new students and their families', 'teachers only', 'tourists'], 'Graded reader 1.'],
+        ['What stops working during the speech?', ['the microphone and laptop', 'the lights', 'the clock'], 'Graded reader 1.'],
+        ['Alfie is very good with ___.', ['technology', 'cooking', 'football'], 'Graded reader 1.'],
+        ['The girls love ___.', ['baking', 'swimming', 'drawing'], 'Graded reader 2.'],
+        ['Who made the cakes?', ['Basma', 'Zainab', 'Mrs Ruba'], 'Graded reader 2.'],
+        ['Mrs Ruba says, “It’s a ___, girls!”', ['pleasure', 'problem', 'prize'], 'Graded reader 2.']
+      ] },
+    { u: 6, t: 'WOW! Learning Club 2: Prizegiving talk · Science: Chronology', page: 88, ic: '23f0',
+      read: { t: 'Putting events in order', p: ['At a prizegiving, Dana and Anood chat: ‘This is a great prizegiving, isn’t it?’ ‘Yes, it is! I loved the presentation about studying abroad.’ They use question tags and give opinions about the speeches.', 'Think like a scientist: how can we talk about chronology? Chronological order means putting events in the order they happened, from earliest to latest. A timeline shows dates from left to right. Students read about a famous young cellist, born in 1999, and complete a timeline of his life: when he started playing, his first prizes, and later concerts. Inventions can also be put on a timeline.'] },
+      learn: ['Chronological order = the order events happened.', 'A timeline: dates from earliest to latest.', 'Time phrases: In 1999 … · Two years later … · After that … · Finally …'],
+      acts: [
+        { k: 'order', t: 'أُرَتِّبُ الِاخْتِرَاعَاتِ زَمَنِيًّا', words: 1, items: [['رَتِّبْ', 'the wheel|the steam engine|the light bulb|the aeroplane|the spacecraft', 'the wheel the steam engine the light bulb the aeroplane the spacecraft']] },
+        { k: 'draw', t: 'Make a timeline of your own life with five important dates.' }
+      ],
+      quiz: [
+        ['Chronological order means ___.', ['the order things happened', 'alphabetical order', 'size order'], 'Think like a scientist.'],
+        ['A timeline shows events from ___.', ['earliest to latest', 'latest to earliest only', 'big to small'], 'Timelines.'],
+        ['This is a great prizegiving, ___?', ['isn’t it', 'is it', 'doesn’t it'], 'Question tags.'],
+        ['Which came first?', ['the wheel', 'the aeroplane', 'the spacecraft'], 'Chronology.'],
+        ['Two years ___, he won a prize.', ['later', 'before', 'ago'], 'Time phrases.'],
+        ['Anood loved the presentation about ___.', ['studying abroad', 'football', 'cooking'], 'The dialogue.']
       ] }
   ];
 
@@ -343,6 +649,6 @@
   window.GradeData = window.GradeData || {};
   window.GradeData['g08/english'] = {
     grade: 8, subject: 'english', name: 'اللُّغَةُ الْإِنْجِلِيزِيَّةُ', units: U, lessons: L,
-    source: 'Class Book Team Together Oman 8A with Activity Book — Ministry of Education, Sultanate of Oman'
+    source: 'Class Books Team Together Oman 8A and 8B with Activity Book — Ministry of Education, Sultanate of Oman'
   };
 })();

@@ -1407,13 +1407,13 @@
      "status": "built",
      "sources": [
       "صف 8/4/ict-g08-cls8-cb-8a.pdf",
-      "صف 8/4/ict-g08-team-together-oman-8a-activity-book.pdf"
+      "صف 8/4/ict-g08-team-together-oman-8a-activity-book.pdf",
+      "oman-school.com: Class Book Oman 8B (الفصل الثاني)"
      ],
      "existing": [
       {
-       "ref": "age-based stages",
-       "note": "يُربط درسًا درسًا بعد المراجعة",
-       "review": "pending"
+       "ref": "src/grades/g08-english.js",
+       "note": "6 وحدات، 39 درسًا (8A: 20، 8B: 19)"
       }
      ],
      "app": "src/grades/g08-english.js"
