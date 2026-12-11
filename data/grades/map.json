@@ -2087,6 +2087,20 @@
        "note": ""
       }
      ]
+    },
+    {
+     "id": "math_basic",
+     "name": "الرياضيات الأساسية",
+     "status": "built",
+     "sources": [
+      "كتاب الطالب الرياضيات الأساسية ص12 ف1+ف2"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g12-math_basic.js",
+       "note": ""
+      }
+     ]
     }
    ]
   }
