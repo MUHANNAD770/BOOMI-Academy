@@ -1346,13 +1346,19 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "built",
+     "status": "done",
      "sources": [
-      "صف 7/1/ict-g07-it-g7p2-classical.pdf"
+      "صف 7/1/ict-g07-it-g7p2-classical.pdf",
+      "oman-school.com: كتاب تقنية المعلومات للصف السابع الفصل الأول"
      ],
-     "existing": [],
+     "existing": [
+      {
+       "ref": "src/grades/g07-ict.js",
+       "note": "5 وحدات، 25 درسًا (ف1: 12، ف2: 13)"
+      }
+     ],
      "app": "src/grades/g07-ict.js",
-     "note": "ملف الجزء الأول (ict-g07-cls7-it-p1.pdf) صفحة واحدة فارغة؛ بُني الفصل الثاني فقط."
+     "note": "ملف الجزء الأول المحلي فارغ؛ الفصل الأول من عمان سكول"
     }
    ]
   },
