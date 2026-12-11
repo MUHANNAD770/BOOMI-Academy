@@ -1886,10 +1886,18 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": [],
-     "note": "ملف الكتاب في مجلد المناهج صفحة واحدة فارغة: صف 11/1/ict-g11-cls11-it-p1.pdf"
+     "status": "built",
+     "sources": [
+      "oman-school-ict/g11a.pdf",
+      "oman-school-ict/g11b.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g11-ict.js",
+       "note": "6 وحدات · 37 درسًا (ف1: 20، ف2: 17)"
+      }
+     ],
+     "note": "ملف الوزارة المحلي فارغ؛ المصدر كتابا عمان سكول"
     }
    ]
   },
