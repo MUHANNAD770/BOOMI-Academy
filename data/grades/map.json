@@ -1084,9 +1084,17 @@
     {
      "id": "ict",
      "name": "تقنية المعلومات",
-     "status": "empty",
-     "sources": [],
-     "existing": [],
+     "status": "built",
+     "sources": [
+      "oman-school-ict/g05a.pdf",
+      "oman-school-ict/g05b.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g05-ict.js",
+       "note": "5 وحدات · 25 درسًا (ف1: 14، ف2: 11)"
+      }
+     ],
      "note": "ملف الكتاب في مجلد المناهج صفحة واحدة فارغة: صف 5/1/ict-g05-cls5-it-p1.pdf"
     }
    ]
