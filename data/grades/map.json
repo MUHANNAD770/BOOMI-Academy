@@ -1050,7 +1050,10 @@
       "صف 5/1/ict-g05-maharat-g5-classical.pdf"
      ],
      "existing": [
-      "src/grades/g05-life_skills.js"
+      {
+       "ref": "src/grades/g05-life_skills.js",
+       "note": "notes: tools/grades/g05/life_skills/notes.md"
+      }
      ]
     },
     {
@@ -1167,9 +1170,16 @@
     {
      "id": "life_skills",
      "name": "المهارات الحياتية",
-     "status": "empty",
-     "sources": [],
-     "existing": []
+     "status": "built",
+     "sources": [
+      "صف 6/3/ict-g06-maharat-g6-classical.pdf"
+     ],
+     "existing": [
+      {
+       "ref": "src/grades/g06-life_skills.js",
+       "note": "notes: tools/grades/g06/life_skills/notes.md"
+      }
+     ]
     },
     {
      "id": "ict",
