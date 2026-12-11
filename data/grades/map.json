@@ -542,6 +542,13 @@
        "notes": "tools/grades/g03/islamic/notes-s1-f2.md"
       },
       {
+       "file": "ict-g03-cls3-s2-p1-islamic.pdf",
+       "type": "ديني حياتي ٣ – الفصل الثاني، الجزء الأول (الوحدتان ٥–٦ في التطبيق)",
+       "grades": "3",
+       "notes": "tools/grades/g03/islamic/notes-s2-f1.md",
+       "origin": "oman-school.com (Google Drive) — لا رابط تنزيل له في مكتبة الوزارة"
+      },
+      {
        "file": "ict-g03-cls3-s2-p2-islamic.pdf",
        "type": "ديني حياتي ٣ – الفصل الثاني، الجزء الثاني (الوحدتان ٧–٨ في التطبيق)",
        "grades": "3",
@@ -549,8 +556,7 @@
       }
      ],
      "existing": [],
-     "app": "src/grades/g03-islamic.js",
-     "missing": "ديني حياتي ٣ – الفصل الثاني، الجزء الأول غير موجود في مجلد المناهج؛ الوحدتان ٥–٦ والمعرّفات g03-is-25…36 محجوزة له"
+     "app": "src/grades/g03-islamic.js"
     },
     {
      "id": "arabic",
