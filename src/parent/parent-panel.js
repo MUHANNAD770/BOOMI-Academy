@@ -418,7 +418,9 @@
   };
   setTimeout(() => { try { pinMigrate(); } catch (_) {} }, 0);
   window.__pinSet = async () => {
-    const a = normPin(document.getElementById('pp').value), b = normPin(document.getElementById('pp2').value), msg = document.getElementById('pp-msg');
+    const e1 = document.getElementById('pp'), e2 = document.getElementById('pp2');
+    if (!e1 || !e2) return; /* الحقول ليست ظاهرة: لا نغيّر الرقم السري أبدًا */
+    const a = normPin(e1.value), b = normPin(e2.value), msg = document.getElementById('pp-msg');
     const say = t => { if (msg) msg.textContent = t; };
     if (!a && !b) { if (!DB.pinH) return say('اكتب رقمًا سريًا أولًا.'); delete DB.pinH; delete DB.pinS; save(); return say('أُلغي الرقم السري. اللوحة الآن مفتوحة لأي شخص.'); }
     if (a.length < 4) return say('الرقم السري ٤ أرقام على الأقل.');

@@ -653,3 +653,15 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 @keyframes qxw-show{to{opacity:1}}
 .qr-mine-ph:not(.qr-mine) .qr-chips{min-height:52px;border-radius:14px;background:linear-gradient(90deg,rgba(128,128,200,.08),rgba(128,128,200,.18),rgba(128,128,200,.08));background-size:200% 100%;animation:qr-ph 1.2s linear infinite}
 @keyframes qr-ph{to{background-position:-200% 0}}
+/* وضوح أكبر: رأس اختبارات العربية الأخضر أغمق قليلًا (كان النص الأبيض باهتًا عليه)،
+   وأسماء مستويات القصص بلون أغمق في الوضع الفاتح وأفتح في الداكن */
+.acad-hd.ar{background:linear-gradient(150deg,#3fb35e,#1f7f3d)}
+.acad-hd.en{background:linear-gradient(150deg,#3d8fe0,#1f5fc0)}
+.acad-hd b,.acad-hd small{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.sb-r1{--rt:#1d7a35}.sb-r2{--rt:#1f5fb8}.sb-r3{--rt:#5b2fb8}.sb-r4{--rt:#a85400}.sb-r5{--rt:#b3245a}
+.sb-rt b{color:var(--rt,var(--rn))!important}
+:root[data-theme=dark] .sb-r1{--rt:#8fe0a2}:root[data-theme=dark] .sb-r2{--rt:#9cc7ff}:root[data-theme=dark] .sb-r3{--rt:#cbb4ff}:root[data-theme=dark] .sb-r4{--rt:#ffc382}:root[data-theme=dark] .sb-r5{--rt:#ffa3c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sb-r1{--rt:#8fe0a2}:root:not([data-theme=light]) .sb-r2{--rt:#9cc7ff}:root:not([data-theme=light]) .sb-r3{--rt:#cbb4ff}:root:not([data-theme=light]) .sb-r4{--rt:#ffc382}:root:not([data-theme=light]) .sb-r5{--rt:#ffa3c2}}
+.acad-hd.ar{background:linear-gradient(150deg,#2a9a4c,#146a30)}.acad-hd.en{background:linear-gradient(150deg,#2f7fd6,#1a54b0)}
+.acad-hd::after{opacity:.45}
+.sb-banner h2{text-shadow:0 2px 0 rgba(90,50,10,.55),0 0 6px rgba(70,35,5,.45)}
