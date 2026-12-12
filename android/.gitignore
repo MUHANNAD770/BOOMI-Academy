@@ -1,0 +1,5 @@
+gen/
+obj/
+bin/
+*.keystore
+*.pass
