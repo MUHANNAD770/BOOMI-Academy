@@ -260,7 +260,7 @@
       return b;
     } catch (_) { return null; } finally { clearTimeout(k); }
   }
-  /* الحرف المفرد بحركته (بَ، بِ، بُ … من أ إلى ي): تسجيل ثابت مختار لكل مقطع (audio/syl، tools/clips/syl-pick.py)
+  /* الحرف المفرد بحركته (بَ، بِ، بُ … من أ إلى ي): تسجيل بشري ثابت لكل مقطع (audio/syl، tools/syl-cut.py)
      لأن المحرك العصبي يُسقط الحركة أو يغيّرها حين يقرأ الحرف وحده */
   const NOSYL = new Set(), SYL_L = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي', SYL_V = { 'َ': 'a', 'ِ': 'i', 'ُ': 'u' };
   const sylFile = t => {
@@ -328,7 +328,7 @@
   }
   function speakItems(items, onEnd, job) {
     /* الحرف بحركته يُشغَّل من تسجيله الثابت حتى مع صوت الجهاز */
-    if (useGemini() || (navigator.onLine !== false && items.length === 1 && items[0][1] !== 'en' && sylFile(items[0][0]))) return runGemini(items, onEnd, job);
+    if (useGemini() || (items.length === 1 && items[0][1] !== 'en' && sylFile(items[0][0]))) return runGemini(items, onEnd, job);
     return run(items.flatMap(([t, l]) => splitParts(t, l)), onEnd, job);
   }
 
