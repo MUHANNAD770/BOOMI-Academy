@@ -8,7 +8,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "node -e \"console.log('Static build ok')\"",
-    "test": "node tools/tests/suite.js && node tools/offline/gen-sw-list.js --check && python3 tools/bank/add_ar_batches.py --check && python3 tools/bank/add_en_batches.py --check && python3 tools/grammar/build.py --check"
+    "test": "node tools/tests/suite.js && node tools/grades/build-index.js --check && node tools/offline/gen-sw-list.js --check && python3 tools/bank/add_ar_batches.py --check && python3 tools/bank/add_en_batches.py --check && python3 tools/grammar/build.py --check"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
