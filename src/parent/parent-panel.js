@@ -6,8 +6,12 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const tmTxt = t => {
     t = +t || 0;
-    const h = Math.floor(t / 3600), m = Math.round((t % 3600) / 60);
-    return h ? `${D(h)}:${String(m).padStart(2, '0').replace(/\d/g, d => AD[d])} س` : `${D(m)} د`;
+    let h = Math.floor(t / 3600), m = Math.round((t % 3600) / 60);
+    if (m === 60) { h++; m = 0; }
+    /* بالكلمات مع مطابقة العدد: ساعة واحدة، ساعتان، ٣ ساعات، ١١ ساعة */
+    const w = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : `${D(n)} ${n <= 10 ? few : many}`;
+    const hs = h ? w(h, 'ساعة واحدة', 'ساعتان', 'ساعات', 'ساعة') : '', ms = m ? w(m, 'دقيقة واحدة', 'دقيقتان', 'دقائق', 'دقيقة') : '';
+    return hs && ms ? `${hs} و${ms}` : hs || ms || 'أقل من دقيقة';
   };
 
   /* مؤقّت وقت التعلّم النشط */
@@ -313,7 +317,7 @@
           <li><span>🎯</span>دقة الإجابات<b>${SP.accuracy == null ? '—' : D(SP.accuracy) + '٪'}</b></li>
           ${byTxt}
           ${SP.stageName ? `<li><span>📍</span>المرحلة الحالية<b>${esc(SP.stageName)}</b></li>` : ''}
-          <li><span>⏱️</span>وَقْتُ التَّعَلُّمِ<b dir=ltr>${tmTxt(P0.tm)}</b></li>
+          <li><span>⏱️</span>وَقْتُ التَّعَلُّمِ<b>${tmTxt(P0.tm)}</b></li>
         </ul>
       </div>
       <nav class=pp-tabs role=tablist aria-label="أقسام لوحة ولي الأمر">${TABS.map(t => `<button type=button role=tab data-t=${t[0]} class="${t[0] === tab ? 'on' : ''}" aria-selected=${t[0] === tab} onclick="ppTab('${t[0]}')"><span>${t[1]}</span><b>${t[2]}</b></button>`).join('')}</nav>
