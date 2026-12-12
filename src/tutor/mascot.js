@@ -290,29 +290,35 @@ try { MC.view(); } catch (_) {}
     const x = n.firstElementChild;
     if (!x) return;
     c ? c.replaceWith(x) : d.appendChild(x);
-    /* الرئيسية فقط: الشريط العلوي الأزرق الذي يصغر تدريجيًا عند التمرير */
+    /* الرئيسية فقط: الشريط العلوي الأزرق. عند التمرير يظهر شريط مصغّر ثابت أعلى الشاشة،
+       والشريط الكامل يبقى في مكانه ولا يتغيّر حجمه، فلا يتحرك المحتوى ولا يتكرر الطيّ والفتح */
     const hd = window.V === 'home';
     d.classList.toggle('hd', hd);
-    if (!hd) { d.classList.remove('cmp'); d.style.marginBottom = ''; }
-    else shrink();
+    mini(hd, x);
   }
 
-  /* عند التمرير يصغر الشريط (يختفي صف الإحصائيات)، ونعوّض فرق الارتفاع بهامش سفلي حتى لا يقفز المحتوى */
-  let full = 0, tk = false;
-  function shrink() {
-    const d = document.querySelector('#app>.owl-dock.hd');
-    if (!d) return;
-    const y = window.scrollY || 0, on = d.classList.contains('cmp');
-    if (!on && y > 90) {
-      full = d.offsetHeight;
-      d.classList.add('cmp');
-      d.style.marginBottom = Math.max(0, full - d.offsetHeight) + 16 + 'px';
-    } else if (on && y < 30) {
-      d.classList.remove('cmp');
-      d.style.marginBottom = '';
+  let io = null, bar = null;
+  function mini(on, card) {
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'hd-mini';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
     }
+    if (io) { io.disconnect(); io = null; }
+    bar.classList.remove('on');
+    if (!on || !card || !('IntersectionObserver' in window)) return;
+    const pg = card.querySelector('.om-pg b'), f = card.querySelector('.om-av'), n = card.querySelector('.om-n'), lv = card.querySelector('.om-lv>span'), w = card.querySelector('.om-pg .om-bar>i');
+    bar.innerHTML = `<button tabindex=-1 onclick="sec('ach')"><span class=om-av>${f ? f.textContent : ''}</span>
+      <span class=hm-t><b>${n ? n.innerHTML : ''}</b><small>${lv ? lv.textContent : ''}</small></span>
+      <span class=hm-p><i class=om-bar><i style="width:${w ? w.style.width : '4%'}"></i></i><b>${pg ? pg.textContent : ''}</b></span>
+      <img src="img/3d/1f989.webp" alt="" width=36 height=36></button>`;
+    io = new IntersectionObserver(es => {
+      const e = es[es.length - 1];
+      bar.classList.toggle('on', window.V === 'home' && !e.isIntersecting && e.boundingClientRect.top < 0);
+    });
+    io.observe(document.querySelector('#app>.owl-dock'));
   }
-  addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { tk = false; shrink(); }); }, { passive: true });
 
   const ov = MC.view;
   MC.view = function () { const r = ov.apply(this, arguments); try { paint(); } catch (_) {} return r; };
