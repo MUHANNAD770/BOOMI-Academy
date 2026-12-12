@@ -383,3 +383,6 @@ html.gs #mc .wl,html.gs #mc .wr{animation:none!important}
 @media(prefers-reduced-motion:reduce){#hd-mini{transition:none}}
 /* مسافة واضحة بين أعلى الشاشة وشريط الطالب في كل الصفحات */
 #app>.owl-dock{margin-top:8px}
+/* الشاشة الكاملة (viewport-fit=cover): في Chrome الحديث على أندرويد تمتد الصفحة تحت شريط الحالة،
+   فنضيف ارتفاع شريط الحالة إلى أعلى الصفحة حتى لا يُقص زر الرجوع ولا شريط الطالب */
+@media(max-width:760px){main#app{padding-top:calc(12px + env(safe-area-inset-top,0px))}}
