@@ -220,12 +220,14 @@
       }).join('');
     };
     /* تُرسم بطاقات المراحل مرة واحدة فقط بشكلها النهائي: تبقى مخفية (.qx-wait) حتى تصل البيانات، فلا تصغر البطاقة ثم تكبر أمام الطالب */
-    const show = () => { const h3 = document.getElementById(`acad-stages-${sub}`); if (h3) h3.classList.remove('qx-wait'); };
+    const show = () => { const h3 = document.getElementById(`acad-stages-${sub}`); if (h3 && h3.classList) h3.classList.remove('qx-wait'); };
     if (DATA[sub]) { renderWithData(DATA[sub]); show(); return Promise.resolve(); }
     let drawn = false;
-    const t = setTimeout(() => { if (!drawn) { renderWithData(null); show(); } }, 2500); /* شبكة بطيئة جدًا: نعرض ما عندنا بدل صفحة فارغة */
-    return load(sub).then(d => { drawn = true; clearTimeout(t); renderWithData(d); show(); })
-      .catch(() => { clearTimeout(t); renderWithData(null); show(); });
+    const fb = () => { if (!drawn) { renderWithData(null); show(); } }; /* شبكة بطيئة جدًا: نعرض ما عندنا بدل صفحة فارغة */
+    const t = typeof setTimeout === 'function' ? setTimeout(fb, 2500) : (fb(), 0);
+    const stop = () => { drawn = true; if (t && typeof clearTimeout === 'function') clearTimeout(t); };
+    return load(sub).then(d => { stop(); renderWithData(d); show(); })
+      .catch(() => { stop(); renderWithData(null); show(); });
   };
   /* تحميل بيانات الأكاديميتين في الخلفية بعد فتح الموقع، فتكون جاهزة عند فتح الأكاديمية */
   window.bankPreload = () => Promise.all(['ar', 'en'].map(s => load(s).catch(() => {})));
