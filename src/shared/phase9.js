@@ -43,6 +43,8 @@
   window.studentGenderText = feminine;
 
   const VC = new Map();
+  /* نص عولج سابقًا ولم يتغيّر لا يُعالَج مرة ثانية (الشاشة تُعالَج عند العرض وعند مراقبة التغييرات) */
+  const SEEN = new WeakMap();
   const vocalize = root => {
     if (!window.Tashkeel || !root) return;
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -56,8 +58,10 @@
     while ((n = walk.nextNode())) nodes.push(n);
     const sel = window.getSelection && getSelection();
     const busy = sel && !sel.isCollapsed && sel.rangeCount ? sel.getRangeAt(0) : null;
+    const g = isGirl() ? 'f' : 'm';
     nodes.forEach(x => {
       const v = x.nodeValue;
+      if (SEEN.get(x) === g + v) return;
       if (!/[\u0621-\u064A]/.test(v)) return;
       if (busy && busy.intersectsNode(x)) return;
       const nx = x.nextSibling;
@@ -82,6 +86,7 @@
         VC.set(pf + t, t);
       }
       if (t !== v) x.nodeValue = t;
+      SEEN.set(x, g + x.nodeValue);
     });
   };
   new MutationObserver(rows => rows.forEach(row => row.addedNodes.forEach(node => {

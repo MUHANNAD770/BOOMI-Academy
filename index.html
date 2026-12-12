@@ -16,6 +16,7 @@ function go(){if(on())return;try{var r=d.requestFullscreen?d.requestFullscreen({
 addEventListener('pointerup',go,{passive:true});addEventListener('touchend',go,{passive:true});addEventListener('keydown',go)})();
 </script>
 <link rel="preload" as="image" href="img/icon-512.png">
+<script>/* وضع خفيف للأجهزة القديمة: ذاكرة ٣ غيغابايت أو أقل، أو ٤ أنوية أو أقل، أو توفير البيانات */try{var nv=navigator,lt=(nv.deviceMemory&&nv.deviceMemory<=3)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)||(nv.connection&&nv.connection.saveData);if(lt||localStorage.getItem('ui-lite')==='1')document.documentElement.classList.add('lite')}catch(e){}</script>
 <script>try{var t=localStorage.getItem('ui-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>حروفي – البومة التعليمية الذكية لتعلّم العربية والإنجليزية</title>
 <meta name="description" content="منصة حروفي التعليمية الذكية مع المعلم بومي لتعلّم اللغة العربية واللغة الإنجليزية للأطفال من التأسيس إلى الإتقان.">
@@ -26,7 +27,7 @@ addEventListener('pointerup',go,{passive:true});addEventListener('touchend',go,{
 <link rel="stylesheet" href="src/styles/base.css?v=203" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="src/styles/features.css?v=202" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="src/styles/components.css?v=206" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="src/styles/quest.css?v=31" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="src/styles/quest.css?v=33" media="print" onload="this.media='all'">
 <link rel="icon" href="img/fav.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 </head>
@@ -91,7 +92,7 @@ addEventListener('pointerup',go,{passive:true});addEventListener('touchend',go,{
 (function(){var t0=Date.now(),done=false;function hide(){if(done)return;done=true;var s=document.getElementById('splash');if(!s)return;s.classList.add('out');setTimeout(function(){s.remove()},600)}
 function ready(){return !document.querySelector('link[rel=stylesheet][media=print]')}
 function tryHide(){if(ready()||Date.now()-t0>9000)hide();else setTimeout(tryHide,100)}
-addEventListener('load',function(){setTimeout(tryHide,Math.max(0,1800-(Date.now()-t0)))});setTimeout(tryHide,5000)})();
+addEventListener('load',function(){setTimeout(tryHide,Math.max(0,500-(Date.now()-t0)))});setTimeout(tryHide,4000)})();
 </script>
 <main id="app"></main>
 
@@ -104,7 +105,7 @@ addEventListener('load',function(){setTimeout(tryHide,Math.max(0,1800-(Date.now(
 <script src="src/voice/tashkeel.js?v=2"></script>
 <script src="src/voice/pron.js?v=1"></script>
 <script src="src/shared/voice.js?v=309"></script>
-<script src="src/shared/grader.js?v=201"></script>
+<script src="src/shared/grader.js?v=202"></script>
 <script src="src/shared/mic.js?v=201"></script>
 <script src="src/core/curriculum-core.js?v=202"></script>
 <script src="src/core/badges.js?v=203"></script>
@@ -125,7 +126,7 @@ addEventListener('load',function(){setTimeout(tryHide,Math.max(0,1800-(Date.now(
 <script src="src/tutor/mind-hub.js?v=200"></script>
 <script src="src/shared/emoji3d.js?v=201"></script>
 <script src="src/shared/lfocus.js?v=201"></script>
-<script src="src/shared/phase9.js?v=202"></script>
+<script src="src/shared/phase9.js?v=203"></script>
 <script src="src/shared/pull-refresh.js?v=200"></script>
 <script src="src/shared/sync.js?v=204"></script>
 <script src="src/shared/quest.js?v=5"></script>
@@ -135,10 +136,10 @@ addEventListener('load',function(){setTimeout(tryHide,Math.max(0,1800-(Date.now(
 <script src="src/core/nav.js?v=218"></script>
 <script src="src/core/router.js?v=213"></script>
 <script src="lib/gsap.min.js?v=200"></script>
-<script src="src/shared/anim.js?v=201"></script>
+<script src="src/shared/anim.js?v=202"></script>
 <script src="src/activities/video-lessons.js?v=4"></script>
 <script src="src/academies/arabic/grammar.js?v=2"></script>
-<script src="src/academies/arabic/letters.js?v=3"></script>
+<script src="src/academies/arabic/letters.js?v=4"></script>
 <script src="src/academies/english/en-letters.js?v=3"></script>
 <script src="src/grades/books.js?v=4"></script>
 <script src="src/grades/index.js?v=1651ef10"></script>

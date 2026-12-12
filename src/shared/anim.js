@@ -4,7 +4,7 @@
   const G = window.gsap;
   try { if (G && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 2)) G.ticker.fps(30); } catch (e) {}
   if (!G) return;
-  const RM = matchMedia('(prefers-reduced-motion: reduce)'), calm = () => RM.matches;
+  const RM = matchMedia('(prefers-reduced-motion: reduce)'), calm = () => RM.matches || document.documentElement.classList.contains('lite');
   document.documentElement.classList.add('gs');
   G.defaults({ ease: 'power2.out', duration: 0.35, overwrite: 'auto' });
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];

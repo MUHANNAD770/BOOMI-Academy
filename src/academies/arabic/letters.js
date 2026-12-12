@@ -143,7 +143,7 @@
         target: txt, wait: 850,
         onResult: r => {
           const guided = getComputedStyle(cg).opacity !== '0';
-          if (r.ok || (guided && overlap())) return win();
+          if (r.ok || (guided && r.marks !== 'bad' && overlap())) return win();
           if (!r.empty) msg(r.tip, r.close ? 'near' : 'try');
         }
       });
