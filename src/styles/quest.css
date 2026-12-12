@@ -609,3 +609,36 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 #app-card .app-note{font-size:.9em;opacity:.85;margin:6px 0}
 #app-card .app-steps{margin:6px 0 12px}#app-card .app-steps summary{cursor:pointer;font-weight:700}#app-card .app-steps ol{padding-inline-start:22px;line-height:1.8}
 #app-card select{max-width:100%}
+/* الوضع الداكن: كلمات الشريط السفلي فاتحة وواضحة على الخلفية الداكنة */
+:root[data-theme=dark] #gn,:root[data-theme=dark] #gn nav button:not(.on){color:#eef0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #gn,:root:not([data-theme=light]) #gn nav button:not(.on){color:#eef0ff}}
+:root[data-theme=dark] #gn .logo{color:#ffd36b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #gn .logo{color:#ffd36b}}
+/* الوضع الداكن (فحص v470): الأزرار التي لا لون لها تأخذ لون النص الفاتح بدل الأسود، وأزرار تصفية القصص، ونص الزر الأصفر */
+:root[data-theme=dark] .course-filters button:not(.on){background:#2c3270;color:#eef0ff;border-color:#4c54a8}
+:root[data-theme=dark] .mind-card .mc-next small,:root[data-theme=dark] .mc-next small{color:#3b2a00}
+:root[data-theme=dark] .pm-ring small{color:#c3bde6}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]) .course-filters button:not(.on){background:#2c3270;color:#eef0ff;border-color:#4c54a8}
+:root:not([data-theme=light]) .mind-card .mc-next small,:root:not([data-theme=light]) .mc-next small{color:#3b2a00}
+:root:not([data-theme=light]) .pm-ring small{color:#c3bde6}}
+/* فحص الألوان v470 */
+.qx-c6 .qx-badge,.qx-c6 .qx-badge small{color:#3a2600;text-shadow:none}
+.acad-hd b,.acad-hd small{text-shadow:0 1px 2px rgba(0,0,0,.45)}
+:root[data-theme=dark] body,:root[data-theme=dark] body:has(#app .qx),:root[data-theme=dark] body:has(#app .qx-scene){background:#1b2150}
+:root[data-theme=dark] .row small,:root[data-theme=dark] .qx-path details .row>small{color:#7a4f00}
+:root[data-theme=dark] .sb-lang,:root[data-theme=dark] .sb-lv{color:#ffd36b}
+:root[data-theme=dark] .qx-card .en{color:#3f4470}
+:root[data-theme=dark] .acad-hd.ar{background:linear-gradient(150deg,#2a9a45,#17692f)}:root[data-theme=dark] .acad-hd.en{background:linear-gradient(150deg,#2f7fd0,#174a9a)}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]) body,:root:not([data-theme=light]) body:has(#app .qx),:root:not([data-theme=light]) body:has(#app .qx-scene){background:#1b2150}
+:root:not([data-theme=light]) .row small,:root:not([data-theme=light]) .qx-path details .row>small{color:#7a4f00}
+:root:not([data-theme=light]) .sb-lang,:root:not([data-theme=light]) .sb-lv{color:#ffd36b}
+:root:not([data-theme=light]) .qx-card .en{color:#3f4470}
+:root:not([data-theme=light]) .acad-hd.ar{background:linear-gradient(150deg,#2a9a45,#17692f)}:root:not([data-theme=light]) .acad-hd.en{background:linear-gradient(150deg,#2f7fd0,#174a9a)}}
+.sb-rt b{filter:brightness(.78)}
+:root[data-theme=dark] .sb-rt b{filter:brightness(1.6)}:root[data-theme=dark] .sb-card small{color:#ffd36b}
+:root[data-theme=dark] .row small,:root[data-theme=dark] .row>small{color:#7a4f00!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sb-rt b{filter:brightness(1.6)}:root:not([data-theme=light]) .sb-card small{color:#ffd36b}:root:not([data-theme=light]) .row small,:root:not([data-theme=light]) .row>small{color:#7a4f00!important}}
+:root[data-theme=dark] .pdash .row small{color:#7a4f00!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pdash .row small{color:#7a4f00!important}}
