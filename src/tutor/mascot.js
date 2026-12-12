@@ -271,6 +271,7 @@ try { MC.view(); } catch (_) {}
       <span class=om-b><b class=om-n>${esc(P.name || 'صديقي')}</b>
         <span class=om-lv><span>المرحلة ${D(lv)}</span><i class=om-bar><i style="width:${Math.max(4, pc)}%"></i></i></span>
       </span>
+      <span class=om-pg aria-hidden=true><small>التقدّم في المرحلة</small><b>${D(pc)}٪</b><i class=om-bar><i style="width:${Math.max(4, pc)}%"></i></i></span>
       <span class=om-ch>
         <span>⭐ <b>${D(st)}</b><small>نجمة</small></span>
         <span>🏅 <b>${D(bd)}</b><small>شارة</small></span>
@@ -289,7 +290,29 @@ try { MC.view(); } catch (_) {}
     const x = n.firstElementChild;
     if (!x) return;
     c ? c.replaceWith(x) : d.appendChild(x);
+    /* الرئيسية فقط: الشريط العلوي الأزرق الذي يصغر تدريجيًا عند التمرير */
+    const hd = window.V === 'home';
+    d.classList.toggle('hd', hd);
+    if (!hd) { d.classList.remove('cmp'); d.style.marginBottom = ''; }
+    else shrink();
   }
+
+  /* عند التمرير يصغر الشريط (يختفي صف الإحصائيات)، ونعوّض فرق الارتفاع بهامش سفلي حتى لا يقفز المحتوى */
+  let full = 0, tk = false;
+  function shrink() {
+    const d = document.querySelector('#app>.owl-dock.hd');
+    if (!d) return;
+    const y = window.scrollY || 0, on = d.classList.contains('cmp');
+    if (!on && y > 90) {
+      full = d.offsetHeight;
+      d.classList.add('cmp');
+      d.style.marginBottom = Math.max(0, full - d.offsetHeight) + 16 + 'px';
+    } else if (on && y < 30) {
+      d.classList.remove('cmp');
+      d.style.marginBottom = '';
+    }
+  }
+  addEventListener('scroll', () => { if (tk) return; tk = true; requestAnimationFrame(() => { tk = false; shrink(); }); }, { passive: true });
 
   const ov = MC.view;
   MC.view = function () { const r = ov.apply(this, arguments); try { paint(); } catch (_) {} return r; };
