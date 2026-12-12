@@ -144,8 +144,18 @@
   const rng = f => (f.a === 1 && f.b === COUNTS[f.s - 1] ? 'كَامِلَةً' : `${N(f.a)}–${N(f.b)}`);
 
   /* ---------- فهرس السور ---------- */
-  function mineOf(g) {
-    const mine = g ? gradeSurahs(g) : [];
+  /* قائمة سور منهج الصف تُحفظ على الجهاز بعد أول حساب، فتظهر فورًا في المرات التالية بلا انتظار ملفات المواد */
+  const MK = g => 'qr-mine-' + g;
+  function mineList(g) {
+    let m = g ? gradeSurahs(g) : [];
+    if (m.length) { try { localStorage.setItem(MK(g), JSON.stringify(m.map(f => [f.s, f.a, f.b, f.name]))); } catch (_) {} }
+    return m;
+  }
+  function mineCached(g) {
+    try { const r = JSON.parse(localStorage.getItem(MK(g)) || 'null'); return r ? r.map(([s, a, b, name]) => ({ s, a, b, name })) : null; } catch (_) { return null; }
+  }
+  function mineOf(g, list) {
+    const mine = list || (g ? mineList(g) : []);
     return mine.length ? `<div class="gr-box qr-mine"><h3>${ICON('1f3eb')} سُوَرُ مَنْهَجِ الصَّفِّ ${N(g)}</h3><div class=qr-chips>${mine.map(f =>
       `<button onclick="quranSurah(${f.s},${f.a})"><b>${f.name}</b><small>${rng(f)}</small></button>`).join('')}</div></div>` : '';
   }
@@ -156,13 +166,18 @@
     /* مواد الصف تُحمَّل عند الطلب: إن لم تكن محمَّلة بعد تُحمَّل ثم تُعرض «سور منهج الصف» */
     if (gk.length && window.GradeLoad && gk.some(k => window.GradeIndex && GradeIndex[k] && !(window.GradeData || {})[k])) {
       /* بعد التحميل تُضاف «سور منهج الصف» في مكانها فقط، بلا إعادة رسم الصفحة كلها */
-      GradeLoad(gk).then(() => {
-        const q = document.getElementById('qr-q');
-        if (!q || !document.querySelector('.qr-home') || document.querySelector('.qr-mine')) return;
-        const h2 = mineOf(g); if (h2) q.insertAdjacentHTML('beforebegin', h2);
-      });
+      /* مكانها محجوز مسبقًا (.qr-mine-ph) حتى لا تنزل قائمة السور عند وصولها */
+      const fill = () => {
+        const ph = document.querySelector('.qr-mine-ph');
+        if (!ph) return;
+        const h2 = mineOf(g);
+        h2 ? ph.outerHTML = h2 : ph.remove();
+      };
+      GradeLoad(gk).then(fill, fill);
     }
-    const mineH = mineOf(g);
+    const ready = !gk.length || !gk.some(k => window.GradeIndex && GradeIndex[k] && !(window.GradeData || {})[k]);
+    const cached = !ready && mineCached(g);
+    const mineH = ready ? mineOf(g) : cached ? mineOf(g, cached).replace('class="gr-box qr-mine"', 'class="gr-box qr-mine qr-mine-ph"') : `<div class="gr-box qr-mine-ph" aria-hidden=true><h3>${ICON('1f3eb')} سُوَرُ مَنْهَجِ الصَّفِّ ${N(g)}</h3><div class=qr-chips></div></div>`;
     const list = NAMES.map((n, i) => `<button class=qr-item data-k="${E(sk(n))} ${i + 1}" onclick="quranSurah(${i + 1})"><span class=qr-num>${N(i + 1)}</span><span class=qr-nm><b>سُورَةُ ${n}</b><small>${MADANI.has(i + 1) ? 'مَدَنِيَّةٌ' : 'مَكِّيَّةٌ'} • ${N(COUNTS[i])} آيَةً • الْجُزْءُ ${N(juzOf(i + 1, 1))}</small></span></button>`).join('');
     page('qr-home', head('الْقُرْآنُ', 'الْكَرِيمُ', fm('اقْرَأْ وَاسْتَمِعْ وَتَدَبَّرْ: ١١٤ سُورَةً بِالتِّلَاوَةِ وَالتَّفْسِيرِ', 'اقْرَئِي وَاسْتَمِعِي وَتَدَبَّرِي: ١١٤ سُورَةً بِالتِّلَاوَةِ وَالتَّفْسِيرِ'), 'home()') +
       `${mineH}<input id=qr-q class=qr-search type=search placeholder="🔍 ابْحَثْ عَنْ سُورَةٍ بِاسْمِهَا أَوْ رَقْمِهَا" oninput="quranFilter(this.value)">

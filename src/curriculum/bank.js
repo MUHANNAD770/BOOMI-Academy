@@ -219,11 +219,16 @@
         return `<details class="lesson-menu bank-st" data-stage-idx="${sp.idx}"${isOpen ? ' open' : ''}><summary><span><b>${ICON[sp.idx] || '📘'} ${esc(sp.title)}</b><small>${sp.here ? '👈 ابدأ من هنا · ' : ''}${esc(sp.meta)} · ${lessonsTxt(sp.total)}${sp.done ? ` · أُتقن ${D(sp.done)}` : ''}</small><i class=bank-pbar><b style="width:${sp.pctDone}%"></b></i></span><i>⌄</i></summary>${content}</details>`;
       }).join('');
     };
-    if (DATA[sub]) { renderWithData(DATA[sub]); return Promise.resolve(); }
-    /* عرض المراحل فورًا بترتيبها النهائي (الحروف ثم الدروس)، ثم تُضاف تدريبات البنك في أماكنها عند وصولها، فلا تتبدّل القائمة أمام الطالب */
-    renderWithData(null);
-    return load(sub).then(renderWithData).catch(() => {});
+    /* تُرسم بطاقات المراحل مرة واحدة فقط بشكلها النهائي: تبقى مخفية (.qx-wait) حتى تصل البيانات، فلا تصغر البطاقة ثم تكبر أمام الطالب */
+    const show = () => { const h3 = document.getElementById(`acad-stages-${sub}`); if (h3) h3.classList.remove('qx-wait'); };
+    if (DATA[sub]) { renderWithData(DATA[sub]); show(); return Promise.resolve(); }
+    let drawn = false;
+    const t = setTimeout(() => { if (!drawn) { renderWithData(null); show(); } }, 2500); /* شبكة بطيئة جدًا: نعرض ما عندنا بدل صفحة فارغة */
+    return load(sub).then(d => { drawn = true; clearTimeout(t); renderWithData(d); show(); })
+      .catch(() => { clearTimeout(t); renderWithData(null); show(); });
   };
+  /* تحميل بيانات الأكاديميتين في الخلفية بعد فتح الموقع، فتكون جاهزة عند فتح الأكاديمية */
+  window.bankPreload = () => Promise.all(['ar', 'en'].map(s => load(s).catch(() => {})));
 
   let S = null;
   const mix = seq => { let a; do a = shuf(seq); while (seq.length > 1 && a.join() === seq.join()); return a; };
