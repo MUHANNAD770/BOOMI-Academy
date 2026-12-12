@@ -643,3 +643,8 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 :root[data-theme=dark] .pdash .row small{color:#7a4f00!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pdash .row small{color:#7a4f00!important}}
 .pp-warn{background:#fff1d6;color:#6b4200;border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer;margin:6px 0 10px}
+/* زر «← رجوع» في أعلى الصفحات: زر واضح بمسافة عن الحافة العلوية وعن شريط الطالب تحته (كان نصًّا ملتصقًا بالأعلى) */
+#app>button.link:first-child{display:inline-flex;align-items:center;gap:6px;margin:6px 0 12px;padding:8px 16px;min-height:40px;border-radius:999px;
+  background:rgba(255,255,255,.92);color:#2f3fb0;border:2px solid rgba(47,63,176,.18);box-shadow:0 3px 8px rgba(40,40,110,.14);font-size:1rem;line-height:1.2}
+:root[data-theme=dark] #app>button.link:first-child{background:rgba(255,255,255,.1);color:#cfdcff;border-color:rgba(255,255,255,.22);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #app>button.link:first-child{background:rgba(255,255,255,.1);color:#cfdcff;border-color:rgba(255,255,255,.22);box-shadow:0 3px 8px rgba(0,0,0,.25)}}
