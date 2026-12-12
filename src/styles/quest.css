@@ -665,3 +665,17 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 .acad-hd.ar{background:linear-gradient(150deg,#2a9a4c,#146a30)}.acad-hd.en{background:linear-gradient(150deg,#2f7fd6,#1a54b0)}
 .acad-hd::after{opacity:.45}
 .sb-banner h2{text-shadow:0 2px 0 rgba(90,50,10,.55),0 0 6px rgba(70,35,5,.45)}
+/* صفحات المصحف وعلامة الحفظ */
+.qr-pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.qr-pager button{flex:0 0 auto;min-height:42px;padding:8px 14px;border-radius:999px}
+.qr-pager button[disabled]{opacity:.35;pointer-events:none}
+.qr-pgno{flex:1 1 auto;text-align:center;font-weight:900;color:#7a4f00;line-height:1.25}
+.qr-pgno small{display:block;font-weight:700;font-size:.8rem;color:#6b6f96}
+.qr-ay.qr-bm{background:linear-gradient(transparent 55%,rgba(255,196,0,.45) 55%);border-radius:4px}
+.qr-ay.qr-bm::before{content:'🔖';font-size:.8em;margin-inline-end:2px}
+.qr-bmgo{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 12px;padding:12px 14px;border-radius:18px;border:2px solid #f3c24a;background:linear-gradient(135deg,#fff6d6,#ffe9a8);color:#5a3a00;font-weight:900;font-size:1rem;text-align:start;box-shadow:0 4px 0 #e8b53a}
+#qr-mushaf{touch-action:pan-y}
+:root[data-theme=dark] .qr-pgno{color:#ffd36b}:root[data-theme=dark] .qr-pgno small{color:#c9cbf0}
+:root[data-theme=dark] .qr-bmgo{background:linear-gradient(135deg,#4a3a10,#3a2c08);color:#ffe9a8;border-color:#a8822a;box-shadow:0 4px 0 #2a1f05}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .qr-pgno{color:#ffd36b}:root:not([data-theme=light]) .qr-pgno small{color:#c9cbf0}:root:not([data-theme=light]) .qr-bmgo{background:linear-gradient(135deg,#4a3a10,#3a2c08);color:#ffe9a8;border-color:#a8822a;box-shadow:0 4px 0 #2a1f05}}
+.qr-pager[hidden]{display:none}.qr-pager.one button{visibility:hidden}
