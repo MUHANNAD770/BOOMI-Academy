@@ -58,12 +58,12 @@
   })();
 
   const NAV = [
-    ['home', '🏠', 'الرئيسية', () => home()],
-    ['les', '📖', 'الدروس', () => sec('les')],
-    ['exams', '🏆', 'الاختبارات', () => examHub()],
-    ['games', '🎮', 'الألعاب', () => sec('games')],
-    ['ach', '⭐', 'إنجازاتي', () => sec('ach')],
-    ['set', '⚙️', 'ولي الأمر', () => parentPanel()]
+    ['home', '🏠', 'الرئيسية', () => window.home()],
+    ['les', '📖', 'الدروس', () => window.sec('les')],
+    ['exams', '🏆', 'الاختبارات', () => window.examHub()],
+    ['games', '🎮', 'الألعاب', () => window.sec('games')],
+    ['ach', '⭐', 'إنجازاتي', () => window.sec('ach')],
+    ['set', '⚙️', 'ولي الأمر', () => window.parentPanel()]
   ];
   window.__navGo = i => NAV[i] && NAV[i][3]();
 
