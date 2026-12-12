@@ -17,7 +17,7 @@ const walk = d => { for (const n of fs.readdirSync(path.join(ROOT, d)).sort()) {
 } };
 DIRS.forEach(walk);
 for (const n of fs.readdirSync(path.join(ROOT, 'audio')).sort()) if (/\.wav$/.test(n)) out.push('./audio/' + n);
-for (const d of ['syl', 'ltr']) for (const n of fs.readdirSync(path.join(ROOT, 'audio', d)).sort()) if (/\.mp3$/.test(n)) out.push('./audio/' + d + '/' + n);
+for (const d of ['syl2', 'ltr']) for (const n of fs.readdirSync(path.join(ROOT, 'audio', d)).sort()) if (/\.mp3$/.test(n)) out.push('./audio/' + d + '/' + n);
 const body = '/* OFFLINE-LIST:BEGIN — يولّدها tools/offline/gen-sw-list.js، لا تعدّلها يدويًا */\nconst OFFLINE = ' +
   JSON.stringify(out).replace(/","/g, '",\n"') + ';\n/* OFFLINE-LIST:END */';
 const swp = path.join(ROOT, 'sw.js'), sw = fs.readFileSync(swp, 'utf8');
