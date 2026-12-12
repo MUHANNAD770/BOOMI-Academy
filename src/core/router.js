@@ -172,6 +172,12 @@
       if (restoring || depth > 0) return orig.apply(this, a);
       const BA = window.BumiAudio;
       if (BA && BA.stale()) return;
+      /* «الرئيسية» تُصفّر السجل: نرجع إلى أول صفحة في سجل الموقع ونعرض الرئيسية فيها،
+         فلا يعيد زر الرجوع بعدها إلى الدروس (ومن الرئيسية يخرج من الموقع كالمعتاد) */
+      if (name === 'home' && !ov) {
+        const e0 = entry();
+        if (e0 && e0.n > 0) { leaveCurrent(); pendingHome = true; H.go(-e0.n); return; }
+      }
       depth++;
       try {
         leaveCurrent();
@@ -224,7 +230,18 @@
     }
   }
 
+  let pendingHome = false;
   addEventListener('popstate', ev => {
+    if (pendingHome) {
+      pendingHome = false;
+      if (ov) { const o = ov; ov = null; try { o.close(); } catch {} }
+      const h0 = { id: uid(), n: 0, fn: 'home', args: [], vol: false, root: false, up: null, y: 0 };
+      if (ev.state && ev.state.hurufiGuard) put('pushState', h0); else put('replaceState', h0);
+      curN = 0;
+      try { setStack(0, 'home'); } catch {}
+      render(h0);
+      return;
+    }
     /* حاجز أول السجل: الرجوع من أي صفحة لا يخرج من الموقع، بل يعود إلى الرئيسية؛ ومن الرئيسية يخرج كالمعتاد */
     if (ev.state && ev.state.hurufiGuard) {
       const atHome = shownRoute && shownRoute.fn === 'home' && !ov;
