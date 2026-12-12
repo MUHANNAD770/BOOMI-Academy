@@ -34,10 +34,13 @@ public class MainActivity extends Activity {
     s.setDomStorageEnabled(true);
     s.setDatabaseEnabled(true);
     s.setMediaPlaybackRequiresUserGesture(false);
-    s.setLoadWithOverviewMode(true);
-    s.setUseWideViewPort(true);
+    /* عرض الصفحة بعرض الشاشة نفسه، بلا تكبير أو تصغير تلقائي يكبّر شاشة البداية ويقصّها */
+    s.setLoadWithOverviewMode(false);
+    s.setUseWideViewPort(false);
+    s.setSupportZoom(false);
+    s.setBuiltInZoomControls(false);
     s.setTextZoom(100);
-    s.setUserAgentString(s.getUserAgentString() + " BoomiApp/1.0");
+    s.setUserAgentString(s.getUserAgentString() + " BoomiApp/1.1");
     web.setWebViewClient(new WebViewClient() {
       @Override public boolean shouldOverrideUrlLoading(WebView v, String url) {
         Uri u = Uri.parse(url);
