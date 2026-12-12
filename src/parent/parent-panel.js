@@ -236,6 +236,35 @@
   const yn = (f, v) => `<select onchange="P.${f}=+this.value;save()"><option value=1 ${v !== 0 && v ? 'selected' : ''}>مسموح</option><option value=0 ${v === 0 || (!v && f === 'mic') ? 'selected' : ''}>غير مسموح</option></select>`;
 
   /* أقسام اللوحة: تبويب واحد ظاهر في كل مرة، ويُتذكّر آخر قسم مفتوح */
+  /* بطاقة تطبيق الأندرويد ووضع الأداء */
+  function appCard() {
+    const ua = navigator.userAgent, inApp = /BoomiApp/.test(ua), android = /Android/i.test(ua);
+    const tab = /BoomiTablet/.test(ua) || Math.min(screen.width, screen.height) >= 600;
+    let ul = null; try { ul = localStorage.getItem('ui-lite'); } catch (_) {}
+    const lite = document.documentElement.classList.contains('lite');
+    const ver = (ua.match(/BoomiApp\/([\d.]+)/) || [])[1];
+    const dev = `${tab ? '📲 جهاز لوحي' : '📱 هاتف'} · ${lite ? 'وَضْعٌ خَفِيفٌ (أسرع للأجهزة القديمة)' : 'وَضْعٌ كَامِلٌ (حركات كاملة)'}`;
+    return `<div class=pdash id=app-card data-raw>
+        <h3>📱 تطبيق الأندرويد</h3>
+        ${inApp ? `<p>✅ أنت تستعمل التطبيق الآن${ver ? ' (الإصدار ' + D(ver) + ')' : ''}. يتحدّث محتواه تلقائيًا مع الموقع.</p>` : `
+        <p>ثبّت «حروفي» على هاتف أو جهاز لوحي بنظام أندرويد ٥ فما فوق. يفتح بشاشة كاملة، ويعمل بلا إنترنت بعد أول فتح، ويتحدّث تلقائيًا.</p>
+        <a class="big app-dl" href="apk/hurufi.apk" download="hurufi.apk">⬇️ تنزيل التطبيق (APK)</a>
+        ${android ? '' : '<p class=app-note>افتح هذه الصفحة من جوال الأندرويد لتنزيل التطبيق وتثبيته عليه مباشرة.</p>'}
+        <details class=app-steps><summary>طريقة التثبيت</summary><ol>
+          <li>اضغط «تنزيل التطبيق»، ثم افتح الملف <b dir=ltr>hurufi.apk</b> من الإشعارات أو من مجلد التنزيلات.</li>
+          <li>إذا طلب الجوال السماح بـ«تثبيت التطبيقات من مصادر غير معروفة»، فاسمح بذلك للمتصفح.</li>
+          <li>اضغط «تثبيت». وإن ظهر تحذير Google Play Protect فاختر «التثبيت على أي حال».</li>
+          <li>إن كان عندك إصدار أقدم من التطبيق، فاضغط «تحديث»، وتبقى بيانات الطالب كما هي.</li>
+        </ol></details>`}
+        <label for=plite>سرعة العرض</label>
+        <select id=plite onchange="try{this.value==='auto'?localStorage.removeItem('ui-lite'):localStorage.setItem('ui-lite',this.value)}catch(_){};location.reload()">
+          <option value=auto ${ul == null ? 'selected' : ''}>تلقائي حسب الجهاز (مستحسن)</option>
+          <option value=1 ${ul === '1' ? 'selected' : ''}>خفيف وسريع — للأجهزة القديمة</option>
+          <option value=0 ${ul === '0' ? 'selected' : ''}>كامل — حركات وتأثيرات كاملة</option>
+        </select>
+        <p class=app-note>جهازك: ${dev}</p>
+      </div>`;
+  }
   const TABS = [['prog', '📊', 'التقدّم'], ['exams', '📝', 'الاختبارات والأخطاء'], ['kid', '👤', 'الطالب'], ['voice', '🔊', 'الصوت والمظهر'], ['report', '📄', 'التقرير والحفظ']];
   let tab = 'prog';
   window.ppTab = k => {
@@ -301,6 +330,7 @@
       </section>
       <section class=pp-sec data-t=voice ${tab === 'voice' ? '' : 'hidden'}>
       ${themeCard()}
+      ${appCard()}
       <div class=pdash id=parent-tools>
         <h3>🛠️ أدوات سريعة وإعدادات الصوت</h3>
         <div class=row style="gap:8px;flex-wrap:wrap">
