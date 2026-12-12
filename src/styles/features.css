@@ -338,7 +338,7 @@ html.gs #mc .wl,html.gs #mc .wr{animation:none!important}
    وتحتها أربع إحصائيات متساوية. يلتصق أعلى الشاشة ويصغر عند التمرير. بقية الصفحات لا تتأثر (.hd للرئيسية فقط). */
 .om-pg{display:none}
 #app>.owl-dock.hd{--om-ink:#fff;--om-sub:#ffd36b;--om-mut:#d6dbff;--om-chip:rgba(255,255,255,.1);--om-chipb:rgba(255,255,255,.2);--om-track:rgba(255,255,255,.2);
-  position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;
+  position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;overflow-anchor:none;
   display:block;margin:8px -2px 16px;padding:12px 14px 12px;color:#fff;
   background:linear-gradient(135deg,#2f3fa8 0%,#24308a 55%,#1b2468 100%);border:2px solid rgba(255,255,255,.16);border-radius:24px;
   box-shadow:0 8px 20px rgba(22,28,90,.32)}
