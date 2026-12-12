@@ -15,7 +15,7 @@
   const NS = n => n === 1 ? 'قِصَّةٌ وَاحِدَةٌ' : n === 2 ? 'قِصَّتَانِ' : n % 100 >= 3 && n % 100 <= 10 ? D(n) + ' قِصَص' : D(n) + ' قِصَّةً';
   const GT = t => window.studentGenderText ? studentGenderText(t) : t;
   const say1 = (t, l, cb) => { try { if (window.muted && muted()) { cb && cb(); return; } say(t, l || 'ar', cb); } catch (_) {} };
-  const pic = (s, n) => s.img ? `<img class=sb-photo src="${esc(s.img)}" alt="${esc(s.alt)}">` : `<span class=sb-scene aria-label="${esc(s.alt)}">${s.sc.slice(0, n || 4).map((e, i) => `<i style="--k:${i}">${e}</i>`).join('')}</span>`;
+  const pic = (s, n) => s.img ? `<img class=sb-photo loading=lazy decoding=async src="${esc(s.img)}" alt="${esc(s.alt)}">` : `<span class=sb-scene aria-label="${esc(s.alt)}">${s.sc.slice(0, n || 4).map((e, i) => `<i style="--k:${i}">${e}</i>`).join('')}</span>`;
 
   const skelLibrary = () => window.Skeleton && Skeleton.stories ? Skeleton.stories() : `<div class=skel-wrap><div class=skel-grid>${Array.from({ length: 6 }, () => '<div class=skel-card><div class="skel-bar skel-w60"></div><div class="skel-bar skel-w80"></div></div>').join('')}</div></div>`;
 

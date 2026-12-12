@@ -1,6 +1,8 @@
 /* phase9.js — تجربة التطبيق، المخاطبة المخصّصة حسب الجنس، وتشكيل العرض */
 (() => {
   'use strict';
+  /* علامة خفيفة: هل يوجد تحديد نص الآن؟ تُحدَّث عند تغيّر التحديد فقط */
+  try { document.addEventListener('selectionchange', () => { try { const g = getSelection(); window.__selOn = !!(g && g.rangeCount && g.type === 'Range'); } catch (_) {} }); } catch (_) {}
   const isGirl = () => !!(window.P && P.gender === 'female');
   window.studentWord = (male, female) => (isGirl() ? female : male);
   window.studentCall = () => (isGirl() ? 'يَا بَطَلَة' : 'يَا بَطَل');
@@ -56,8 +58,9 @@
     const nodes = [];
     let n;
     while ((n = walk.nextNode())) nodes.push(n);
-    const sel = window.getSelection && getSelection();
-    const busy = sel && !sel.isCollapsed && sel.rangeCount ? sel.getRangeAt(0) : null;
+    /* قراءة التحديد تُجبر المتصفح على إعادة حساب تخطيط الصفحة كلها (بطيء جدًا في الأجهزة الضعيفة)، فنقرؤه فقط إن كان المستخدم حدّد نصًّا فعلًا */
+    const sel = window.__selOn && window.getSelection && getSelection();
+    const busy = sel && sel.rangeCount && !sel.isCollapsed ? sel.getRangeAt(0) : null;
     const g = isGirl() ? 'f' : 'm';
     nodes.forEach(x => {
       const v = x.nodeValue;

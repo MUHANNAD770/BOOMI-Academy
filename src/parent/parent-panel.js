@@ -286,10 +286,13 @@
     window.V = 'parent';
     window.CS = 'set';
     rs = 0;
-    if (DB.pin && !ok1) {
-      return h(`<button class=link onclick="home()">رجوع ←</button><h2>لوحة ولي الأمر</h2>
-        <label for=pn>الرقم السري</label><input id=pn type=password inputmode=numeric onkeydown="if(event.key==='Enter'){event.preventDefault();if(this.value==DB.pin){window.__parentUnlock();parentPanel()}else{var b=document.getElementById('pn-btn');if(b)b.textContent='الرقم غير صحيح، حاول مرة أخرى';}}">
-        <button id=pn-btn class=big onclick="if(document.getElementById('pn').value==DB.pin){window.__parentUnlock();parentPanel()}else this.textContent='الرقم غير صحيح، حاول مرة أخرى'">دخول</button>`);
+    pinMigrate();
+    if (DB.pinH && !(ok1 && Date.now() - ok1 < 15 * 60 * 1000)) {
+      ok1 = 0;
+      return h(`<button class=link onclick="home()">رجوع ←</button><h2>🔒 لوحة ولي الأمر</h2>
+        <p class=mut>اللوحة محمية برقم سري، فلا يغيّر الطالب الإعدادات ولا يحذف البيانات.</p>
+        <label for=pn>الرقم السري</label><input id=pn type=password inputmode=numeric autocomplete=off maxlength=8 onkeydown="if(event.key==='Enter'){event.preventDefault();__pinTry()}">
+        <button id=pn-btn class=big onclick="__pinTry()">دخول</button><p id=pn-msg class=mut aria-live=polite></p>`);
     }
 
     const P0 = window.P || {};
@@ -303,7 +306,7 @@
 
     const sel = (id, arr, curVal, fn) => `<select id=${id} onchange="${fn}">${arr.map(x => `<option value="${x[0]}" ${x[0] == curVal ? 'selected' : ''}>${x[1]}</option>`).join('')}</select>`;
 
-    h(`<button class=link onclick="goBack()">← رجوع</button><h2>⚙️ لوحة ولي الأمر</h2>
+    h(`<button class=link onclick="goBack()">← رجوع</button><h2>⚙️ لوحة ولي الأمر</h2>${DB.pinH ? '' : `<p class=pp-warn onclick="ppTab('kid')">🔓 اللوحة غير محمية. ضع رقمًا سريًا من تبويب «الطالب» ليمنع تغيير الإعدادات أو حذف البيانات.</p>`}
       <div class=pm-card>
         <div class=pm-ring>
           <svg viewBox="0 0 110 110" aria-hidden=true><circle cx=55 cy=55 r=${R} class=pm-bg /><circle cx=55 cy=55 r=${R} class=pm-fg stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - pct / 100)}" /></svg>
@@ -359,7 +362,10 @@
         <label for=pg>جنس الطالب</label>${sel('pg', [['male', 'ذَكَر'], ['female', 'أُنْثَى']], P0.gender, 'P.gender=this.value;save();parentPanel()')}
         <label for=pul>فتح جميع الدروس مباشرة</label>${sel('pul', [[0, 'مُغلق — التقدّم بالترتيب (مستحسن)'], [1, 'مفتوح — إتاحة جميع الدروس']], P0.unlockAll ? 1 : 0, 'P.unlockAll=+this.value?1:0;save()')}
         <label>السماح باستخدام الميكروفون</label>${yn('mic', P0.mic)}
-        <label for=pp>رقم سري للوحة (اتركه فارغًا لإلغائه)</label><input id=pp inputmode=numeric maxlength=4 value="${esc(DB.pin || '')}" onchange="DB.pin=this.value.trim();save()">
+        <label for=pp>${DB.pinH ? 'تغيير الرقم السري للوحة (اتركه فارغًا واضغط «حفظ» لإلغائه)' : 'رقم سري للوحة (٤–٨ أرقام): يحمي الإعدادات والبيانات من التغيير والحذف'}</label>
+        <input id=pp type=password inputmode=numeric autocomplete=new-password maxlength=8 placeholder="${DB.pinH ? '••••' : 'مثال: ٤ أرقام'}">
+        <input id=pp2 type=password inputmode=numeric autocomplete=new-password maxlength=8 placeholder="أعد كتابة الرقم للتأكيد">
+        <button class=alt onclick="__pinSet()">💾 حفظ الرقم السري</button><p id=pp-msg class=mut aria-live=polite></p>
       </div>
       </section>
       <section class=pp-sec data-t=report ${tab === 'report' ? '' : 'hidden'}>
@@ -385,7 +391,42 @@
     }
   }
 
-  window.__parentUnlock = () => { ok1 = 1; };
+  window.__parentUnlock = () => { ok1 = Date.now(); };
+
+  /* الرقم السري: يُحفظ مُجزّأً (SHA-256 مع ملح عشوائي) لا نصًّا، مع إيقاف مؤقت بعد ٥ محاولات خاطئة */
+  const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  const normPin = v => String(v || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g, '');
+  const hashPin = async (pin, salt) => {
+    try { return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ':' + pin))); }
+    catch (_) { let x = 5381; for (const c of salt + ':' + pin) x = ((x << 5) + x + c.charCodeAt(0)) >>> 0; return 'd' + x.toString(16); }
+  };
+  const newSalt = () => { try { return hex(crypto.getRandomValues(new Uint8Array(12))); } catch (_) { return String(Math.random()).slice(2); } };
+  function pinMigrate() {
+    if (DB.pin && !DB.pinH) { const v = normPin(DB.pin), salt = newSalt(); delete DB.pin; if (v) hashPin(v, salt).then(hh => { DB.pinS = salt; DB.pinH = hh; save(); }); else save(); }
+  }
+  window.__pinTry = async () => {
+    const msg = document.getElementById('pn-msg'), e = document.getElementById('pn');
+    const wait = (DB.pinLock || 0) - Date.now();
+    if (wait > 0) { if (msg) msg.textContent = `محاولات كثيرة خاطئة. حاول بعد ${D(Math.ceil(wait / 1000))} ثانية.`; return; }
+    const v = normPin(e && e.value);
+    if (v && await hashPin(v, DB.pinS || '') === DB.pinH) { DB.pinBad = 0; save(); window.__parentUnlock(); parentPanel(); return; }
+    DB.pinBad = (DB.pinBad || 0) + 1;
+    if (DB.pinBad >= 5) { DB.pinLock = Date.now() + 60 * 1000 * Math.min(30, 2 ** (DB.pinBad - 5)); }
+    save();
+    if (e) e.value = '';
+    if (msg) msg.textContent = DB.pinBad >= 5 ? 'محاولات كثيرة خاطئة. تمّ الإيقاف مؤقتًا.' : `الرقم غير صحيح، حاول مرة أخرى (${D(5 - DB.pinBad)} محاولات متبقية).`;
+  };
+  setTimeout(() => { try { pinMigrate(); } catch (_) {} }, 0);
+  window.__pinSet = async () => {
+    const a = normPin(document.getElementById('pp').value), b = normPin(document.getElementById('pp2').value), msg = document.getElementById('pp-msg');
+    const say = t => { if (msg) msg.textContent = t; };
+    if (!a && !b) { if (!DB.pinH) return say('اكتب رقمًا سريًا أولًا.'); delete DB.pinH; delete DB.pinS; save(); return say('أُلغي الرقم السري. اللوحة الآن مفتوحة لأي شخص.'); }
+    if (a.length < 4) return say('الرقم السري ٤ أرقام على الأقل.');
+    if (a !== b) return say('الرقمان غير متطابقين.');
+    const salt = newSalt(); DB.pinS = salt; DB.pinH = await hashPin(a, salt); DB.pinBad = 0; delete DB.pin; save();
+    document.getElementById('pp').value = document.getElementById('pp2').value = '';
+    say('✅ حُفظ الرقم السري. احفظه جيدًا، فلا يظهر مرة أخرى.');
+  };
   window.__deleteCurrentKid = btn => {
     if (rs++) {
       window.HurufiSync && HurufiSync.remove(DB.kids[DB.cur]);
