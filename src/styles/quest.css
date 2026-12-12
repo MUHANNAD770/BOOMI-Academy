@@ -598,3 +598,9 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 .sb-langs button:not(.on){background:#eef6ee;color:#1d4d2a}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sb-langs button:not(.on){background:#2c3270;color:#eef0ff}}
 :root[data-theme=dark] .sb-langs button:not(.on){background:#2c3270;color:#eef0ff}
+/* الوضع الخفيف للأجهزة القديمة (يُفعَّل في index.html): بلا حركات متكررة ولا ضبابية خلفية */
+.lite *,.lite *::before,.lite *::after{animation-iteration-count:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.lite .gr-spin{animation-iteration-count:infinite!important}
+/* الكلمات الطويلة (الْكُرُومَاتُوغْرَافْيَا، responsibility، أكواد HTML) تنكسر داخل الزر بدل أن تخرج منه على الجوال */
+.gr .ltr-opt,.gr .gr-q,.gr .gr-par,.gr .gr-tiles button,.gr .gr-slot,.gr .gr-why{overflow-wrap:anywhere;word-break:break-word;min-width:0;max-width:100%}
+.gr .gr-opts{min-width:0}

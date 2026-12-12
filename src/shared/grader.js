@@ -303,15 +303,21 @@
     const main = [], marks = [];
     for (const s of S) {
       const b = bbox(s);
-      if (Math.max(b.w, b.h) < Z * 0.16 && plen(s) < Z * 0.42 && S.length > 1) marks.push(b);
+      if (Math.max(b.w, b.h) < Z * 0.16 && plen(s) < Z * 0.42 && S.length > 1) marks.push({ ...b, len: plen(s), s });
       else main.push(s);
     }
     if (!main.length) {
       main.push(...S.filter(s => !marks.includes(bbox(s))));
       if (!main.length) return null;
     }
+    /* جزء قصير ملتصق بجسم الحرف (رفع الإصبع في منتصف الكتابة) ليس نقطة: يُضمّ إلى الجسم */
+    const near = Z * 0.07, mp = main.flatMap(s => resample(s, Z / 40));
+    for (let k = marks.length - 1; k >= 0; k--) {
+      const s = marks[k].s, close = s.some(([x, y]) => mp.some(([a, b]) => (a - x) * (a - x) + (b - y) * (b - y) < near * near));
+      if (close) { main.push(s); marks.splice(k, 1); }
+    }
     const step = Z / 60, P = main.flatMap(s => resample(s, step)), mb = bbox(P);
-    return { P, pts: normalize(P), flip: normalize(P.map(([x, y]) => [-x, y])), marks: marks.map(b => ({ above: b.cy < mb.cy })), n: marks.length, size: Z, len: S.reduce((a, s) => a + plen(s), 0) };
+    return { P, pts: normalize(P), flip: normalize(P.map(([x, y]) => [-x, y])), marks: marks.map(b => ({ above: b.cy < mb.cy, w: b.w, h: b.h, len: b.len })), n: marks.length, size: Z, len: S.reduce((a, s) => a + plen(s), 0) };
   }
   function scoreFor(u, txt) {
     let best = { s: 0 };
@@ -333,20 +339,55 @@
     const sideOk = (ta > 0) === (ua > 0) || (ta < t.n) === (ua < u.n);
     return { ok: sideOk && Math.abs(u.n - t.n) <= 1, miss: false, side: !sideOk, count: u.n !== t.n };
   };
+  /* النقاط في الحروف العربية بدقة: لا نقطة في «ح» (وإلا صار «خ»)، ونقطتان في «ت» لا نقطة (وإلا صار «ب»)،
+     وفوق أو تحت في مكانها. يُقبل خط قصير بدل نقطتين (ـ) ورسمة واحدة متعرّجة بدل ثلاث نقاط (^)، كما يكتب الكبار. */
+  const dotsExact = (u, t) => {
+    const tn = t ? t.n : 0;
+    if (!tn) return u.n === 0 ? '' : 'extra';
+    if (!u.n) return 'miss';
+    const ta = t.marks.filter(m => m.above).length, ua = u.marks.filter(m => m.above).length;
+    if ((ta > 0) !== (ua > 0) || (ta < tn) !== (ua < u.n)) return 'side';
+    if (u.n === tn) return '';
+    const m = u.marks[0];
+    if (u.n === 1 && tn === 2 && m.w > m.h * 1.6) return ''; /* خط بدل نقطتين */
+    if (u.n === 1 && tn === 3 && m.len > Math.max(m.w, m.h) * 2) return ''; /* ^ بدل ثلاث نقاط */
+    if (u.n === 2 && tn === 3 && u.marks.some(x => x.w > x.h * 1.6)) return ''; /* نقطة وخط */
+    return 'count';
+  };
+  /* يكفي أن تطابق النقاط شكل الحرف في أحد الخطوط (بعض الخطوط ترسم «ي» و«ك» بلا نقاط أو بعلامة) */
+  const dotsAny = (u, c) => {
+    for (const v of variants(c)) for (const f of FONTS) { const t = template(v, f); if (t && !dotsExact(u, t)) return ''; }
+    return 'bad';
+  };
+  const DOTN = ['', 'نُقْطَةٌ وَاحِدَةٌ', 'نُقْطَتَانِ', 'ثَلَاثُ نُقَطٍ'];
   function check(strokes, target, o) {
     o = o || {};
     const u = prep(strokes);
     if (!u || (u.len < u.size * 0.6 && strokes.length < 2)) return { ok: false, close: false, score: 0, tip: 'اكتب الحرف كاملًا ثم انتظر قليلًا ✍️', empty: !u };
     const ar = isArTxt(target), me = scoreFor(u, target), mk = marksOk(u, me.t, ar), OK = o.ok || 0.6, NEARV = OK - 0.13;
     let other = null;
+    const alts = [];
     if (o.pool && o.pool.length) {
       for (const c of o.pool) {
         if (c === target) continue;
         const r = scoreFor(u, c);
+        alts.push({ c, s: r.s, t: r.t });
         if (!other || r.s > other.s) other = { c, s: r.s };
       }
     }
     let s = me.s;
+    /* الشكل صحيح لكن النقاط تجعله حرفًا آخر (ح/خ/ج، ب/ت/ث/ن، س/ش، ص/ض، ط/ظ، ع/غ، ف/ق، ر/ز، د/ذ) */
+    const dx = ar && /^[\u0621-\u064A]$/.test(String(target).replace(/[\u0640\u200D\u064B-\u0652]/g, '')) && dotsAny(u, target) ? dotsExact(u, me.t) : '';
+    if (dx && s >= OK - 0.08) {
+      const like = alts.filter(a => a.s >= s - 0.08 && !dotsAny(u, a.c)).sort((a, b) => b.s - a.s)[0];
+      const tn = me.t ? me.t.n : 0, where = me.t && me.t.marks.some(m => m.above) ? 'فَوْقَهُ' : 'تَحْتَهُ';
+      const base = like ? `هَذَا حَرْفُ «${like.c}». ` : '';
+      const tip = dx === 'extra' ? `${base}حَرْفُ «${target}» لَيْسَ فِيهِ نُقَطٌ، امْسَحْ وَاكْتُبْهُ بِلَا نُقْطَةٍ ✏️`
+        : dx === 'miss' ? `${base}لَا تَنْسَ النُّقَطَ: فِي «${target}» ${DOTN[tn] || 'نُقَطٌ'} ${where} ✨`
+        : dx === 'side' ? `${base}النُّقَطُ فِي «${target}» ${where}، لَا فِي الْجِهَةِ الْأُخْرَى 👀`
+        : `${base}فِي «${target}» ${DOTN[tn] || 'نُقَطٌ'} ${where}، انْتَبِهْ لِعَدَدِ النُّقَطِ 👀`;
+      return { ok: false, close: true, score: +s.toFixed(3), tip, as: like ? like.c : null, marks: 'bad' };
+    }
     if (mk.ok) s += 0.03;
     const mir = s < OK && scoreFor({ ...u, pts: u.flip, P: u.P.map(([x, y]) => [-x, y]) }, target);
     const res = { ok: false, close: false, score: +s.toFixed(3), tip: '', as: other && other.s > s ? other.c : null };
