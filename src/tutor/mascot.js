@@ -313,11 +313,20 @@ try { MC.view(); } catch (_) {}
       <span class=hm-t><b>${n ? n.innerHTML : ''}</b><small>${lv ? lv.textContent : ''}</small></span>
       <span class=hm-p><i class=om-bar><i style="width:${w ? w.style.width : '4%'}"></i></i><b>${pg ? pg.textContent : ''}</b></span>
       <img src="img/3d/1f989.webp" alt="" width=36 height=36></button>`;
-    io = new IntersectionObserver(es => {
-      const e = es[es.length - 1];
-      bar.classList.toggle('on', window.V === 'home' && !e.isIntersecting && e.boundingClientRect.top < 0);
-    });
-    io.observe(document.querySelector('#app>.owl-dock'));
+    /* هامش أمان (٨٠ بكسل) بين نقطة الظهور ونقطة الاختفاء: لو توقّف الإصبع عند حافة الشريط لا يومض الشريط المصغّر */
+    const dock = document.querySelector('#app>.owl-dock');
+    let tk = false;
+    const chk = () => {
+      tk = false;
+      if (window.V !== 'home' || !dock.isConnected) { bar.classList.remove('on'); return; }
+      const b = dock.getBoundingClientRect().bottom, on = bar.classList.contains('on');
+      if (!on && b < -40) bar.classList.add('on');
+      else if (on && b > 40) bar.classList.remove('on');
+    };
+    const onS = () => { if (!tk) { tk = true; requestAnimationFrame(chk); } };
+    addEventListener('scroll', onS, { passive: true });
+    io = { disconnect() { removeEventListener('scroll', onS); } };
+    chk();
   }
 
   const ov = MC.view;
