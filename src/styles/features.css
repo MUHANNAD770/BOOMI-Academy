@@ -338,7 +338,7 @@ html.gs #mc .wl,html.gs #mc .wr{animation:none!important}
    وتحتها أربع إحصائيات متساوية. يلتصق أعلى الشاشة ويصغر عند التمرير. بقية الصفحات لا تتأثر (.hd للرئيسية فقط). */
 .om-pg{display:none}
 #app>.owl-dock.hd{--om-ink:#fff;--om-sub:#ffd36b;--om-mut:#d6dbff;--om-chip:rgba(255,255,255,.1);--om-chipb:rgba(255,255,255,.2);--om-track:rgba(255,255,255,.2);
-  position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;overflow-anchor:none;
+  position:relative;
   display:block;margin:8px -2px 16px;padding:12px 14px 12px;color:#fff;
   background:linear-gradient(135deg,#2f3fa8 0%,#24308a 55%,#1b2468 100%);border:2px solid rgba(255,255,255,.16);border-radius:24px;
   box-shadow:0 8px 20px rgba(22,28,90,.32)}
@@ -361,16 +361,25 @@ html.gs #mc .wl,html.gs #mc .wr{animation:none!important}
   background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;font-size:1.05rem}
 #app>.owl-dock.hd .om-ch b{color:#fff}
 #app>.owl-dock.hd .om-ch small{color:#d6dbff;font-size:.78rem}
-/* بعد التمرير: صف واحد صغير (الصورة والاسم والنسبة والبومة)، وتختفي الإحصائيات */
-#app>.owl-dock.hd.cmp{padding:6px 12px;box-shadow:0 6px 14px rgba(22,28,90,.3)}
-#app>.owl-dock.hd.cmp .om-ch,#app>.owl-dock.hd.cmp .om-pg small{display:none}
-#app>.owl-dock.hd.cmp .owl-me{gap:6px 10px}
-#app>.owl-dock.hd.cmp .om-av{width:38px;height:38px;font-size:1.35rem;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
-#app>.owl-dock.hd.cmp .om-n{font-size:1rem}
-#app>.owl-dock.hd.cmp .om-lv{font-size:.82rem}
-#app>.owl-dock.hd.cmp .om-pg{flex-direction:row;gap:8px;margin-inline-end:48px}#app>.owl-dock.hd.cmp .om-pg .om-bar{flex:1 1 auto;width:auto}
-#app>.owl-dock.hd.cmp .om-pg b{font-size:1rem}
-#app>.owl-dock.hd.cmp #mc.inl{top:50%;transform:translateY(-50%) scale(.6);transform-origin:left center}
 @media(max-width:380px){#app>.owl-dock.hd .om-pg{margin-inline-end:62px}#app>.owl-dock.hd #mc.inl .ow{width:56px;height:62px}#app>.owl-dock.hd .om-av{width:48px;height:48px}}
 @media(min-width:700px){#app>.owl-dock.hd .owl-me{grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr)}#app>.owl-dock.hd .om-pg{margin-inline-end:86px}#app>.owl-dock.hd #mc.inl .ow{width:76px;height:82px}}
 @media(prefers-reduced-motion:reduce){#app>.owl-dock.hd,#app>.owl-dock.hd *{transition:none!important}}
+
+/* شريط مصغّر ثابت يظهر أعلى الشاشة في الرئيسية بعد تجاوز الشريط الكامل (لا يغيّر طول الصفحة، فلا يتكرر الطيّ والفتح) */
+#hd-mini{position:fixed;z-index:60;top:calc(env(safe-area-inset-top,0px) + 8px);left:12px;right:12px;max-width:976px;margin:0 auto;
+  transform:translateY(calc(-100% - 20px));opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease}
+#hd-mini.on{transform:none;opacity:1;pointer-events:auto}
+#hd-mini>button{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:6px 12px;border-radius:20px;border:2px solid rgba(255,255,255,.16);color:#fff;text-align:start;
+  background:linear-gradient(135deg,#2f3fa8 0%,#24308a 55%,#1b2468 100%);box-shadow:0 6px 14px rgba(22,28,90,.32);font:inherit;cursor:pointer}
+#hd-mini .om-av{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:1.3rem;background:linear-gradient(135deg,#ffd0b0,#ff9fc6);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+#hd-mini .hm-t{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+#hd-mini .hm-t b{font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hd-mini .hm-t small{font-size:.8rem;font-weight:800;color:#ffd36b;white-space:nowrap}
+#hd-mini .hm-p{flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0}
+#hd-mini .hm-p .om-bar{display:block;flex:1 1 auto;min-width:30px;max-width:none;height:9px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+#hd-mini .hm-p .om-bar>i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffe27a,#ffc531)}
+#hd-mini .hm-p b{font-weight:900;color:#ffd36b;font-size:.95rem;white-space:nowrap}
+#hd-mini img{flex:none;width:34px;height:34px;object-fit:contain}
+@media(prefers-reduced-motion:reduce){#hd-mini{transition:none}}
+/* مسافة واضحة بين أعلى الشاشة وشريط الطالب في كل الصفحات */
+#app>.owl-dock{margin-top:8px}
