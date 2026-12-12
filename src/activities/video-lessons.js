@@ -153,13 +153,14 @@
   }
   window.tvToggle = () => {
     if (!V) return;
+    if (!V.started) return tvStart();
     V.paused = !V.paused;
     const b = $('tv-pp'); if (b) b.textContent = V.paused ? '▶️' : '⏸️';
     $('tv-wrap') && $('tv-wrap').classList.toggle('paused', V.paused);
     try { if (V.paused) say.stop(); } catch (_) {}
     if (!V.paused) { const f = V.resume; V.resume = null; f ? f() : scene(V.i); }
   };
-  window.tvReplay = () => { if (V) { V.paused = false; const b = $('tv-pp'); if (b) b.textContent = '⏸️'; scene(V.i); } };
+  window.tvReplay = () => { if (V) { V.started = true; V.paused = false; const b = $('tv-pp'); if (b) b.textContent = '⏸️'; scene(V.i); } };
 
   /* ---------- الصفحات ---------- */
   function video(id) {
@@ -172,12 +173,15 @@
       <h2 class=tv-h>🎬 ${esc(u.n)}</h2>
       <div class="tv-wrap" id="tv-wrap">
         <div class="tv-screen"><div class="tv-sky"></div><div id="tv-scene"></div><div class="tv-sub" id="tv-sub"></div></div>
-        <div class="tv-ctrl"><button type="button" id="tv-pp" onclick="tvToggle()" aria-label="إيقاف أو تشغيل">⏸️</button><div class="tv-prog"><i id="tv-bar"></i></div><button type="button" onclick="tvReplay()" aria-label="إعادة المشهد">🔁</button></div>
+        <div class="tv-ctrl"><button type="button" id="tv-pp" onclick="tvToggle()" aria-label="إيقاف أو تشغيل">▶️</button><div class="tv-prog"><i id="tv-bar"></i></div><button type="button" onclick="tvReplay()" aria-label="إعادة المشهد">🔁</button></div>
       </div>
       <div id="tv-ask" class="tv-ask" hidden></div>
     </section>`);
-    setTimeout(() => scene(0), 300);
+    /* المتصفح وسياسة الموقع لا يسمحان بالصوت في صفحة جديدة قبل أن يضغط الطالب فيها؛ فيبدأ الفيديو بضغطة «ابدأ المشاهدة» */
+    $('tv-scene').innerHTML = `<div class="tv-sc tv-in tv-start"><button type="button" class="tv-play" onclick="tvStart()" aria-label="ابْدَأِ الْمُشَاهَدَةَ"><span>▶</span><b>${fm('اضْغَطْ لِتَبْدَأَ الْمُشَاهَدَةَ', 'اضْغَطِي لِتَبْدَئِي الْمُشَاهَدَةَ')}</b></button></div>`;
+    $('tv-sub').textContent = '🔊 ' + fm('شَغِّلْ صَوْتَ الْجِهَازِ', 'شَغِّلِي صَوْتَ الْجِهَازِ');
   }
+  window.tvStart = () => { if (V && !V.started) { V.started = true; const b = $('tv-pp'); if (b) b.textContent = '⏸️'; scene(0); } };
   function videos(cat) {
     if (!window.Quest) return;
     window.V = 'sec'; window.CS = 'les';

@@ -114,6 +114,8 @@
       if (window.Lazy) Lazy.onLeave(stopMic);
       const appEl = document.getElementById('app'), g = appEl && appEl.querySelector('.grid');
       if (!g || document.getElementById('lf')) return;
+      /* صفحات لها تصميمها الخاص (درس الحرف، الصفوف الدراسية، القرآن) تضع V='lesson' أيضًا، و«cur» فيها بقايا وحدة سابقة: لا تُضاف لها بطاقة الوحدة */
+      if (appEl.querySelector('.ltr, .gr, .qr, .tv, .qx-tv')) return;
       if (F.id !== cur.id) { F.id = cur.id; F.i = 0; }
       const box = document.createElement('section');
       box.id = 'lf'; box.className = 'lf'; box.innerHTML = card();
