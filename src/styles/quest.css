@@ -604,3 +604,8 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 /* الكلمات الطويلة (الْكُرُومَاتُوغْرَافْيَا، responsibility، أكواد HTML) تنكسر داخل الزر بدل أن تخرج منه على الجوال */
 .gr .ltr-opt,.gr .gr-q,.gr .gr-par,.gr .gr-tiles button,.gr .gr-slot,.gr .gr-why{overflow-wrap:anywhere;word-break:break-word;min-width:0;max-width:100%}
 .gr .gr-opts{min-width:0}
+/* بطاقة تطبيق الأندرويد في الإعدادات */
+#app-card .app-dl{display:inline-block;margin:6px 0 10px;padding:12px 22px;border-radius:16px;background:linear-gradient(135deg,#2e9d4f,#1f7a3b);color:#fff;font-weight:800;text-decoration:none;font-size:1.05em}
+#app-card .app-note{font-size:.9em;opacity:.85;margin:6px 0}
+#app-card .app-steps{margin:6px 0 12px}#app-card .app-steps summary{cursor:pointer;font-weight:700}#app-card .app-steps ol{padding-inline-start:22px;line-height:1.8}
+#app-card select{max-width:100%}

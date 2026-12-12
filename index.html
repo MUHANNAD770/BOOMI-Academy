@@ -16,7 +16,7 @@ function go(){if(on())return;try{var r=d.requestFullscreen?d.requestFullscreen({
 addEventListener('pointerup',go,{passive:true});addEventListener('touchend',go,{passive:true});addEventListener('keydown',go)})();
 </script>
 <link rel="preload" as="image" href="img/icon-512.png">
-<script>/* وضع خفيف للأجهزة القديمة: ذاكرة ٣ غيغابايت أو أقل، أو ٤ أنوية أو أقل، أو توفير البيانات */try{var nv=navigator,lt=(nv.deviceMemory&&nv.deviceMemory<=3)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)||(nv.connection&&nv.connection.saveData);if(lt||localStorage.getItem('ui-lite')==='1')document.documentElement.classList.add('lite')}catch(e){}</script>
+<script>/* وضع خفيف للأجهزة القديمة: ذاكرة ٣ غيغابايت أو أقل، أو ٤ أنوية أو أقل، أو توفير البيانات */try{var nv=navigator,lt=(nv.deviceMemory&&nv.deviceMemory<=3)||(nv.hardwareConcurrency&&nv.hardwareConcurrency<=4)||(nv.connection&&nv.connection.saveData);var ul=localStorage.getItem('ui-lite');lt=lt||/BoomiLite/.test(nv.userAgent);if(/BoomiTablet/.test(nv.userAgent))document.documentElement.classList.add('tablet');if(ul==='1'||(lt&&ul!=='0'))document.documentElement.classList.add('lite')}catch(e){}</script>
 <script>try{var t=localStorage.getItem('ui-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>حروفي – البومة التعليمية الذكية لتعلّم العربية والإنجليزية</title>
 <meta name="description" content="منصة حروفي التعليمية الذكية مع المعلم بومي لتعلّم اللغة العربية واللغة الإنجليزية للأطفال من التأسيس إلى الإتقان.">
@@ -27,7 +27,7 @@ addEventListener('pointerup',go,{passive:true});addEventListener('touchend',go,{
 <link rel="stylesheet" href="src/styles/base.css?v=203" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="src/styles/features.css?v=202" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="src/styles/components.css?v=206" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="src/styles/quest.css?v=33" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="src/styles/quest.css?v=34" media="print" onload="this.media='all'">
 <link rel="icon" href="img/fav.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 </head>
@@ -130,7 +130,7 @@ addEventListener('load',function(){setTimeout(tryHide,Math.max(0,500-(Date.now()
 <script src="src/shared/pull-refresh.js?v=200"></script>
 <script src="src/shared/sync.js?v=204"></script>
 <script src="src/shared/quest.js?v=5"></script>
-<script src="src/parent/parent-panel.js?v=212"></script>
+<script src="src/parent/parent-panel.js?v=213"></script>
 <script src="src/tutor/mascot.js?v=206"></script>
 <script src="src/tutor/boomi-ui.js?v=203"></script>
 <script src="src/core/nav.js?v=218"></script>

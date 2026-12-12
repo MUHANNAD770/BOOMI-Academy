@@ -30,3 +30,11 @@
   for = "/audio/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# تطبيق الأندرويد: نوع الملف الصحيح، وبلا تخزين طويل حتى يصل الإصدار الجديد فورًا
+[[headers]]
+  for = "/apk/*"
+  [headers.values]
+    Content-Type = "application/vnd.android.package-archive"
+    Content-Disposition = "attachment; filename=hurufi.apk"
+    Cache-Control = "public, max-age=0, must-revalidate"
