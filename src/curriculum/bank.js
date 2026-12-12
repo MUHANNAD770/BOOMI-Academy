@@ -220,7 +220,9 @@
       }).join('');
     };
     if (DATA[sub]) { renderWithData(DATA[sub]); return Promise.resolve(); }
-    return load(sub).then(renderWithData).catch(() => { renderWithData(null); });
+    /* عرض المراحل فورًا بترتيبها النهائي (الحروف ثم الدروس)، ثم تُضاف تدريبات البنك في أماكنها عند وصولها، فلا تتبدّل القائمة أمام الطالب */
+    renderWithData(null);
+    return load(sub).then(renderWithData).catch(() => {});
   };
 
   let S = null;

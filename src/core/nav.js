@@ -102,9 +102,11 @@
     return `<button class="row${u.id === rid() ? ' rec' : ''}${open ? '' : ' locked'}" onclick="lesson('${u.id}')"><span>${ic}</span><b>${nameHTML(unitLabel(u))}</b><small>${P.sc[u.id] != null ? D(P.sc[u.id]) + '/٥' : (open ? '' : 'مقفل')}</small></button>`;
   };
 
+  /* دروس الحروف أولًا في «ما قبل التأسيس» كما في القائمة النهائية، فلا تتبدّل القائمة عند اكتمال التحميل */
+  const ltRows = (l, a) => { if (a) return ''; try { const M = l === 'ar' ? window.ArLetters : window.EnLetters; return M && M.rows ? M.rows().join('') : ''; } catch (_) { return ''; } };
   const byLang = (l, extra0) => S.map((s, a) => ({ s, a, u: [...s.u.filter(u => u.l === l), ...(a === 0 && extra0 ? [extra0] : [])] }))
     .filter(x => x.u.length)
-    .map(x => window.Quest ? `<details class="qx-st qx-c${x.a}" data-stage-idx="${x.a}">${Quest.card({ tag: 'summary', c: x.a, ic: (Quest.STAGE[l] || Quest.STAGE.ar)[x.a] || '', t: esc(x.s.n), s: `${x.s.a} سَنَوَات · ${D(x.u.length)} دَرْسًا` })}${lzList(x.u.map(bt).join(''))}</details>` : `<details class="lesson-menu" data-stage-idx="${x.a}"${x.a === +P.stage ? ' open' : ''}><summary><span><b>${esc(x.s.n)}</b><small>${x.s.a} سنوات · ${D(x.u.length)} درسًا</small></span><i>⌄</i></summary>${x.a === +P.stage ? `<div class=list>${x.u.map(bt).join('')}</div>` : lzList(x.u.map(bt).join(''))}</details>`).join('');
+    .map(x => window.Quest ? `<details class="qx-st qx-c${x.a}" data-stage-idx="${x.a}">${Quest.card({ tag: 'summary', c: x.a, ic: (Quest.STAGE[l] || Quest.STAGE.ar)[x.a] || '', t: esc(x.s.n), s: `${x.s.a} سَنَوَات · ${D(x.u.length)} دَرْسًا` })}${lzList(ltRows(l, x.a) + x.u.map(bt).join(''))}</details>` : `<details class="lesson-menu" data-stage-idx="${x.a}"${x.a === +P.stage ? ' open' : ''}><summary><span><b>${esc(x.s.n)}</b><small>${x.s.a} سنوات · ${D(x.u.length)} درسًا</small></span><i>⌄</i></summary>${x.a === +P.stage ? `<div class=list>${ltRows(l, x.a) + x.u.map(bt).join('')}</div>` : lzList(ltRows(l, x.a) + x.u.map(bt).join(''))}</details>`).join('');
 
   function hydrateAcademy(sub) {
     if (window.mountAcademy) return window.mountAcademy(sub);
