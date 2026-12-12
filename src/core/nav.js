@@ -108,6 +108,16 @@
     .filter(x => x.u.length)
     .map(x => window.Quest ? `<details class="qx-st qx-c${x.a}" data-stage-idx="${x.a}">${Quest.card({ tag: 'summary', c: x.a, ic: (Quest.STAGE[l] || Quest.STAGE.ar)[x.a] || '', t: esc(x.s.n), s: `${x.s.a} سَنَوَات · ${D(x.u.length)} دَرْسًا` })}${lzList(ltRows(l, x.a) + x.u.map(bt).join(''))}</details>` : `<details class="lesson-menu" data-stage-idx="${x.a}"${x.a === +P.stage ? ' open' : ''}><summary><span><b>${esc(x.s.n)}</b><small>${x.s.a} سنوات · ${D(x.u.length)} درسًا</small></span><i>⌄</i></summary>${x.a === +P.stage ? `<div class=list>${ltRows(l, x.a) + x.u.map(bt).join('')}</div>` : lzList(ltRows(l, x.a) + x.u.map(bt).join(''))}</details>`).join('');
 
+  /* بعد فتح الموقع بثوانٍ وفي وقت فراغ المتصفح: نحمّل ملفات الأكاديميات وبياناتها مسبقًا */
+  let pre = false;
+  function preloadAcademies() {
+    if (pre) return; pre = true;
+    const go = () => { try { const g = window.P && +P.grade; if (g && window.GradeLoad) GradeLoad(['islamic', 'arabic'].map(x => 'g' + String(g).padStart(2, '0') + '/' + x)).catch(() => {}); } catch (_) {}
+      try { (window.mountAcademy ? Promise.resolve() : (window.Lazy && Lazy.loadBundle ? Lazy.loadBundle(CURRICULUM_SCRIPTS) : Promise.reject())).then(() => window.bankPreload && bankPreload()).catch(() => {}); } catch (_) {} };
+    setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 300)))(go, { timeout: 4000 }), 2500);
+  }
+  window.preloadAcademies = preloadAcademies;
+
   function hydrateAcademy(sub) {
     if (window.mountAcademy) return window.mountAcademy(sub);
     if (window.Lazy && Lazy.loadBundle) {
@@ -180,9 +190,9 @@
   };
   const QX = {
     ar: () => ({ t1: 'أَكَادِيمِيَّةُ', t2: 'اللُّغَةِ الْعَرَبِيَّةِ', sub: 'رِحْلَةٌ مُمْتِعَةٌ نَحْوَ التَّمَيُّزِ فِي لُغَتِنَا الْجَمِيلَةِ', extra: lvlPill('ar'),
-      body: `<div id=acad-stages-ar class=qx-path>${byLang('ar', G.g1)}</div><div class=qx-path>${Quest.card({ c: 5, ic: Quest.img('1f4da'), t: 'مَوْسُوعَةُ قَوَاعِدِ اللُّغَةِ الْعَرَبِيَّةِ', s: 'مَرْجِعٌ مِنَ الصَّفِّ الْأَوَّلِ فَمَا فَوْقُ • نَحْوٌ • صَرْفٌ • إِمْلَاءٌ • بَلَاغَةٌ', go: 'grammar()' })}</div>` }), /* الموسوعة مرجع للصفوف: بعد المراحل لا قبلها، فلا يبدأ بها طفل الروضة */
+      body: `<div id=acad-stages-ar class="qx-path qx-wait">${byLang('ar', G.g1)}</div><div class=qx-path>${Quest.card({ c: 5, ic: Quest.img('1f4da'), t: 'مَوْسُوعَةُ قَوَاعِدِ اللُّغَةِ الْعَرَبِيَّةِ', s: 'مَرْجِعٌ مِنَ الصَّفِّ الْأَوَّلِ فَمَا فَوْقُ • نَحْوٌ • صَرْفٌ • إِمْلَاءٌ • بَلَاغَةٌ', go: 'grammar()' })}</div>` }), /* الموسوعة مرجع للصفوف: بعد المراحل لا قبلها، فلا يبدأ بها طفل الروضة */
     en: () => ({ t1: 'أَكَادِيمِيَّةُ', t2: 'اللُّغَةِ الْإِنْجِلِيزِيَّةِ', sub: 'رِحْلَةٌ مُمْتِعَةٌ لِتَعَلُّمِ الْإِنْجِلِيزِيَّةِ خُطْوَةً بِخُطْوَةٍ', extra: lvlPill('en'),
-      body: `<div id=acad-stages-en class=qx-path>${byLang('en', G.g2)}</div>` }),
+      body: `<div id=acad-stages-en class="qx-path qx-wait">${byLang('en', G.g2)}</div>` }),
     les: () => {
       const c = window.coach && coach();
       return { t2: 'الدُّرُوسُ', sub: fm('اِخْتَرْ أَكَادِيمِيَّتَكَ وَابْدَأْ رِحْلَتَكَ', 'اِخْتَارِي أَكَادِيمِيَّتَكِ وَابْدَئِي رِحْلَتَكِ'),
@@ -219,19 +229,19 @@
     const dc = dueN();
     const unres = window.ExamEngine ? ExamEngine.unresolvedMistakes() : [];
     const T = {
-      les: ['📖 الدروس', `<h3>🔤 أكاديمية العربية</h3><div id=acad-dash-ar></div><div id=acad-stages-ar>${byLang('ar', G.g1)}</div><h3>🔠 أكاديمية الإنجليزية</h3><div id=acad-dash-en></div><div id=acad-stages-en>${byLang('en', G.g2)}</div>`],
+      les: ['📖 الدروس', `<h3>🔤 أكاديمية العربية</h3><div id=acad-dash-ar></div><div id=acad-stages-ar class=qx-wait>${byLang('ar', G.g1)}</div><h3>🔠 أكاديمية الإنجليزية</h3><div id=acad-dash-en></div><div id=acad-stages-en class=qx-wait>${byLang('en', G.g2)}</div>`],
       ar: ['🔤 اللغة العربية', `
         <div class=list style="margin-bottom:10px">
           <button class=row onclick="arTeach()"><span>🦉</span><b>مُعَلِّمُ الْقَوَاعِدِ وَالْمَخَارِجِ</b><small>كلمات • نطق • مراجعة ذكية</small></button>
         </div>
         <div id=acad-dash-ar></div>
-        <div id=acad-stages-ar>${byLang('ar', G.g1)}</div>`],
+        <div id=acad-stages-ar class=qx-wait>${byLang('ar', G.g1)}</div>`],
       en: ['🔠 English', `
         <div class=list style="margin-bottom:10px">
           <button class=row onclick="enTeach()"><span>🦉</span><b>English Smart Teacher</b><small>Phonics • Reading • Grammar • Mistakes review</small></button>
         </div>
         <div id=acad-dash-en></div>
-        <div id=acad-stages-en>${byLang('en', G.g2)}</div>`],
+        <div id=acad-stages-en class=qx-wait>${byLang('en', G.g2)}</div>`],
       games: ['🎮 الألعاب والتدريب', `<div class=list>
         <button class=row onclick="daily()"><span>🎯</span><b>${P.cd[day()] ? 'تحدي اليوم (أُنجز) ✓' : 'تحدي اليوم +٣ ⭐'}</b></button>
         <button class=row onclick="examHub()"><span>🏆</span><b>الِاخْتِبَارَاتُ الْمُتَدَرِّجَةُ (عَرَبِي + إِنْجِلِيزِي)</b><small>مبتدئ • متوسط • متقدم • متقن</small></button>
@@ -269,6 +279,7 @@
 
   function home() {
     window.V = 'home';
+    preloadAcademies();
     window.CS = 'home';
     ens();
     const st = P.stage, us = units(st), dn = us.filter(u => P.done[u.id]).length;
