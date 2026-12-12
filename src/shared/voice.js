@@ -260,8 +260,23 @@
       return b;
     } catch (_) { return null; } finally { clearTimeout(k); }
   }
+  /* الحرف المفرد بحركته (بَ، بِ، بُ … من أ إلى ي): تسجيل ثابت مختار لكل مقطع (audio/syl، tools/clips/syl-pick.py)
+     لأن المحرك العصبي يُسقط الحركة أو يغيّرها حين يقرأ الحرف وحده */
+  const NOSYL = new Set(), SYL_L = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي', SYL_V = { 'َ': 'a', 'ِ': 'i', 'ُ': 'u' };
+  const sylFile = t => {
+    const m = String(t).replace(/[.،!؟\s]/g, '').match(/^([ء-ي])([َُِ])$/);
+    if (!m) return null;
+    const c = /[أإآء]/.test(m[1]) ? 'ا' : m[1], i = SYL_L.indexOf(c);
+    return i < 0 ? null : 'audio/syl/' + i + '_' + SYL_V[m[2]] + '.mp3';
+  };
   function speech(t, l) {
     const key = l + '|' + t;
+    const sf = l !== 'en' && !NOSYL.has(t) && sylFile(t);
+    if (sf && !MEM.has(key)) {
+      const pr = fetch(sf).then(r => (r.ok ? r.blob() : null)).catch(() => null).then(b => b && b.size ? b : (NOSYL.add(t), MEM.delete(key), speech(t, l)));
+      MEM.set(key, pr);
+      return pr;
+    }
     if (MEM.has(key)) return MEM.get(key);
     const pr = (async () => {
       for (const [off, url, type] of SRC) { const b = await fetchOne(url(t, l), type, off); if (b && b.size) return b; }
@@ -312,7 +327,8 @@
     if (typeof onEnd === 'function') try { onEnd(); } catch (_) {}
   }
   function speakItems(items, onEnd, job) {
-    if (useGemini()) return runGemini(items, onEnd, job);
+    /* الحرف بحركته يُشغَّل من تسجيله الثابت حتى مع صوت الجهاز */
+    if (useGemini() || (navigator.onLine !== false && items.length === 1 && items[0][1] !== 'en' && sylFile(items[0][0]))) return runGemini(items, onEnd, job);
     return run(items.flatMap(([t, l]) => splitParts(t, l)), onEnd, job);
   }
 
@@ -328,7 +344,7 @@
     const clean = cleanSpeechText(text) || nameOf(text, lang);
     if (!clean || window.muted()) { later(onEnd, 20, ep); return 0; }
     if (!allowed()) { later(onEnd, Math.min(4000, Math.max(500, clean.length * 55)), ep); return 0; }
-    if (!HAS && !useGemini()) { note('🔇 لا يتوفر النطق الآن. تحقّق من الإنترنت، ويمكنك متابعة الدرس بالقراءة'); later(onEnd, 300, ep); return 0; }
+    if (!HAS && !useGemini() && !sylFile(clean)) { note('🔇 لا يتوفر النطق الآن. تحقّق من الإنترنت، ويمكنك متابعة الدرس بالقراءة'); later(onEnd, 300, ep); return 0; }
     speakItems([[spoken(clean, lang), lang === 'en' ? 'en' : 'ar']], onEnd, { kind: 'text', text, lang });
     return say.tk;
   }
