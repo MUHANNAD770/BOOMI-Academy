@@ -105,7 +105,7 @@
 
   window.letterSay = (i, kind, k) => {
     const x = L[i];
-    if (kind === 'n') return sayAr('حَرْفُ ' + x[1]);
+    if (kind === 'n') return sayAr(x[0]); /* الحرف وحده: تسجيل بشري لاسمه (audio/ltr) */
     if (kind === 's') return sayAr(syl(i, k));
     const w = [...x[3], x[4]][k];
     if (w) sayAr(w[0]);

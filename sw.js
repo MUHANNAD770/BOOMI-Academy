@@ -1,7 +1,7 @@
 /* sw.js — ذاكرة العمل دون اتصال (Offline Cache) لمنصة حروفي */
 'use strict';
 
-const CACHE = 'hurufi-app-v461';
+const CACHE = 'hurufi-app-v462';
 const FONT_CSS = 'https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap';
 const FONTS = 'hurufi-fonts-v1';
 
@@ -1313,7 +1313,35 @@ const OFFLINE = ["./",
 "./audio/syl/8_u.mp3",
 "./audio/syl/9_a.mp3",
 "./audio/syl/9_i.mp3",
-"./audio/syl/9_u.mp3"];
+"./audio/syl/9_u.mp3",
+"./audio/ltr/0.mp3",
+"./audio/ltr/1.mp3",
+"./audio/ltr/10.mp3",
+"./audio/ltr/11.mp3",
+"./audio/ltr/12.mp3",
+"./audio/ltr/13.mp3",
+"./audio/ltr/14.mp3",
+"./audio/ltr/15.mp3",
+"./audio/ltr/16.mp3",
+"./audio/ltr/17.mp3",
+"./audio/ltr/18.mp3",
+"./audio/ltr/19.mp3",
+"./audio/ltr/2.mp3",
+"./audio/ltr/20.mp3",
+"./audio/ltr/21.mp3",
+"./audio/ltr/22.mp3",
+"./audio/ltr/23.mp3",
+"./audio/ltr/24.mp3",
+"./audio/ltr/25.mp3",
+"./audio/ltr/26.mp3",
+"./audio/ltr/27.mp3",
+"./audio/ltr/3.mp3",
+"./audio/ltr/4.mp3",
+"./audio/ltr/5.mp3",
+"./audio/ltr/6.mp3",
+"./audio/ltr/7.mp3",
+"./audio/ltr/8.mp3",
+"./audio/ltr/9.mp3"];
 /* OFFLINE-LIST:END */
 
 /* تثبيت: الملفات الأساسية أولًا، ثم كل ملفات الموقع (الصور والأيقونات والبيانات والكود) ليعمل كل شيء بلا إنترنت.
