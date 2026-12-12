@@ -147,6 +147,11 @@
   function quran() {
     font();
     const g = window.P && +P.grade;
+    const gk = g ? ['islamic', 'arabic'].map(sub => 'g' + String(g).padStart(2, '0') + '/' + sub) : [];
+    /* مواد الصف تُحمَّل عند الطلب: إن لم تكن محمَّلة بعد تُحمَّل ثم تُعرض «سور منهج الصف» */
+    if (gk.length && window.GradeLoad && gk.some(k => window.GradeIndex && GradeIndex[k] && !(window.GradeData || {})[k])) {
+      GradeLoad(gk).then(() => { if (document.querySelector('.qr-home') && !document.querySelector('.qr-mine') && !(document.getElementById('qr-q') || {}).value) quran(); });
+    }
     const mine = g ? gradeSurahs(g) : [];
     const mineH = mine.length ? `<div class="gr-box qr-mine"><h3>${ICON('1f3eb')} سُوَرُ مَنْهَجِ الصَّفِّ ${N(g)}</h3><div class=qr-chips>${mine.map(f =>
       `<button onclick="quranSurah(${f.s},${f.a})"><b>${f.name}</b><small>${rng(f)}</small></button>`).join('')}</div></div>` : '';

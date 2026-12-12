@@ -1,6 +1,6 @@
 # يقصّ تسجيلًا بشريًا للحروف بحركاتها (أَ أُ إِ، بَ بُ بِ … يَ يُ يِ: 84 مقطعًا بالترتيب: فتحة ثم ضمة ثم كسرة)
 # إلى audio/syl2/<رقم الحرف>_<a|u|i>.mp3، ورقم الحرف موضعه في 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي' (الألف = 0).
-# الاستعمال: python3 tools/syl-cut.py recording.aac   (يحتاج ffmpeg و praat-parselmouth)
+# الاستعمال: python3 tools/audio/syl-cut.py recording.aac   (يحتاج ffmpeg و praat-parselmouth)
 # يقسم التسجيل بالشدة (عتبة 25dB تحت الذروة، ودمج الفجوات الأقصر من 0.06 ث)، ويجب أن يخرج 84 مقطعًا بالضبط؛
 # وإلا فعدّل العتبة أو قسّم المقاطع الملتصقة يدويًا قبل القص.
 import parselmouth, subprocess, sys, os
@@ -17,7 +17,7 @@ for a, b in segs:
     else: m.append([a, b])
 m = [x for x in m if x[1] - x[0] > 0.08]
 if len(m) != 84: sys.exit(f'{len(m)} مقطعًا بدل 84: عدّل العتبة أو القص يدويًا')
-out = os.path.join(os.path.dirname(__file__), '..', 'audio', 'syl2'); os.makedirs(out, exist_ok=True)
+out = os.path.join(os.path.dirname(__file__), '..', '..', 'audio', 'syl2'); os.makedirs(out, exist_ok=True)
 for n, (a, b) in enumerate(m):
     ci, vi = divmod(n, 3); s = max(0, a - 0.06); d = b - s + 0.10
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{s:.3f}', '-t', f'{d:.3f}', '-i', src,

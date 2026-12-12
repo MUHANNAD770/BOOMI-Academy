@@ -14,6 +14,7 @@
 | `tools/math/` | الدفعات كما أُرسلت (`raw/`)، وأداة البناء والمراجعة: `python3 tools/math/build_batches.py` ثم `python3 tools/math/review.py data/math/*.json` و`node tools/tests/math-bank-check.js`. سجل التصحيحات في `tools/math/REVIEW.md` |
 | `tools/bank/ar-batches/` | دفعات تمارين العربية كما أُرسلت (`batch-01.raw.json`، `batches-*.raw.txt`) والتصحيحات بعد المراجعة اللغوية (`batch-01.json`، `fixes.json`: سبب كل تصحيح وكل تمرين مكرر لم يُضف)، والسجل `LOG.md`. البناء: `python3 tools/bank/add_ar_batches.py` (يحذف المكرر آليًا ويجمع تمارين كل مرحلة في دروس من ١٠ أسئلة) |
 | `tools/bank/en-batches/` | دفعات تمارين الإنجليزية الجديدة (`en_s1..7_eNNN`) كما أُرسلت (`batches-*.raw.txt`) والتصحيحات وما لم يُضف لأنه مكرر (`fixes.json`)، والسجل `LOG.md`. البناء بعد `build_en.py`: `python3 tools/bank/add_en_batches.py` (مراحل البنك ٣–٩ = stage_1..7، تظهر في مراحل الأكاديمية الإنجليزية السبع) |
+| `src/grades/` | **الصفوف الدراسية ١–١٢ والقرآن الكريم**: `grades.js` الواجهة، `gNN-<subject>.js` محتوى كل مادة (تُحمَّل عند فتحها فقط)، `index.js` فهرس المواد (يولّده `tools/grades/build-index.js`)، `quran.js` المصحف والتلاوة والتفسير |
 | `src/curriculum/` | الدروس النصية، بنك الأسئلة، التدريب |
 | `src/stories/` | مكتبة القصص |
 | `src/assessment/` | الاختبارات المتدرّجة |
@@ -24,12 +25,16 @@
 | `src/shared/` | مكوّنات مشتركة: النطق بصوت الجهاز `voice.js`، الميكروفون، البطاقات، الحركات |
 | `src/voice/` | التشكيل المعروض في الواجهة: `tashkeel.js`، `lex.js`، `lex-ext.js`، `pron.js` |
 | `src/styles/` | التصميم الموحّد (tokens, base, components, features) |
-| `audio/*.wav` | مؤثرات الواجهة |
+| `audio/` | مؤثرات الواجهة (`*.wav`)، أسماء الحروف `ltr/`، الحروف بالحركات `syl2/`، تلاوة آيات المنهج `quran/husary/` |
+| `android/` | تطبيق أندرويد (WebView للموقع)، البناء بـ `android/build.sh` |
+| `docs/` | **دليل التحديث `docs/UPDATE-GUIDE.md`** (خطوات النشر وتعديل المواد والأصوات)، وجرد الكتب |
 | `img/` | كل صور الموقع محفوظة محليًا (`3d`, `scenes`, `cut`, `stories`, `ui`) |
 | `data/` | بنوك الأسئلة والقصص (JSON) |
 | `server/`, `server.js` | خادم Node (للتشغيل المحلي/AI Studio): بومي الذكي |
 | `netlify/functions/` | دوال Netlify: `edge-tts` (نطق Edge المجاني)، `speak` (نطق Gemini)، `tutor` و`tutor-stream` (بومي الذكي)، `sync` (حفظ التقدّم) |
 | `tools/` | أدوات التسجيل والفحص والاختبارات |
+
+> **قبل أي تعديل اقرأ [`docs/UPDATE-GUIDE.md`](docs/UPDATE-GUIDE.md)**: خطوات النشر، وكيف تضيف مادة أو درسًا، وأين الأصوات.
 
 ## نظام الصوت
 
@@ -43,7 +48,7 @@
 
 ## الإتقان
 
-لا ينتقل الطالب إلى الدرس أو المرحلة التالية إلا بعد الإتقان (٨٥٪) في كل الأكاديميات.
+لا ينتقل الطالب إلى الدرس أو المرحلة التالية إلا بعد الإتقان (٨٥٪) في الأكاديميات. دروس الصفوف الدراسية كلها مفتوحة.
 
 ## العمل بلا إنترنت
 
