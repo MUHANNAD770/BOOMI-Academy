@@ -36,7 +36,7 @@ import java.util.regex.Pattern;
 public class MainActivity extends Activity {
   static final String HOME = "https://boomi-academy.netlify.app/";
   static final String HOST = "boomi-academy.netlify.app";
-  static final String VER = "1.3";
+  static final String VER = "1.4";
   /* أقل إصدار لمتصفح النظام (Android System WebView / Chrome) يعمل عليه الموقع */
   static final int MIN_CHROME = 80;
   WebView web;
@@ -110,6 +110,8 @@ public class MainActivity extends Activity {
     setContentView(web);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true);
+    s.setAllowFileAccess(false);
+    s.setAllowContentAccess(false);
     s.setDomStorageEnabled(true);
     s.setDatabaseEnabled(true);
     s.setMediaPlaybackRequiresUserGesture(false);

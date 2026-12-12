@@ -642,3 +642,4 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sb-rt b{filter:brightness(1.6)}:root:not([data-theme=light]) .sb-card small{color:#ffd36b}:root:not([data-theme=light]) .row small,:root:not([data-theme=light]) .row>small{color:#7a4f00!important}}
 :root[data-theme=dark] .pdash .row small{color:#7a4f00!important}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pdash .row small{color:#7a4f00!important}}
+.pp-warn{background:#fff1d6;color:#6b4200;border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer;margin:6px 0 10px}

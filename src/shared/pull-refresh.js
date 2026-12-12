@@ -40,7 +40,7 @@
     if (t.clientX < EDGE || t.clientX > innerWidth - EDGE) return;
     y = t.clientY; x0 = t.clientX; dir = ''; pulling = true; armed = false; t0 = Date.now();
   }, { passive: true });
-  const selecting = () => { try { const s = getSelection(); return !!s && !s.isCollapsed; } catch (_) { return false; } };
+  const selecting = () => { if (!window.__selOn) return false; try { const s = getSelection(); return !!s && !s.isCollapsed; } catch (_) { return false; } };
   let lp = 0;
   document.addEventListener('touchstart', () => { clearTimeout(lp); lp = setTimeout(() => { if (pulling) reset(); }, 380); }, { passive: true });
   document.addEventListener('touchmove', e => {

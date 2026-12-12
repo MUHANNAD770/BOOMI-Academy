@@ -144,17 +144,25 @@
   const rng = f => (f.a === 1 && f.b === COUNTS[f.s - 1] ? 'كَامِلَةً' : `${N(f.a)}–${N(f.b)}`);
 
   /* ---------- فهرس السور ---------- */
+  function mineOf(g) {
+    const mine = g ? gradeSurahs(g) : [];
+    return mine.length ? `<div class="gr-box qr-mine"><h3>${ICON('1f3eb')} سُوَرُ مَنْهَجِ الصَّفِّ ${N(g)}</h3><div class=qr-chips>${mine.map(f =>
+      `<button onclick="quranSurah(${f.s},${f.a})"><b>${f.name}</b><small>${rng(f)}</small></button>`).join('')}</div></div>` : '';
+  }
   function quran() {
     font();
     const g = window.P && +P.grade;
     const gk = g ? ['islamic', 'arabic'].map(sub => 'g' + String(g).padStart(2, '0') + '/' + sub) : [];
     /* مواد الصف تُحمَّل عند الطلب: إن لم تكن محمَّلة بعد تُحمَّل ثم تُعرض «سور منهج الصف» */
     if (gk.length && window.GradeLoad && gk.some(k => window.GradeIndex && GradeIndex[k] && !(window.GradeData || {})[k])) {
-      GradeLoad(gk).then(() => { if (document.querySelector('.qr-home') && !document.querySelector('.qr-mine') && !(document.getElementById('qr-q') || {}).value) quran(); });
+      /* بعد التحميل تُضاف «سور منهج الصف» في مكانها فقط، بلا إعادة رسم الصفحة كلها */
+      GradeLoad(gk).then(() => {
+        const q = document.getElementById('qr-q');
+        if (!q || !document.querySelector('.qr-home') || document.querySelector('.qr-mine')) return;
+        const h2 = mineOf(g); if (h2) q.insertAdjacentHTML('beforebegin', h2);
+      });
     }
-    const mine = g ? gradeSurahs(g) : [];
-    const mineH = mine.length ? `<div class="gr-box qr-mine"><h3>${ICON('1f3eb')} سُوَرُ مَنْهَجِ الصَّفِّ ${N(g)}</h3><div class=qr-chips>${mine.map(f =>
-      `<button onclick="quranSurah(${f.s},${f.a})"><b>${f.name}</b><small>${rng(f)}</small></button>`).join('')}</div></div>` : '';
+    const mineH = mineOf(g);
     const list = NAMES.map((n, i) => `<button class=qr-item data-k="${E(sk(n))} ${i + 1}" onclick="quranSurah(${i + 1})"><span class=qr-num>${N(i + 1)}</span><span class=qr-nm><b>سُورَةُ ${n}</b><small>${MADANI.has(i + 1) ? 'مَدَنِيَّةٌ' : 'مَكِّيَّةٌ'} • ${N(COUNTS[i])} آيَةً • الْجُزْءُ ${N(juzOf(i + 1, 1))}</small></span></button>`).join('');
     page('qr-home', head('الْقُرْآنُ', 'الْكَرِيمُ', fm('اقْرَأْ وَاسْتَمِعْ وَتَدَبَّرْ: ١١٤ سُورَةً بِالتِّلَاوَةِ وَالتَّفْسِيرِ', 'اقْرَئِي وَاسْتَمِعِي وَتَدَبَّرِي: ١١٤ سُورَةً بِالتِّلَاوَةِ وَالتَّفْسِيرِ'), 'home()') +
       `${mineH}<input id=qr-q class=qr-search type=search placeholder="🔍 ابْحَثْ عَنْ سُورَةٍ بِاسْمِهَا أَوْ رَقْمِهَا" oninput="quranFilter(this.value)">
@@ -191,17 +199,30 @@
     const reps = [1, 2, 3, 5, 10].map(n => `<option value=${n}>${n === 1 ? 'مَرَّةً وَاحِدَةً' : N(n) + ' مَرَّاتٍ'}</option>`).join('');
     /* السورة نصًّا متصلًا كالمصحف؛ أزرار الآية (الاستماع والتفسير) مخفية وتظهر عند الضغط على الآية */
     QS.cur = { s, d, sel: 0 };
-    const ay = d.a.map((t, i) => `<span class=qr-ay id=qr-a${i + 1} role=button tabindex=0 onclick="quranPick(${i + 1})">${E(t)} <span class=qr-end>﴿${N(i + 1)}﴾</span></span> `).join('');
+    const ayH = (t, i) => `<span class=qr-ay id=qr-a${i + 1} role=button tabindex=0 onclick="quranPick(${i + 1})">${E(t)} <span class=qr-end>﴿${N(i + 1)}﴾</span></span> `;
+    /* السور الطويلة تُعرض تدريجيًّا: أول جزء فورًا، والباقي على دفعات في وقت فراغ الجهاز، فتفتح السورة سريعًا حتى في الأجهزة الضعيفة */
+    const first = Math.max(30, a + 10), ay = d.a.slice(0, first).map(ayH).join('');
     body.innerHTML = `<div class="gr-box gr-panel qr-ctl">
         <label>🎙️ الْقَارِئُ: <select id=qr-rec onchange="quranRec(this.value)">${opts}</select></label>
         <label>🔁 تَكْرَارُ كُلِّ آيَةٍ: <select id=qr-rep>${reps}</select></label>
         <div class=qr-btns><button class=big onclick="quranPlay(${s},1,${d.a.length})">▶ ${fm('اسْتَمِعْ', 'اسْتَمِعِي')} إِلَى السُّورَةِ</button><button class=alt onclick="QuranAudio.stop()">⏹ إِيقَافٌ</button></div>
         <p class=mut>👆 ${fm('اضْغَطْ', 'اضْغَطِي')} عَلَى أَيِّ آيَةٍ لِيَظْهَرَ فَوْقَهَا زِرَّا الِاسْتِمَاعِ وَالتَّفْسِيرِ.</p>
         <p id=qr-status class=qr-status aria-live=polite></p></div>
-      <div class="gr-box qr-mushaf" id=qr-mushaf>${d.b ? `<p class=qr-bs>${E(d.b)}</p>` : ''}<p class=qr-txt>${ay}</p>
+      <div class="gr-box qr-mushaf" id=qr-mushaf data-raw>${d.b ? `<p class=qr-bs>${E(d.b)}</p>` : ''}<p class=qr-txt>${ay}</p>
         <div id=qr-pop class=qr-pop hidden><button onclick="quranPopPlay()">▶ اسْتِمَاعٌ</button><button onclick="quranTafsir()">📖 تَفْسِيرٌ</button></div></div>
       <div class=qr-nav>${s > 1 ? `<button class=alt onclick="quranSurah(${s - 1})">→ سُورَةُ ${NAMES[s - 2]}</button>` : '<span></span>'}${s < 114 ? `<button class=alt onclick="quranSurah(${s + 1})">سُورَةُ ${NAMES[s]} ←</button>` : ''}</div>
       <button class=link onclick="quran()">← فِهْرِسُ السُّوَرِ</button>${credits()}`;
+    if (d.a.length > first) {
+      const txt = body.querySelector('.qr-txt'), cur = QS.cur;
+      let k = first;
+      const step = () => {
+        if (QS.cur !== cur || !txt.isConnected) return;
+        txt.insertAdjacentHTML('beforeend', d.a.slice(k, k + 40).map((t, j) => ayH(t, k + j)).join(''));
+        k += 40;
+        if (k < d.a.length) (window.requestIdleCallback || (f => setTimeout(f, 30)))(step, { timeout: 300 });
+      };
+      setTimeout(step, 60);
+    }
     if (a > 1) { const el = document.getElementById('qr-a' + a); if (el) { el.classList.add('qr-mark'); setTimeout(() => el.scrollIntoView({ block: 'center' }), 60); } }
   }
   const QS = { cur: null };
