@@ -260,7 +260,7 @@
       return b;
     } catch (_) { return null; } finally { clearTimeout(k); }
   }
-  /* الحرف المفرد بحركته (بَ، بِ، بُ … من أ إلى ي): تسجيل بشري ثابت لكل مقطع (audio/syl2، tools/syl-denoise.py ثم tools/syl-cut.py)
+  /* الحرف المفرد بحركته (بَ، بِ، بُ … من أ إلى ي): تسجيل بشري ثابت لكل مقطع (audio/syl2، tools/audio/syl-denoise.py ثم tools/audio/syl-cut.py)
      لأن المحرك العصبي يُسقط الحركة أو يغيّرها حين يقرأ الحرف وحده */
   const NAME2L = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [v, k])); /* بَاء ← ب */
   const NOSYL = new Set(), SYL_L = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي', SYL_V = { 'َ': 'a', 'ِ': 'i', 'ُ': 'u' };

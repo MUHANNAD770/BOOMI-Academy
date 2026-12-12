@@ -38,7 +38,7 @@
   const subjectsOf = g => {
     const base = ['islamic', 'arabic', 'english', 'math', ...(g >= 11 ? ['math_basic'] : [])];
     const mid = g >= 11 ? ['physics', 'chemistry', 'biology', 'env_science', 'geo_tech'] : ['science'];
-    return [...base, ...mid, g <= 4 ? 'identity' : 'social', ...(g >= 5 ? ['life_skills'] : []), 'ict'].filter(s => !OPT.includes(s) || data(key(g, s)));
+    return [...base, ...mid, g <= 4 ? 'identity' : 'social', ...(g >= 5 ? ['life_skills'] : []), 'ict'].filter(s => !OPT.includes(s) || meta(key(g, s)));
   };
   const key = (g, s) => 'g' + String(g).padStart(2, '0') + '/' + s;
   /* أمثلة أكواد HTML في دروس تقنية المعلومات (مثل <body>) تُعرض نصًّا لا عناصرَ:
@@ -47,8 +47,32 @@
   const safeTags = o => typeof o === 'string' ? o.replace(/<([\/a-zA-Z!][^<>]*)>/g, '\u2066<\u2060$1>\u2069').replace(/<(?=[\/a-zA-Z!])/g, '<\u2060')
     : Array.isArray(o) ? o.map(safeTags) : (o && typeof o === 'object' ? (Object.keys(o).forEach(x => { o[x] = safeTags(o[x]); }), o) : o);
   const data = k => { const d = (window.GradeData || {})[k]; if (d && !d._safe) { d.lessons.forEach(safeTags); d._safe = 1; } return d; };
+  /* التحميل عند الطلب: ملف المادة (src/grades/gNN-<subject>.js) لا يُحمَّل عند فتح الموقع، بل عند فتح المادة.
+     الفهرس الخفيف src/grades/index.js (يولّده tools/grades/build-index.js) يكفي لصفحات الصفوف وحساب التقدّم. */
+  const IDX = () => window.GradeIndex || {};
+  const meta = k => { const d = data(k); return d ? { n: d.lessons.length, u: d.units.length, ids: d.lessons.map(l => l.id) } : IDX()[k] || null; };
+  const loading = {};
+  const load = k => {
+    if ((window.GradeData || {})[k] || !IDX()[k]) return Promise.resolve();
+    return loading[k] || (loading[k] = new Promise(ok => {
+      const s = document.createElement('script');
+      s.src = 'src/grades/' + k.replace('/', '-') + '.js?v=' + IDX()[k].v;
+      s.onload = ok;
+      s.onerror = () => { delete loading[k]; s.remove(); ok(); };
+      document.head.appendChild(s);
+    }));
+  };
+  /* يغلّف دوال الصفحات: إن لم تُحمَّل المادة بعد تظهر شاشة تحميل قصيرة ثم تُفتح الصفحة المطلوبة */
+  let lazyTok = 0;
+  const lazy = fn => (k, ...a) => {
+    if (data(k) || !IDX()[k]) return fn(k, ...a);
+    const t = ++lazyTok;
+    page('gr-load', `<div class=gr-loading><span class=gr-spin></span><p>جَارٍ تَحْمِيلُ الْمَادَّةِ…</p></div>`);
+    load(k).then(() => { if (t === lazyTok && document.querySelector('.gr-load')) (data(k) ? fn(k, ...a) : grades()); });
+  };
+  window.GradeLoad = keys => Promise.all([].concat(keys).map(load));
   const isDone = id => !!(window.P && P.done && P.done[id]);
-  const doneCount = d => d.lessons.filter(l => isDone(l.id)).length;
+  const doneCount = d => (d.ids || d.lessons.map(l => l.id)).filter(isDone).length;
   /* كل دروس الصفوف الدراسية مفتوحة دائمًا (لا قفل): يختار الطالب أي درس في أي وحدة */
   const isOpen = () => true;
   const passOf = n => Math.ceil(n * PASS_RATIO);
@@ -61,7 +85,7 @@
   /* ---------- الصفوف ---------- */
   function grades() {
     const cy = CYCLES.map((c, ci) => `<h3 class=gr-cyc>${c.t}</h3><div class=qx-path>${c.g.map(g => {
-      const ready = subjectsOf(g).filter(s => data(key(g, s))).length;
+      const ready = subjectsOf(g).filter(s => meta(key(g, s))).length;
       return card({ c: (g + ci) % 8, ic: `<span class=gr-num>${N(g)}</span>`, t: 'الصَّفُّ ' + GN[g],
         s: ready ? `${N(ready)} ${ready === 1 ? 'مَادَّةٌ جَاهِزَةٌ' : 'مَوَادُّ جَاهِزَةٌ'}` : 'الْمَوَادُّ قَرِيبًا', badge: window.P && +P.grade === g ? `<span class=qx-badge><small>صَفِّي</small><b>${I('2b50')}</b></span>` : '', go: `gradePage(${g})` });
     }).join('')}</div>`).join('');
@@ -72,8 +96,8 @@
     g = +g || 1;
     if (window.P && +P.grade !== g) { P.grade = g; save(); }
     const L = subjectsOf(g).map((s, i) => {
-      const d = data(key(g, s)), [t0, ic] = SUBJ[s], t = s === 'math' && g >= 11 ? 'الرِّيَاضِيَّاتُ الْمُتَقَدِّمَةُ' : t0;
-      return d ? card({ c: i, ic: I(ic), t, s: `${N(d.lessons.length)} دَرْسًا • ${N(d.units.length)} وَحَدَاتٍ`, n: doneCount(d) || 0, go: `gradeSubject('${key(g, s)}')` })
+      const d = meta(key(g, s)), [t0, ic] = SUBJ[s], t = s === 'math' && g >= 11 ? 'الرِّيَاضِيَّاتُ الْمُتَقَدِّمَةُ' : t0;
+      return d ? card({ c: i, ic: I(ic), t, s: `${N(d.n)} دَرْسًا • ${N(d.u)} وَحَدَاتٍ`, n: doneCount(d) || 0, go: `gradeSubject('${key(g, s)}')` })
                : card({ c: i, ic: I(ic), t, s: 'قَرِيبًا', locked: 1 });
     }).join('');
     page('gr-grade', head('الصَّفُّ', GN[g], 'مَوَادُّ الصَّفِّ ' + GN[g], 'grades()') + `<div class=qx-path>${L}</div>` + `<button class=link onclick="grades()">← كُلُّ الصُّفُوفِ</button>`);
@@ -331,6 +355,8 @@
       <button class=link onclick="gradeSubject('${k}')">📚 دُرُوسُ ${d.name}</button></div>`);
   }
 
-  Object.assign(window, { grades, gradePage, gradeSubject, gradeLesson, gradeAct, gradeQuiz });
+  /* حالة النشاط والاختبار الحاليين (للفحص الآلي في tools/tests) */
+  Object.defineProperty(window, 'GradeState', { get: () => ({ A, Q }), configurable: true });
+  Object.assign(window, { grades, gradePage, gradeSubject: lazy(gradeSubject), gradeLesson: lazy(gradeLesson), gradeAct: lazy(gradeAct), gradeQuiz: lazy(gradeQuiz) });
   window.Grades = { subjectsOf, key, data, isOpen, passOf, _A: () => A, _Q: () => Q };
 })();

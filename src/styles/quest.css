@@ -585,3 +585,16 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 .tv .tv-play{display:flex;flex-direction:column;align-items:center;gap:10px;border:0;background:transparent;cursor:pointer;font:inherit;color:#fff}
 .tv .tv-play span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:2.1rem;background:linear-gradient(135deg,#ffb36b,#ff7a3d);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);padding-inline-start:8px;box-sizing:border-box}
 .tv .tv-play b{background:rgba(0,0,0,.55);padding:6px 14px;border-radius:14px;font-size:1.05rem}
+/* شاشة تحميل المادة (التحميل عند الطلب في src/grades/grades.js) */
+.gr .gr-loading{display:flex;flex-direction:column;align-items:center;gap:12px;padding:60px 16px;color:var(--gr-ink,inherit)}
+.gr .gr-spin{width:42px;height:42px;border-radius:50%;border:5px solid rgba(0,0,0,.12);border-top-color:#f59e0b;animation:grspin .8s linear infinite}
+@keyframes grspin{to{transform:rotate(360deg)}}
+/* تباين الألوان (فحص التباين الشامل): نصوص كانت باهتة على خلفيتها */
+.acad-hd.ar{background:linear-gradient(150deg,#3fbf5a,#1f8a3f)}.acad-hd.en{background:linear-gradient(150deg,#3f9bea,#1f5fc0)}
+.qx-badge small,.qx-badge b{text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.gr-src a,.qr a{color:#1f5fc0;text-decoration:underline}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .link{color:#93b4ff}:root:not([data-theme=light]) .mc-empty,:root:not([data-theme=light]) .mind-card small{color:#c3bde6}:root:not([data-theme=light]) .gr-src a,:root:not([data-theme=light]) .qr a{color:#9cc2ff}}
+:root[data-theme=dark] .link{color:#93b4ff}:root[data-theme=dark] .mc-empty,:root[data-theme=dark] .mind-card small{color:#c3bde6}:root[data-theme=dark] .gr-src a,:root[data-theme=dark] .qr a{color:#9cc2ff}
+.sb-langs button:not(.on){background:#eef6ee;color:#1d4d2a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sb-langs button:not(.on){background:#2c3270;color:#eef0ff}}
+:root[data-theme=dark] .sb-langs button:not(.on){background:#2c3270;color:#eef0ff}
