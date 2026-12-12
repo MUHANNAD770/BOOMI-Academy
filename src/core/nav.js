@@ -114,7 +114,7 @@
     if (pre) return; pre = true;
     const go = () => { try { const g = window.P && +P.grade; if (g && window.GradeLoad) GradeLoad(['islamic', 'arabic'].map(x => 'g' + String(g).padStart(2, '0') + '/' + x)).catch(() => {}); } catch (_) {}
       try { (window.mountAcademy ? Promise.resolve() : (window.Lazy && Lazy.loadBundle ? Lazy.loadBundle(CURRICULUM_SCRIPTS) : Promise.reject())).then(() => window.bankPreload && bankPreload()).catch(() => {}); } catch (_) {} };
-    setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 300)))(go, { timeout: 4000 }), 2500);
+    try { setTimeout(() => (window.requestIdleCallback || (f => setTimeout(f, 300)))(go, { timeout: 4000 }), 2500); } catch (_) {}
   }
   window.preloadAcademies = preloadAcademies;
 
