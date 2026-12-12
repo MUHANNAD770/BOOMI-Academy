@@ -549,7 +549,8 @@
       if (!x.rd) sc++;
       /* نجمة لكل إجابة صحيحة في الدرس أول مرة فقط؛ الإعادة بعد الإتقان لا تزيد النجوم، والتحدي والمراجعة بحدّ يومي */
       if (cur && /^(dy|rv)$/.test(cur.id)) window.giveStars && giveStars('q-' + cur.id, 1);
-      else if (!(cur && P.done && P.done[cur.id])) P.star = (P.star || 0) + 1;
+      /* قبل الإتقان: نجمة لكل إجابة صحيحة تزيد على أفضل محاولة سابقة فقط، فلا تتكرر النجوم بإعادة الرسوب عمدًا */
+      else if (cur && !(P.done && P.done[cur.id]) && !x.rd) { P.qr = P.qr || {}; if (sc > (P.qr[cur.id] || 0)) { P.qr[cur.id] = sc; P.star = (P.star || 0) + 1; } }
       s.m = Math.max(0, s.m - 1);
     } else {
       if (!x.rd) hr--;
