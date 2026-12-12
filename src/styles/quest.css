@@ -436,6 +436,10 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 .ltr-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .ltr-syl,.ltr-form{min-width:84px;padding:10px 12px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
 .ltr-syl b,.ltr-form b{font:800 2.4rem/1.2 Arial,sans-serif}
+/* الحرف بحركته: خط عربي تُرسم فيه الحركات في مكانها، وارتفاع يتسع للضمة فوق الحرف والكسرة تحته فلا تخرج من المربع ولا تغطي الاسم */
+.ltr-syl{min-width:92px;padding:6px 12px 10px;gap:0}
+.ltr-syl b{font:800 2.5rem/1 'Baloo Bhaijaan 2','Noto Naskh Arabic',Arial,sans-serif;display:flex;align-items:center;justify-content:center;height:2.3em;padding:.15em 0;overflow:visible}
+.ltr-syl small{margin-top:2px}
 .ltr-syl small,.ltr-form small{color:var(--mut);font-size:.8rem}
 .ltr-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:14px auto}
 .ltr-opt{font:800 2.6rem/1.3 Arial,sans-serif;padding:16px 6px;border-radius:20px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -572,3 +576,9 @@ body:has(.cert-page) #mc,#app:has(.cert-page)>.owl-dock{display:none!important}
 .qr .qr-tabs{display:flex;gap:8px;margin:8px 0}
 .qr .qr-tabs button{flex:1;font:inherit;font-weight:800;padding:10px;border-radius:14px;border:2px solid var(--gr-tline);background:var(--gr-tile);color:var(--gr-ink);cursor:pointer}
 .qr .qr-tabs button.on{background:#ffe2cf;border-color:#ff7a3d;color:#3a1d0b}
+
+/* زر بدء الدرس المرئي */
+.tv .tv-start{display:flex;align-items:center;justify-content:center;height:100%;padding-bottom:56px;box-sizing:border-box}
+.tv .tv-play{display:flex;flex-direction:column;align-items:center;gap:10px;border:0;background:transparent;cursor:pointer;font:inherit;color:#fff}
+.tv .tv-play span{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:2.1rem;background:linear-gradient(135deg,#ffb36b,#ff7a3d);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);padding-inline-start:8px;box-sizing:border-box}
+.tv .tv-play b{background:rgba(0,0,0,.55);padding:6px 14px;border-radius:14px;font-size:1.05rem}
