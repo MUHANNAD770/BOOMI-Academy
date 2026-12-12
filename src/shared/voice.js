@@ -262,9 +262,14 @@
   }
   /* الحرف المفرد بحركته (بَ، بِ، بُ … من أ إلى ي): تسجيل بشري ثابت لكل مقطع (audio/syl، tools/syl-cut.py)
      لأن المحرك العصبي يُسقط الحركة أو يغيّرها حين يقرأ الحرف وحده */
+  const NAME2L = Object.fromEntries(Object.entries(NAMES).map(([k, v]) => [v, k])); /* بَاء ← ب */
   const NOSYL = new Set(), SYL_L = 'ابتثجحخدذرزسشصضطظعغفقكلمنهوي', SYL_V = { 'َ': 'a', 'ِ': 'i', 'ُ': 'u' };
   const sylFile = t => {
-    const m = String(t).replace(/[.،!؟\s]/g, '').match(/^([ء-ي])([َُِ])$/);
+    const x = String(t).replace(/[.،!؟\s]/g, '');
+    /* الحرف وحده بلا حركة (ب، ت، …): تسجيل بشري لاسم الحرف من Lingua Libre (audio/ltr، والمصادر والتراخيص في audio/ltr/CREDITS.txt) */
+    const c0 = /^[أإ]$/.test(x) ? 'ا' : NAME2L[x] || x;
+    if (c0.length === 1 && SYL_L.includes(c0)) return 'audio/ltr/' + SYL_L.indexOf(c0) + '.mp3';
+    const m = x.match(/^([ء-ي])([َُِ])$/);
     if (!m) return null;
     const c = /[أإآء]/.test(m[1]) ? 'ا' : m[1], i = SYL_L.indexOf(c);
     return i < 0 ? null : 'audio/syl/' + i + '_' + SYL_V[m[2]] + '.mp3';

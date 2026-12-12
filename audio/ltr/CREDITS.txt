@@ -1,0 +1,32 @@
+أصوات أسماء الحروف العربية (الحرف وحده بلا حركة)
+تسجيلات بشرية من مشروع Lingua Libre على Wikimedia Commons، قُصّ الصمت حولها ووُحّد ارتفاعها (تعديل) وحُوّلت إلى mp3.
+Arabic letter-name recordings from Lingua Libre (Wikimedia Commons). Trimmed, loudness-normalised and converted to mp3.
+الملف	الحرف	المسجِّل (Speaker)	الترخيص (License)	المصدر (Source)
+0.mp3	ا	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ا.wav
+1.mp3	ب	Fjmustak	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Fjmustak-ب.wav
+2.mp3	ت	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ت.wav
+3.mp3	ث	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ث.wav
+4.mp3	ج	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ج.wav
+5.mp3	ح	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ح.wav
+6.mp3	خ	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-خ.wav
+7.mp3	د	Zinou2go	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Zinou2go-د.wav
+8.mp3	ذ	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ذ.wav
+9.mp3	ر	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ر.wav
+10.mp3	ز	Zinou2go	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Zinou2go-ز.wav
+11.mp3	س	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-س.wav
+12.mp3	ش	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ش.wav
+13.mp3	ص	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ص.wav
+14.mp3	ض	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ض.wav
+15.mp3	ط	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ط.wav
+16.mp3	ظ	Rashed Aljahdali	CC BY-SA 4.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Rashed_Aljahdali-ظ.wav
+17.mp3	ع	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ع.wav
+18.mp3	غ	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-غ.wav
+19.mp3	ف	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ف.wav
+20.mp3	ق	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ق.wav
+21.mp3	ك	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ك.wav
+22.mp3	ل	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ل.wav
+23.mp3	م	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-م.wav
+24.mp3	ن	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ن.wav
+25.mp3	ه	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ه.wav
+26.mp3	و	Zinou2go	CC BY-SA 3.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-Zinou2go-و.wav
+27.mp3	ي	AlNatiq	CC0 1.0	https://commons.wikimedia.org/wiki/File:LL-Q13955_(ara)-AlNatiq-ي.wav
