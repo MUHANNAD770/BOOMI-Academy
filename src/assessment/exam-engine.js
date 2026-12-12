@@ -244,7 +244,7 @@
         ${item.isRetry ? '<p class=mind-tag>🔁 إِعَادَةُ السُّؤَالِ الَّذِي أَخْطَأْتَ فِيهِ لِلتَّثْبِيتِ</p>' : ''}
         <p class=mut style="text-align:center">${esc(session.title)}${item.unitName ? ' · ' + esc(item.unitName) : ''}</p>
         <div class=qb>
-          ${item.show}
+          ${item.show || ''}
           <div class="w-act" style="gap:8px;flex-wrap:wrap;margin:6px 0 12px">
             <button class=alt onclick="sayList(window.__L)">🔊 اِسْمَعِ السُّؤَالَ</button>
             ${item.sp ? `<button class=alt onclick="say('${esc(item.sp[0]).replace(/'/g, '’')}','${item.sp[1] || session.lang}')">🔊 اِسْمَعِ الْكَلِمَةَ</button>` : ''}
