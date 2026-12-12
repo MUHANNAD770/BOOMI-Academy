@@ -332,3 +332,45 @@ html.gs #mc .wl,html.gs #mc .wr{animation:none!important}
 
 .mv-toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#221d6e;color:#fff;padding:8px 14px;border-radius:14px;z-index:9999;font-size:.9rem;box-shadow:0 6px 18px rgba(0,0,0,.25);max-width:88vw;text-align:center}
 /* عالم المغامرات: الأيقونة كانت فوق العنوان (موضعها مطلق). صارت في سطر مستقل أعلى البطاقة والنص تحتها */
+
+/* ===== الشريط العلوي في الصفحة الرئيسية (لوحة الطالب) =====
+   أزرق داكن، زوايا 24px، صورة الطالب واسمه ومرحلته في جهة، ونسبة التقدّم في الوسط، والبومة في الجهة المقابلة،
+   وتحتها أربع إحصائيات متساوية. يلتصق أعلى الشاشة ويصغر عند التمرير. بقية الصفحات لا تتأثر (.hd للرئيسية فقط). */
+.om-pg{display:none}
+#app>.owl-dock.hd{--om-ink:#fff;--om-sub:#ffd36b;--om-mut:#d6dbff;--om-chip:rgba(255,255,255,.1);--om-chipb:rgba(255,255,255,.2);--om-track:rgba(255,255,255,.2);
+  position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:30;
+  display:block;margin:8px -2px 16px;padding:12px 14px 12px;color:#fff;
+  background:linear-gradient(135deg,#2f3fa8 0%,#24308a 55%,#1b2468 100%);border:2px solid rgba(255,255,255,.16);border-radius:24px;
+  box-shadow:0 8px 20px rgba(22,28,90,.32)}
+#app>.owl-dock.hd #mc.inl{position:absolute;inset-inline-end:10px;top:6px;margin:0;transition:transform .25s ease;transform-origin:top left}
+#app>.owl-dock.hd #mc.inl .ow{width:64px;height:70px}
+#app>.owl-dock.hd .owl-me{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"av b pg" "ch ch ch";gap:12px 10px;align-items:center;width:100%;color:#fff}
+#app>.owl-dock.hd .om-av{width:56px;height:56px;font-size:2rem;background:linear-gradient(135deg,#ffd0b0,#ff9fc6);box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+#app>.owl-dock.hd .om-b{min-width:0;padding-inline-end:10px;border-inline-end:1.5px solid rgba(255,255,255,.22)}
+#app>.owl-dock.hd .om-n{color:#fff;font-size:1.2rem}
+#app>.owl-dock.hd .om-lv{color:#ffd36b;font-size:.95rem}
+#app>.owl-dock.hd .om-lv>span::after{content:' ❮';font-size:.7em}
+#app>.owl-dock.hd .om-lv>.om-bar{display:none}
+#app>.owl-dock.hd .om-pg{grid-area:pg;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;margin-inline-end:72px;text-align:center}
+#app>.owl-dock.hd .om-pg small{font-size:.78rem;font-weight:700;color:#d6dbff;white-space:nowrap}
+#app>.owl-dock.hd .om-pg b{font-size:1.3rem;font-weight:900;color:#ffd36b;line-height:1}
+#app>.owl-dock.hd .om-pg .om-bar{display:block;flex:none;width:100%;min-width:0;max-width:none;height:10px;background:rgba(255,255,255,.2)}
+#app>.owl-dock.hd .om-pg .om-bar>i{background:linear-gradient(90deg,#ffe27a,#ffc531)}
+#app>.owl-dock.hd .om-ch{grid-area:ch;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#app>.owl-dock.hd .om-ch>span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:8px 4px;border-radius:16px;
+  background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;font-size:1.05rem}
+#app>.owl-dock.hd .om-ch b{color:#fff}
+#app>.owl-dock.hd .om-ch small{color:#d6dbff;font-size:.78rem}
+/* بعد التمرير: صف واحد صغير (الصورة والاسم والنسبة والبومة)، وتختفي الإحصائيات */
+#app>.owl-dock.hd.cmp{padding:6px 12px;box-shadow:0 6px 14px rgba(22,28,90,.3)}
+#app>.owl-dock.hd.cmp .om-ch,#app>.owl-dock.hd.cmp .om-pg small{display:none}
+#app>.owl-dock.hd.cmp .owl-me{gap:6px 10px}
+#app>.owl-dock.hd.cmp .om-av{width:38px;height:38px;font-size:1.35rem;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+#app>.owl-dock.hd.cmp .om-n{font-size:1rem}
+#app>.owl-dock.hd.cmp .om-lv{font-size:.82rem}
+#app>.owl-dock.hd.cmp .om-pg{flex-direction:row;gap:8px;margin-inline-end:48px}#app>.owl-dock.hd.cmp .om-pg .om-bar{flex:1 1 auto;width:auto}
+#app>.owl-dock.hd.cmp .om-pg b{font-size:1rem}
+#app>.owl-dock.hd.cmp #mc.inl{top:50%;transform:translateY(-50%) scale(.6);transform-origin:left center}
+@media(max-width:380px){#app>.owl-dock.hd .om-pg{margin-inline-end:62px}#app>.owl-dock.hd #mc.inl .ow{width:56px;height:62px}#app>.owl-dock.hd .om-av{width:48px;height:48px}}
+@media(min-width:700px){#app>.owl-dock.hd .owl-me{grid-template-columns:auto minmax(0,1fr) minmax(0,1.4fr)}#app>.owl-dock.hd .om-pg{margin-inline-end:86px}#app>.owl-dock.hd #mc.inl .ow{width:76px;height:82px}}
+@media(prefers-reduced-motion:reduce){#app>.owl-dock.hd,#app>.owl-dock.hd *{transition:none!important}}
