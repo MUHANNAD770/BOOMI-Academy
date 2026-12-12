@@ -468,7 +468,7 @@
       ${x.rd ? '<p class=mind-tag>🔁 فُرْصَةٌ ثَانِيَةٌ لِهَذَا السُّؤَالِ</p>' : x.eased ? '<p class=mind-tag>🪶 سُؤَالٌ أَسْهَلُ قَلِيلًا</p>' : ''}
       <p class=mut style="text-align:center">سُؤَالٌ ${D(qi + 1)} مِنْ ${D(qs.length)} · ⭐ ${D(P.star || 0)}</p>
       <div class=qb>
-        ${x.show}
+        ${x.show || ''}
         <div class="w-act" style="gap:8px;flex-wrap:wrap;margin:6px 0 12px">
           <button class=alt onclick="sayList(window.__L)">🔊 اِسْمَعِ السُّؤَالَ</button>
           ${x.sp ? `<button class=alt onclick="say(qs[qi].sp[0],qs[qi].sp[1])">🔊 اِسْمَعِ الْكَلِمَةَ</button>` : ''}
